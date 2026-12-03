@@ -779,7 +779,6 @@ function doPost(e) {
         note: safeNoteWs
       };
       sendWholesaleEmail(cleanWsData, leadCode, nowStr);
-      sendTelegramWholesale(cleanWsData, leadCode, nowStr);
       sendServerWebPush(cleanWsData, leadCode, "wholesale");
 
       return jsonSuccess({ type: "wholesale", leadCode: leadCode, row: targetRow });
@@ -960,7 +959,6 @@ function doPost(e) {
           status: enforcedStatus
         };
         sendOrderEmail(emailOrderPayload, cleanOrderCode, nowStr);
-        sendTelegramNotification(emailOrderPayload, cleanOrderCode, nowStr);
         sendServerWebPush(emailOrderPayload, cleanOrderCode, "orders");
       }
 
@@ -1436,68 +1434,6 @@ function dinhDangDongKhachSi(sheet, row) {
   range.setFontWeights([["normal", "normal", "bold", "bold", "bold", "normal", "normal", "normal", "bold"]]);
 }
 
-// ========================================================
-// HỆ THỐNG THÔNG BÁO TELEGRAM BOT (ĐẨY KHÓA MÀN HÌNH TỨC THÌ)
-// ========================================================
-const TELEGRAM_BOT_TOKEN = ""; // Điền Token từ @BotFather (VD: 123456:ABC-DEF...)
-const TELEGRAM_CHAT_ID = "";   // Điền Chat ID cá nhân nhận tin nhắn
-
-function sendTelegramNotification(d, code, timeStr) {
-  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return;
-  try {
-    var totalFormatted = Number(d.totalAmount || 0).toLocaleString("vi-VN") + " đ";
-    var msg = "🔔 *CÓ ĐƠN HÀNG MỚI #" + code + "*\n\n" +
-              "👤 *Khách hàng:* " + (d.name || "Khách lẻ") + "\n" +
-              "📞 *Số điện thoại:* " + (d.phone || "Chưa có") + "\n" +
-              "📍 *Địa chỉ:* " + (d.address || "Chưa có") + "\n" +
-              "🛒 *Sản phẩm:* " + (d.product || "Nước mắm") + " (x" + (d.quantity || 1) + ")\n" +
-              "💰 *Tổng tiền:* *" + totalFormatted + "* (" + (d.paymentMethod || "COD") + ")\n" +
-              "⏰ *Thời gian:* " + timeStr + "\n\n" +
-              "👉 [Bấm Vào Đây Để Mở Trang Quản Trị](https://mambacokhanhhoa.pages.dev/admin.html)";
-
-    var url = "https://api.telegram.org/bot" + TELEGRAM_BOT_TOKEN + "/sendMessage";
-    UrlFetchApp.fetch(url, {
-      method: "post",
-      contentType: "application/json",
-      payload: JSON.stringify({
-        chat_id: TELEGRAM_CHAT_ID,
-        text: msg,
-        parse_mode: "Markdown"
-      }),
-      muteHttpExceptions: true
-    });
-  } catch(e) {
-    Logger.log("Telegram Error: " + e.toString());
-  }
-}
-
-function sendTelegramWholesale(d, code, timeStr) {
-  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return;
-  try {
-    var msg = "🤝 *ĐẠI LÝ SỈ MỚI ĐĂNG KÝ #" + code + "*\n\n" +
-              "👤 *Đối tác:* " + (d.name || "Khách sỉ") + "\n" +
-              "📞 *SĐT / Zalo:* " + (d.phone || "Chưa có") + "\n" +
-              "📍 *Khu vực:* " + (d.area || "Toàn quốc") + "\n" +
-              "🏢 *Mô hình:* " + (d.businessModel || "Đại lý") + "\n" +
-              "📝 *Nhu cầu:* " + (d.note || "Tư vấn bảng giá") + "\n" +
-              "⏰ *Thời gian:* " + timeStr + "\n\n" +
-              "👉 [Bấm Vào Đây Để Mở Trang Quản Trị](https://mambacokhanhhoa.pages.dev/admin.html)";
-
-    var url = "https://api.telegram.org/bot" + TELEGRAM_BOT_TOKEN + "/sendMessage";
-    UrlFetchApp.fetch(url, {
-      method: "post",
-      contentType: "application/json",
-      payload: JSON.stringify({
-        chat_id: TELEGRAM_CHAT_ID,
-        text: msg,
-        parse_mode: "Markdown"
-      }),
-      muteHttpExceptions: true
-    });
-  } catch(e) {
-    Logger.log("Telegram Wholesale Error: " + e.toString());
-  }
-}
 
 // ========================================================
 // HỆ THỐNG GỬI WEB PUSH THẲNG TỪ GOOGLE CLOUD VỀ ĐIỆN THOẠI

@@ -273,30 +273,6 @@ module.exports = async (req, res) => {
       ).catch(e => console.warn('Lỗi push admin:', e));
     }
 
-    // 5. Gửi thông báo Telegram nếu có cấu hình
-    const telegram = subData.telegram || {};
-    if (telegram.botToken && telegram.chatId) {
-      try {
-        const tgText = `💰 <b>SEPAY XÁC NHẬN TIỀN VỀ TÀI KHOẢN!</b>\n\n` +
-                       `📌 <b>Mã đơn:</b> <code>#${matchedOrderCode}</code>\n` +
-                       `💵 <b>Số tiền:</b> <code>${amount.toLocaleString('vi-VN')} đ</code>\n` +
-                       `🏦 <b>Ngân hàng:</b> ${body.gateway || 'Tự động'}\n` +
-                       `📝 <b>Nội dung:</b> ${rawContent}\n` +
-                       `⏰ <b>Thời gian:</b> ${new Date().toLocaleString('vi-VN')}\n\n` +
-                       `👉 <a href="https://mambacokhanhhoa.vercel.app/admin.html?viewNotif=${encodeURIComponent(matchedOrderCode)}">Xem chi tiết đơn hàng trong Admin</a>`;
-
-        fetch(`https://api.telegram.org/bot${telegram.botToken}/sendMessage`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            chat_id: telegram.chatId,
-            text: tgText,
-            parse_mode: 'HTML'
-          })
-        }).catch(() => {});
-      } catch(e) {}
-    }
-
     return res.status(200).json({
       success: true,
       message: `Đã xác nhận thanh toán đơn #${matchedOrderCode} thành công!`,

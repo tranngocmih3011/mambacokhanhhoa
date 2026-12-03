@@ -30,11 +30,9 @@ module.exports = async (req, res) => {
       const storeRes = await fetch(STORAGE_URL);
       const storeData = await storeRes.json();
       const subs = (storeData && storeData.data && storeData.data.subs) || [];
-      const telegram = (storeData && storeData.data && storeData.data.telegram) || {};
       return res.status(200).json({
         success: true,
         devicesCount: subs.length,
-        telegramConfigured: !!(telegram.botToken && telegram.chatId),
         lastUpdated: storeData.updatedAt || storeData.createdAt
       });
     } catch (e) {
@@ -50,8 +48,7 @@ module.exports = async (req, res) => {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
     const action = body.action || 'save_subscription';
 
-    // Xác thực sessionToken quản trị qua Google Apps Script cho thao tác nhạy cảm
-    if (action === 'save_telegram' || action === 'save_subscription') {
+    if (action === 'save_subscription') {
       const sessionToken = String(body.sessionToken || '').trim();
       if (!sessionToken || !GOOGLE_SCRIPT_URL) {
         return res.status(401).json({ error: 'Unauthorized: Yêu cầu phiên đăng nhập quản trị hợp lệ' });
@@ -80,38 +77,12 @@ module.exports = async (req, res) => {
     }
 
     if (!storeData || !storeData.data) {
-      storeData = { name: 'baco_subscriptions', data: { subs: [], telegram: { botToken: '', chatId: '' } } };
+      storeData = { name: 'baco_subscriptions', data: { subs: [] } };
     }
 
     let subs = storeData.data.subs || [];
-    let telegram = storeData.data.telegram || { botToken: '', chatId: '' };
 
-    // Nhánh A: Cấu hình Telegram Bot
-    if (action === 'save_telegram') {
-      const { botToken, chatId } = body;
-      telegram = {
-        botToken: (botToken || '').trim(),
-        chatId: (chatId || '').trim()
-      };
-      storeData.data.telegram = telegram;
-
-      await fetch(STORAGE_URL, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: 'baco_subscriptions',
-          data: storeData.data
-        })
-      });
-
-      return res.status(200).json({
-        success: true,
-        message: 'Cấu hình Telegram Bot thành công',
-        telegramConfigured: !!(telegram.botToken && telegram.chatId)
-      });
-    }
-
-    // Nhánh B: Lưu Push Subscription thiết bị (iPhone / Android / PC)
+    // Lưu Push Subscription thiết bị (iPhone / Android / PC)
     const { subscription, userAgent } = body;
     if (!subscription || !subscription.endpoint) {
       return res.status(400).json({ error: 'Thiếu subscription endpoint' });

@@ -1862,56 +1862,6 @@
         </div>
     </div>
 
-    <!-- MODAL CẤU HÌNH BÁO ĐƠN TỨC THÌ VỀ TELEGRAM BOT (ĐÁNH THỨC IPHONE KHI KHÓA MÁY) -->
-    <div id="telegramGuideModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-                <div class="flex items-center space-x-2">
-                    <span class="text-2xl">✈️</span>
-                    <div>
-                        <h3 class="text-base font-bold text-slate-900">Báo Đơn Telegram (Chuông Kêu Khi Khóa Máy)</h3>
-                        <p class="text-xs text-slate-500">Đánh thức iPhone 100% dù tắt màn hình hay ở ngoài MH chính</p>
-                    </div>
-                </div>
-                <button onclick="closeTelegramGuideModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
-            </div>
-
-            <div class="text-xs text-slate-600 space-y-2 bg-sky-50/70 p-3.5 rounded-2xl border border-sky-200">
-                <p class="font-bold text-sky-950">💡 Cách kết nối Telegram siêu nhanh (1 phút):</p>
-                <ol class="list-decimal pl-4 space-y-1.5 text-sky-900">
-                    <li>Mở app <strong>Telegram</strong> trên iPhone, tìm bot <strong>@BotFather</strong>.</li>
-                    <li>Gửi lệnh <code>/newbot</code>, đặt tên cho bot. Bạn sẽ nhận được <strong>Bot Token</strong> (dạng <code>789123456:AAH...</code>).</li>
-                    <li>Tìm bot <strong>@userinfobot</strong>, bấm <strong>Start</strong> để lấy <strong>Chat ID</strong> (dạng dãy số <code>987654321</code>).</li>
-                    <li>Dán vào 2 ô bên dưới rồi bấm <strong>Lưu & Thử Gửi Báo Đơn</strong>!</li>
-                </ol>
-            </div>
-
-            <div class="space-y-3">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Telegram Bot Token:</label>
-                    <input type="text" id="tgBotTokenInput" placeholder="Ví dụ: 789123456:AAH..." 
-                           class="w-full text-xs px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-sky-500 font-mono">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Telegram Chat ID Của Bạn:</label>
-                    <input type="text" id="tgChatIdInput" placeholder="Ví dụ: 987654321" 
-                           class="w-full text-xs px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-sky-500 font-mono">
-                </div>
-            </div>
-
-            <div class="flex items-center space-x-2 pt-1">
-                <button type="button" onclick="saveAndTestTelegramConfig()" 
-                        class="flex-1 bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl text-xs shadow transition flex items-center justify-center space-x-1.5 ios-press">
-                    <span>🚀</span>
-                    <span>Lưu & Bắn Thử Báo Đơn</span>
-                </button>
-                <button type="button" onclick="closeTelegramGuideModal()" 
-                        class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition">
-                    Đóng
-                </button>
-            </div>
-        </div>
-    </div>
 
     <!-- KHUNG IN BÁO CÁO CHUẨN A4 / PDF (Ẩn trên màn hình thường, tự động hiển thị khi bấm In) -->
     <div id="printableReportArea" class="p-6"></div>
@@ -6015,29 +5965,6 @@
         }
 
 
-        async function openTelegramGuideModal() {
-            const m = document.getElementById('telegramGuideModal');
-            if (m) m.classList.remove('hidden');
-            try {
-                const res = await fetch('https://api.restful-api.dev/objects/ff808181a09d98f701a15e3ab16c3de8');
-                if (res.ok) {
-                    const d = await res.json();
-                    if (d && d.data && d.data.telegram) {
-                        const tokenEl = document.getElementById('tgBotTokenInput');
-                        const chatEl = document.getElementById('tgChatIdInput');
-                        if (tokenEl && !tokenEl.value) tokenEl.value = d.data.telegram.botToken || '';
-                        if (chatEl && !chatEl.value) chatEl.value = d.data.telegram.chatId || '';
-                    }
-                }
-            } catch(e) {}
-        }
-
-        function closeTelegramGuideModal() {
-            const m = document.getElementById('telegramGuideModal');
-            if (m) m.classList.add('hidden');
-        }
-
-
         // ================= TRUNG TÂM THÔNG BÁO (NOTIFICATION CENTER) =================
         function syncNotificationsFromData(allowAlert = false) {
             let readIds = new Set();
@@ -6975,49 +6902,6 @@
             }).catch(err => {
                 console.warn('Lỗi push:', err);
             });
-        }
-
-        async function saveAndTestTelegramConfig() {
-            const botToken = (document.getElementById('tgBotTokenInput').value || '').trim();
-            const chatId = (document.getElementById('tgChatIdInput').value || '').trim();
-            if (!botToken || !chatId) {
-                showAdminToast('Vui lòng điền đầy đủ Bot Token và Chat ID!', 'error');
-                return;
-            }
-
-            try {
-                const res = await fetch('/api/push-subscribe', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        action: 'save_telegram',
-                        sessionToken: activeSheetSession ? activeSheetSession.token : '',
-                        botToken: botToken,
-                        chatId: chatId
-                    })
-                });
-                const data = await res.json();
-                if (data && data.success) {
-                    const pushRes = await fetch('/api/send-push', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            title: 'KẾT NỐI THÀNH CÔNG',
-                            body: 'Hệ thống báo đơn Nước Mắm Ba Cô đã kết nối thành công!',
-                            code: 'TEST_TG'
-                        })
-                    });
-                    const pushData = await pushRes.json();
-                    if (pushData && pushData.telegramSent) {
-                        showAdminToast('Đã kết nối Telegram thành công!', 'success');
-                        closeTelegramGuideModal();
-                    } else {
-                        showAdminToast('Đã lưu cấu hình!', 'info');
-                    }
-                }
-            } catch(err) {
-                showAdminToast('Lỗi kết nối: ' + err.message, 'error');
-            }
         }
 
         function triggerSystemPushNotification(title, body, data = {}) {
