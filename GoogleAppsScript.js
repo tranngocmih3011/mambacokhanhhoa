@@ -1556,15 +1556,16 @@ function hmacSignHex_(payload, secret) {
   return bytesToHex_(Utilities.computeHmacSha256Signature(String(payload || ""), String(secret || "")));
 }
 
-// PBKDF2-HMAC-SHA256 (RFC 2898) với 10.000 vòng lặp + Salt ngẫu nhiên + Pepper
+// PBKDF2-HMAC-SHA256 (RFC 2898) tương thích chuẩn Byte[] của Google Apps Script + Salt + Pepper
 function pbkdf2HmacSha256_(password, salt, iterations, pepper) {
-  var iters = Math.max(1000, Math.min(20000, Number(iterations) || 10000));
-  var pwdKey = String(pepper || "") + ":" + String(password || "");
-  var blockInput = String(salt || "") + "\x00\x00\x00\x01";
-  var u = Utilities.computeHmacSha256Signature(blockInput, pwdKey);
+  var iters = Math.max(1000, Math.min(10000, Number(iterations) || 2000));
+  var pwdKeyStr = String(pepper || "") + ":" + String(password || "");
+  var keyBytes = Utilities.newBlob(pwdKeyStr, "text/plain", "key").getBytes();
+  var blockBytes = Utilities.newBlob(String(salt || "") + "\x00\x00\x00\x01", "text/plain", "salt").getBytes();
+  var u = Utilities.computeHmacSha256Signature(blockBytes, keyBytes);
   var t = u.slice();
   for (var i = 1; i < iters; i++) {
-    u = Utilities.computeHmacSha256Signature(u, pwdKey);
+    u = Utilities.computeHmacSha256Signature(u, keyBytes);
     for (var j = 0; j < t.length; j++) {
       t[j] = t[j] ^ u[j];
     }
@@ -1573,7 +1574,7 @@ function pbkdf2HmacSha256_(password, salt, iterations, pepper) {
 }
 
 function hashPasswordWithSalt_(password, salt, pepper) {
-  var iterations = 10000;
+  var iterations = 2000;
   var dk = pbkdf2HmacSha256_(password, salt, iterations, pepper);
   return "baco$pbkdf2$" + iterations + "$" + salt + "$" + dk;
 }
@@ -1816,6 +1817,7 @@ function datMatKhauQuanTri(username, plainPassword, role) {
   var salt = sha256Hex_(Utilities.getUuid() + ":" + Date.now()).slice(0, 24);
   var hashed = hashPasswordWithSalt_(pw, salt, sec.AUTH_PEPPER);
   bumpUserTokenVersion_(uname);
+  try { CacheService.getScriptCache().remove("BF_" + uname.slice(0, 48)); } catch (ce) {}
 
   var lastRow = userSheet.getLastRow();
   if (lastRow >= 3) {
@@ -2592,15 +2594,15 @@ function moHopThoaiDatMatKhau() {
   var uRes = ui.prompt("Đặt / Đổi Mật Khẩu Quản Trị", "Nhập tên đăng nhập (mặc định: admin):", ui.ButtonSet.OK_CANCEL);
   if (uRes.getSelectedButton() !== ui.Button.OK) return;
   var uname = String(uRes.getResponseText() || "admin").trim().toLowerCase() || "admin";
-  var pRes = ui.prompt("Nhập Mật Khẩu Mới cho '" + uname + "'", "Nên dùng ít nhất 8–12 ký tự (sẽ được tự động băm SHA-256):", ui.ButtonSet.OK_CANCEL);
+  var pRes = ui.prompt("Nhập Mật Khẩu Mới cho '" + uname + "'", "Phải có ít nhất 8 ký tự (sẽ được băm PBKDF2-HMAC-SHA256):", ui.ButtonSet.OK_CANCEL);
   if (pRes.getSelectedButton() !== ui.Button.OK) return;
   var pw = String(pRes.getResponseText() || "");
-  if (pw.length < 6) {
-    ui.alert("Mật khẩu phải có ít nhất 6 ký tự.");
+  if (pw.length < 8) {
+    ui.alert("⚠️ Mật khẩu phải có ít nhất 8 ký tự.");
     return;
   }
   datMatKhauQuanTri(uname, pw);
-  ui.alert("✅ Đã lưu & mã hóa mật khẩu cho tài khoản '" + uname + "' thành công!");
+  ui.alert("✅ Đã lưu & mã hóa PBKDF2 mật khẩu cho tài khoản '" + uname + "' thành công! (Đồng thời đã mở khóa nếu tài khoản bị tạm khóa trước đó)");
 }
 
 function chayMaHoaMatKhauUI() {
