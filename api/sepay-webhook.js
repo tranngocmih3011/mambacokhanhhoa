@@ -13,6 +13,8 @@ const SEPAY_WEBHOOK_SECRET = process.env.SEPAY_WEBHOOK_SECRET || '';
 const GAS_WEBHOOK_SECRET = process.env.GAS_WEBHOOK_SECRET || '';
 
 const ALLOWED_ORIGINS = new Set([
+  'https://mambacokhanhhoa.com',
+  'https://www.mambacokhanhhoa.com',
   'https://mambacokhanhhoa.pages.dev',
   'https://mambacokhanhhoa.vercel.app'
 ]);
@@ -95,7 +97,7 @@ if (VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY) {
 
 module.exports = async (req, res) => {
   const origin = req.headers.origin || '';
-  const corsOrigin = ALLOWED_ORIGINS.has(origin) ? origin : 'https://mambacokhanhhoa.pages.dev';
+  const corsOrigin = ALLOWED_ORIGINS.has(origin) ? origin : 'https://mambacokhanhhoa.com';
   res.setHeader('Access-Control-Allow-Origin', corsOrigin);
   res.setHeader('Vary', 'Origin');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');

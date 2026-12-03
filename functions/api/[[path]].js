@@ -1,16 +1,18 @@
 // functions/api/[[path]].js - Cloudflare Pages Function Reverse Proxy (Hardened)
 const ALLOWED_ORIGINS = new Set([
+  'https://mambacokhanhhoa.com',
+  'https://www.mambacokhanhhoa.com',
   'https://mambacokhanhhoa.pages.dev',
   'https://mambacokhanhhoa.vercel.app',
 ]);
 
 function resolveCorsOrigin(request) {
   const origin = request.headers.get('Origin') || '';
-  if (!origin) return 'https://mambacokhanhhoa.pages.dev';
+  if (!origin) return 'https://mambacokhanhhoa.com';
   if (ALLOWED_ORIGINS.has(origin) || /^https:\/\/[a-z0-9-]+\.mambacokhanhhoa\.pages\.dev$/i.test(origin)) {
     return origin;
   }
-  return 'https://mambacokhanhhoa.pages.dev';
+  return 'https://mambacokhanhhoa.com';
 }
 
 export async function onRequest(context) {

@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin.html
 Disallow: /functions/
 
-Sitemap: https://nuocmambacokhanhhoa.pages.dev/sitemap.xml
+Sitemap: https://mambacokhanhhoa.com/sitemap.xml

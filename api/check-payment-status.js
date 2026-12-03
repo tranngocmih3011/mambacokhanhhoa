@@ -3,6 +3,8 @@ const STORAGE_URL = process.env.PAID_STORAGE_URL || '';
 const GOOGLE_SCRIPT_URL = process.env.GOOGLE_SCRIPT_URL || '';
 
 const ALLOWED_ORIGINS = new Set([
+  'https://mambacokhanhhoa.com',
+  'https://www.mambacokhanhhoa.com',
   'https://mambacokhanhhoa.pages.dev',
   'https://mambacokhanhhoa.vercel.app'
 ]);
@@ -30,7 +32,7 @@ function isOrderCodeMatch(paidCode, queryCode) {
 
 module.exports = async (req, res) => {
   const origin = req.headers.origin || '';
-  const corsOrigin = ALLOWED_ORIGINS.has(origin) ? origin : 'https://mambacokhanhhoa.pages.dev';
+  const corsOrigin = ALLOWED_ORIGINS.has(origin) ? origin : 'https://mambacokhanhhoa.com';
   res.setHeader('Access-Control-Allow-Origin', corsOrigin);
   res.setHeader('Vary', 'Origin');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
