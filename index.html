@@ -1879,7 +1879,7 @@
                 </div>
 
                 <!-- Mã giảm giá (Voucher) -->
-                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 space-y-2">
+                <div id="checkoutVoucherSection" class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 space-y-2">
                     <div class="flex items-center justify-between text-xs">
                         <span class="font-semibold text-slate-700">🏷️ Mã giảm giá / Freeship</span>
                         <span class="text-[11px] text-slate-500">Chạm để chọn nhanh</span>
@@ -2562,7 +2562,7 @@
                 : [];
             try {
                 const stored = JSON.parse(localStorage.getItem('baco_vouchers') || 'null');
-                if (Array.isArray(stored) && stored.length > 0) {
+                if (Array.isArray(stored)) {
                     return stored.filter(v => v && v.code && v.active !== false);
                 }
             } catch (e) {}
@@ -2571,13 +2571,22 @@
 
         function renderCheckoutVoucherChips() {
             const box = document.getElementById('checkoutVoucherChips');
-            if (!box) return;
+            const section = document.getElementById('checkoutVoucherSection');
             const vouchers = getCheckoutAvailableVouchers();
             if (!vouchers.length) {
-                box.innerHTML = '';
+                if (box) box.innerHTML = '';
+                if (section) section.classList.add('hidden');
+                if (activeCheckoutVoucher) {
+                    clearCheckoutVoucher(true);
+                }
                 return;
             }
+            if (section) section.classList.remove('hidden');
             const activeCode = (activeCheckoutVoucher && activeCheckoutVoucher.code) ? String(activeCheckoutVoucher.code).toUpperCase() : '';
+            if (activeCode && !vouchers.some(v => String(v.code || '').trim().toUpperCase() === activeCode)) {
+                clearCheckoutVoucher(true);
+            }
+            if (!box) return;
             box.innerHTML = vouchers.map(v => {
                 const code = String(v.code).trim().toUpperCase();
                 const isSelected = activeCode === code;
@@ -2595,6 +2604,14 @@
                 </button>`;
             }).join('');
         }
+
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'baco_vouchers') {
+                renderCheckoutVoucherChips();
+                updateSingleProductPricePreview();
+                updateCartUI();
+            }
+        });
 
         function selectQuickVoucher(code) {
             const input = document.getElementById('voucherCodeInput');
@@ -3655,6 +3672,20 @@
                 'recipe3Title', 'recipe3Desc', 'recipe3Img'
             ]);
             const PUBLIC_CATALOG_URL = "https://script.google.com/macros/s/AKfycbwebXDUV66ufVUa9tWkK5ZFP0WkVwejPf0CfWqwE64TjPU8RBMaQOc1pNRNgyAZwClQuQ/exec?action=get_public_catalog&_t=" + Date.now();
+            const PUBLIC_VOUCHERS_URL = "https://script.google.com/macros/s/AKfycbwebXDUV66ufVUa9tWkK5ZFP0WkVwejPf0CfWqwE64TjPU8RBMaQOc1pNRNgyAZwClQuQ/exec?action=get_vouchers&_t=" + Date.now();
+
+            // Đồng bộ trạng thái bật/tắt mã giảm giá trực tiếp từ máy chủ để ẩn ngay mã đã tắt trên mọi thiết bị
+            fetch(PUBLIC_VOUCHERS_URL, { cache: 'no-store', redirect: 'follow' })
+                .then(r => r.ok ? r.json() : null)
+                .then(j => {
+                    if (j && j.status === 'success' && Array.isArray(j.vouchers)) {
+                        localStorage.setItem('baco_vouchers', JSON.stringify(j.vouchers));
+                        renderCheckoutVoucherChips();
+                        updateSingleProductPricePreview();
+                        updateCartUI();
+                    }
+                })
+                .catch(() => {});
             const sanitizeCmsEntry = (k, rawVal) => {
                 let v = rawVal !== null && rawVal !== undefined ? String(rawVal) : '';
                 if (k === 'heroBgImg' && (v.includes('photo-1507525428034-b723cf961d3e') || v === './pictrure/banner_khanhhoa.jpg')) {

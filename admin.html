@@ -1311,12 +1311,9 @@
                             <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-700 flex items-center justify-center text-sm shadow-sm shrink-0">🏷️</span>
                             <div>
                                 <h2 class="font-bold text-sm text-[#1c1c1e]">Quản Lý Mã Giảm Giá / Voucher</h2>
-                                <p class="text-[11px] text-[#8E8E93]">Tạo mã khuyến mãi mới và đồng bộ lên Cơ sở dữ liệu.</p>
+                                <p class="text-[11px] text-[#8E8E93]">Mọi thao tác thêm, bật/tắt hoặc xóa mã đều tự động đồng bộ tức thì lên trang chủ.</p>
                             </div>
                         </div>
-                        <button type="button" onclick="syncVouchersToSheet()" class="bg-[#34C759] hover:bg-emerald-600 text-white text-xs font-semibold px-3 py-2 rounded-xl transition ios-press shrink-0">
-                            ☁️ Đồng bộ dữ liệu
-                        </button>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-6 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
@@ -2720,6 +2717,10 @@
                     localStorage.setItem('baco_site_content', JSON.stringify(mergedCfg));
                     loadSiteContentIntoAdmin();
                 }
+                if (Array.isArray(res.vouchers) && !isSavingAdminData && !recentlySaved) {
+                    localStorage.setItem('baco_vouchers', JSON.stringify(res.vouchers));
+                    if (typeof renderAdminVouchers === 'function') renderAdminVouchers();
+                }
             } catch (err) {
                 console.error("Lỗi đồng bộ dữ liệu quản trị:", err);
             }
@@ -3509,7 +3510,7 @@
                     return defaults;
                 }
                 const parsed = JSON.parse(raw);
-                return Array.isArray(parsed) && parsed.length > 0 ? parsed : defaults;
+                return Array.isArray(parsed) ? parsed : defaults;
             } catch (e) {
                 return defaults;
             }
@@ -3520,7 +3521,7 @@
             if (!container) return;
             const list = getAdminVouchersList();
             if (list.length === 0) {
-                container.innerHTML = '<p class="text-xs text-[#8E8E93] py-6 text-center">Chưa có mã giảm giá nào.</p>';
+                container.innerHTML = '<p class="text-xs text-[#8E8E93] py-6 text-center">Chưa có mã giảm giá nào (phần mã giảm giá trên trang chủ sẽ tự động ẩn).</p>';
                 return;
             }
             container.innerHTML = list.map((v) => {
@@ -3546,7 +3547,26 @@
             }).join('');
         }
 
-        function saveAdminVoucher() {
+        async function persistVouchersAuto(list, successMsg) {
+            isSavingAdminData = true;
+            lastLocalAdminSaveAt = Date.now();
+            localStorage.setItem('baco_vouchers', JSON.stringify(list));
+            renderAdminVouchers();
+            try {
+                const ok = await syncToGoogleSheet({ action: 'save_vouchers', vouchers: list });
+                lastLocalAdminSaveAt = Date.now();
+                if (ok) {
+                    if (successMsg) showAdminToast(successMsg, 'success');
+                } else {
+                    showAdminToast('Chưa đồng bộ được mã giảm giá lên Cơ sở dữ liệu. Vui lòng thử lại!', 'error');
+                }
+                return ok;
+            } finally {
+                isSavingAdminData = false;
+            }
+        }
+
+        async function saveAdminVoucher() {
             const code = String((document.getElementById('newVoucherCode') || {}).value || '').trim().toUpperCase();
             const type = String((document.getElementById('newVoucherType') || {}).value || 'fixed');
             const value = Number((document.getElementById('newVoucherValue') || {}).value || 0);
@@ -3561,36 +3581,33 @@
             const item = { code, type, value: type === 'freeship' ? 30000 : value, minOrder, active: true, note: note || `Mã ưu đãi ${code}` };
             if (idx >= 0) list[idx] = item;
             else list.unshift(item);
-            localStorage.setItem('baco_vouchers', JSON.stringify(list));
             ['newVoucherCode', 'newVoucherValue', 'newVoucherNote'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.value = '';
             });
-            renderAdminVouchers();
-            showAdminToast(`Đã lưu mã ${code}! Bấm "Đồng bộ dữ liệu" để lưu lên Cơ sở dữ liệu.`, 'success');
+            await persistVouchersAuto(list, `Đã lưu mã ${code} & tự động cập nhật lên trang chủ!`);
         }
 
-        function toggleVoucherActive(code) {
+        async function toggleVoucherActive(code) {
             const list = getAdminVouchersList();
             const item = list.find(v => String(v.code).toUpperCase() === String(code).toUpperCase());
             if (!item) return;
             item.active = item.active === false;
-            localStorage.setItem('baco_vouchers', JSON.stringify(list));
-            renderAdminVouchers();
+            const msg = item.active
+                ? `Đã bật mã ${item.code} & hiện trên trang chủ!`
+                : `Đã tắt mã ${item.code} & tự động ẩn khỏi trang chủ!`;
+            await persistVouchersAuto(list, msg);
         }
 
-        function deleteAdminVoucher(code) {
+        async function deleteAdminVoucher(code) {
             if (!confirm(`Xóa mã giảm giá ${code}?`)) return;
             const list = getAdminVouchersList().filter(v => String(v.code).toUpperCase() !== String(code).toUpperCase());
-            localStorage.setItem('baco_vouchers', JSON.stringify(list));
-            renderAdminVouchers();
-            showAdminToast(`Đã xóa mã ${code}!`, 'info');
+            await persistVouchersAuto(list, `Đã xóa mã ${code} & cập nhật lên trang chủ!`);
         }
 
         async function syncVouchersToSheet() {
             const list = getAdminVouchersList();
-            await syncToGoogleSheet({ action: 'save_vouchers', vouchers: list });
-            showAdminToast('Đã đồng bộ danh sách mã giảm giá lên Tab "Voucher"!', 'success');
+            await persistVouchersAuto(list, 'Đã đồng bộ danh sách mã giảm giá lên Tab "Voucher"!');
         }
 
         // ================= XỬ LÝ ĐƠN HÀNG MOBILE-FIRST =================
