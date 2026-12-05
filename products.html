@@ -2615,6 +2615,38 @@
         async function syncCatalogFromGoogleSheet() {
             const SHEET_ID = '1ZvX_-wHeoc6fcv43hW_Jj-blOagtsFJiazorJJ8pBBw';
             try {
+                const resApi = await fetch(`${GOOGLE_SCRIPT_URL}?action=get_public_catalog&_t=${Date.now()}`, { cache: 'no-store', redirect: 'follow' });
+                if (resApi.ok) {
+                    const jsonApi = await resApi.json();
+                    if (jsonApi && jsonApi.status === 'success') {
+                        if (jsonApi.siteContent && Object.keys(jsonApi.siteContent).length > 0) {
+                            localStorage.setItem('baco_site_content', JSON.stringify(jsonApi.siteContent));
+                            applyBrandInfo();
+                        }
+                        if (Array.isArray(jsonApi.products) && jsonApi.products.length > 0) {
+                            const normalizedProds = jsonApi.products.map(p => ({
+                                id: String(p.id || '').trim(),
+                                name: String(p.name || '').trim(),
+                                price: Number(p.price) || 150000,
+                                unit: String(p.unit || 'Chai 500ml'),
+                                category: String(p.category || 'Mắm Nhĩ Thượng Hạng'),
+                                tag: String(p.tag || 'Đặc Biệt'),
+                                inStock: Boolean(p.inStock) && Number(p.stock) > 0,
+                                stock: Math.max(0, Math.floor(Number(p.stock) || 0)),
+                                desc: String(p.desc || ''),
+                                image: String(p.image || './pictrure/1.jpg')
+                            })).filter(p => p.id && p.name);
+                            if (normalizedProds.length > 0) {
+                                localStorage.setItem('baco_products', JSON.stringify(normalizedProds));
+                                loadCatalogProducts();
+                            }
+                        }
+                        return;
+                    }
+                }
+            } catch (e) {}
+
+            try {
                 const urlProd = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent('SanPham')}&_t=${Date.now()}`;
                 const resProd = await fetch(urlProd, { cache: 'no-store' });
                 const textProd = await resProd.text();

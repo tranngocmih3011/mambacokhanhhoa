@@ -3654,7 +3654,79 @@
                 'recipe2Title', 'recipe2Desc', 'recipe2Img',
                 'recipe3Title', 'recipe3Desc', 'recipe3Img'
             ]);
-            // 1. Đồng bộ Nội dung Website từ tab NoiDungWeb (Luôn lấy dữ liệu mới nhất từ Google Sheet)
+            const PUBLIC_CATALOG_URL = "https://script.google.com/macros/s/AKfycbwebXDUV66ufVUa9tWkK5ZFP0WkVwejPf0CfWqwE64TjPU8RBMaQOc1pNRNgyAZwClQuQ/exec?action=get_public_catalog&_t=" + Date.now();
+            const sanitizeCmsEntry = (k, rawVal) => {
+                let v = rawVal !== null && rawVal !== undefined ? String(rawVal) : '';
+                if (k === 'heroBgImg' && (v.includes('photo-1507525428034-b723cf961d3e') || v === './pictrure/banner_khanhhoa.jpg')) {
+                    v = './pictrure/banner_khanhhoa.webp';
+                }
+                if (k === 'heroProductImg' && (v === './pictrure/1.jpg' || !v || v.includes('hero_bottle_large') || v === './pictrure/hero_bottle_dish.png')) {
+                    v = './pictrure/hero_bottle_dish.webp';
+                }
+                if (k === 'pillar2Img' && (!v || v === './pictrure/1.jpg' || v.includes('1518977676601'))) {
+                    v = './pictrure/pillar_salt.jpg';
+                }
+                if (k === 'pillar3Img' && (!v || v === './pictrure/1.jpg' || v.includes('1528825871115'))) {
+                    v = './pictrure/pillar_barrel.jpg';
+                }
+                if (k === 'recipe1Img' && (!v || v === './pictrure/1.jpg' || v.includes('1546069901'))) {
+                    v = './pictrure/recipe_thitkho.jpg';
+                }
+                if (k === 'recipe2Img' && (!v || v === './pictrure/1.jpg' || v.includes('1559847844'))) {
+                    v = './pictrure/recipe_mamtoiot.jpg';
+                }
+                if (k === 'recipe3Img' && (!v || v === './pictrure/1.jpg' || v.includes('1565680018434'))) {
+                    v = './pictrure/recipe_haisan.jpg';
+                }
+                return v;
+            };
+
+            // 0. Ưu tiên đồng bộ qua API công khai (hoạt động ngay cả khi Google Sheet khóa quyền Riêng Tư bảo mật)
+            let syncedViaPublicApi = false;
+            try {
+                const resApi = await fetch(PUBLIC_CATALOG_URL, { cache: 'no-store', redirect: 'follow' });
+                if (resApi.ok) {
+                    const jsonApi = await resApi.json();
+                    if (jsonApi && jsonApi.status === 'success') {
+                        if (jsonApi.siteContent && typeof jsonApi.siteContent === 'object') {
+                            const apiContent = {};
+                            let apiCount = 0;
+                            for (const [k, rawV] of Object.entries(jsonApi.siteContent)) {
+                                if (VALID_CMS_KEYS.has(k)) {
+                                    apiContent[k] = sanitizeCmsEntry(k, rawV);
+                                    apiCount++;
+                                }
+                            }
+                            if (apiCount > 0) {
+                                localStorage.setItem('baco_site_content', JSON.stringify(apiContent));
+                                applySiteContent();
+                            }
+                        }
+                        if (Array.isArray(jsonApi.products) && jsonApi.products.length > 0) {
+                            const normalizedProds = jsonApi.products.map(p => ({
+                                id: String(p.id || '').trim(),
+                                name: String(p.name || '').trim(),
+                                price: Number(p.price) || 150000,
+                                unit: String(p.unit || 'Chai 500ml'),
+                                category: String(p.category || 'Mắm Nhĩ Thượng Hạng'),
+                                tag: String(p.tag || 'Đặc Biệt'),
+                                inStock: Boolean(p.inStock) && Number(p.stock) > 0,
+                                stock: Math.max(0, Math.floor(Number(p.stock) || 0)),
+                                desc: String(p.desc || ''),
+                                image: String(p.image || './pictrure/hero_bottle_large.jpg')
+                            })).filter(p => p.id && p.name);
+                            if (normalizedProds.length > 0) {
+                                localStorage.setItem('baco_products', JSON.stringify(normalizedProds));
+                                loadDynamicProducts();
+                            }
+                        }
+                        syncedViaPublicApi = true;
+                    }
+                }
+            } catch (e) {}
+            if (syncedViaPublicApi) return;
+
+            // 1. Dự phòng: Đồng bộ Nội dung Website từ tab NoiDungWeb qua gviz
             try {
                 const urlCfg = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent('NoiDungWeb')}&_t=${Date.now()}`;
                 const resCfg = await fetch(urlCfg, { cache: 'no-store' });
@@ -3669,33 +3741,9 @@
                         const c = rowsCfg[i].c;
                         if (!c) continue;
                         const k = c[0] && c[0].v ? String(c[0].v).trim() : '';
-                        let v = c[1] && c[1].v !== null && c[1].v !== undefined ? String(c[1].v) : '';
-                        if (k === 'heroBgImg' && v.includes('photo-1507525428034-b723cf961d3e')) {
-                            v = './pictrure/banner_khanhhoa.webp';
-                        }
-                        if (k === 'heroProductImg' && (v === './pictrure/1.jpg' || !v || v.includes('hero_bottle_large') || v === './pictrure/hero_bottle_dish.png')) {
-                            v = './pictrure/hero_bottle_dish.webp';
-                        }
-                        if (k === 'heroBgImg' && v === './pictrure/banner_khanhhoa.jpg') {
-                            v = './pictrure/banner_khanhhoa.webp';
-                        }
-                        if (k === 'pillar2Img' && (!v || v === './pictrure/1.jpg' || v.includes('1518977676601'))) {
-                            v = './pictrure/pillar_salt.jpg';
-                        }
-                        if (k === 'pillar3Img' && (!v || v === './pictrure/1.jpg' || v.includes('1528825871115'))) {
-                            v = './pictrure/pillar_barrel.jpg';
-                        }
-                        if (k === 'recipe1Img' && (!v || v === './pictrure/1.jpg' || v.includes('1546069901'))) {
-                            v = './pictrure/recipe_thitkho.jpg';
-                        }
-                        if (k === 'recipe2Img' && (!v || v === './pictrure/1.jpg' || v.includes('1559847844'))) {
-                            v = './pictrure/recipe_mamtoiot.jpg';
-                        }
-                        if (k === 'recipe3Img' && (!v || v === './pictrure/1.jpg' || v.includes('1565680018434'))) {
-                            v = './pictrure/recipe_haisan.jpg';
-                        }
+                        const rawV = c[1] && c[1].v !== null && c[1].v !== undefined ? String(c[1].v) : '';
                         if (k && VALID_CMS_KEYS.has(k)) {
-                            sheetContent[k] = v;
+                            sheetContent[k] = sanitizeCmsEntry(k, rawV);
                             count++;
                         }
                     }

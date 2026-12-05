@@ -252,7 +252,7 @@
         }
     </style>
     <!-- Precompiled Tailwind CSS (đặt sau <style> để giữ đúng thứ tự ưu tiên) -->
-    <link rel="stylesheet" href="./assets/admin.css?v=20261125b">
+    <link rel="stylesheet" href="./assets/admin.css?v=20261205a">
 </head>
 <body class="bg-[#f5f7fb] text-[#1a1f36] antialiased min-h-screen flex flex-col pb-safe-bottom">
 
@@ -917,11 +917,11 @@
                                 <div class="flex items-center space-x-3">
                                     <img id="preview_cms_heroBgImg" src="./pictrure/banner_khanhhoa.webp" alt="Preview" class="w-16 h-14 rounded-lg object-cover border border-black/[0.08] shrink-0">
                                     <div class="flex-1 space-y-1.5">
-                                        <input type="file" id="file_cms_heroBgImg" accept="image/*" class="hidden" onchange="handleCmsImageSelect(event, 'heroBgImg')">
+                                        <input type="file" id="file_cms_heroBgImg" accept="image/*" class="sr-only" onchange="handleCmsImageSelect(event, 'heroBgImg')">
                                         <div class="flex gap-1.5">
-                                            <button type="button" onclick="document.getElementById('file_cms_heroBgImg').click()" class="flex-1 bg-white border border-black/[0.1] text-[#1c1c1e] text-xs font-medium px-2 py-1.5 rounded-lg transition ios-press">
-                                                Chọn ảnh
-                                            </button>
+                                            <label for="file_cms_heroBgImg" class="flex-1 bg-white border border-black/[0.1] text-[#1c1c1e] text-xs font-medium px-2 py-1.5 rounded-lg transition ios-press cursor-pointer text-center select-none">
+                                                📷 Chọn ảnh
+                                            </label>
                                             <button type="button" onclick="setPresetCmsImage('heroBgImg', './pictrure/banner_khanhhoa.webp')" class="bg-white border border-black/[0.1] text-[#8E8E93] text-xs font-medium px-2 py-1.5 rounded-lg transition ios-press" title="Ảnh gốc">
                                                 Ảnh gốc
                                             </button>
@@ -936,11 +936,11 @@
                                 <div class="flex items-center space-x-3">
                                     <img id="preview_cms_heroProductImg" src="./pictrure/hero_bottle_dish.webp" alt="Preview" class="w-16 h-14 rounded-lg object-contain bg-slate-900/10 p-1 border border-black/[0.08] shrink-0">
                                     <div class="flex-1 space-y-1.5">
-                                        <input type="file" id="file_cms_heroProductImg" accept="image/*" class="hidden" onchange="handleCmsImageSelect(event, 'heroProductImg')">
+                                        <input type="file" id="file_cms_heroProductImg" accept="image/*" class="sr-only" onchange="handleCmsImageSelect(event, 'heroProductImg')">
                                         <div class="flex gap-1.5">
-                                            <button type="button" onclick="document.getElementById('file_cms_heroProductImg').click()" class="flex-1 bg-white border border-black/[0.1] text-[#1c1c1e] text-xs font-medium px-2 py-1.5 rounded-lg transition ios-press">
-                                                Chọn ảnh
-                                            </button>
+                                            <label for="file_cms_heroProductImg" class="flex-1 bg-white border border-black/[0.1] text-[#1c1c1e] text-xs font-medium px-2 py-1.5 rounded-lg transition ios-press cursor-pointer text-center select-none">
+                                                📷 Chọn ảnh
+                                            </label>
                                             <button type="button" onclick="setPresetCmsImage('heroProductImg', './pictrure/hero_bottle_dish.webp')" class="bg-white border border-black/[0.1] text-[#8E8E93] text-xs font-medium px-2 py-1.5 rounded-lg transition ios-press" title="Ảnh gốc">
                                                 Ảnh gốc
                                             </button>
@@ -983,12 +983,12 @@
                             <div class="flex items-center space-x-3">
                                 <img id="preview_cms_headerLogo" src="./pictrure/logo.JPG" alt="Logo Preview" class="w-14 h-14 rounded-full object-cover border-2 border-sky-500/80 shadow-xs bg-white shrink-0">
                                 <div class="flex-1 space-y-1.5">
-                                    <input type="file" id="file_cms_headerLogo" accept="image/*" class="hidden" onchange="handleCmsImageSelect(event, 'headerLogo')">
+                                    <input type="file" id="file_cms_headerLogo" accept="image/*" class="sr-only" onchange="handleCmsImageSelect(event, 'headerLogo')">
                                     <div class="flex gap-2">
-                                        <button type="button" onclick="document.getElementById('file_cms_headerLogo').click()" class="flex-1 bg-white border border-black/[0.1] text-[#1c1c1e] text-xs font-medium py-1.5 px-3 rounded-lg transition ios-press flex items-center justify-center space-x-1">
+                                        <label for="file_cms_headerLogo" class="flex-1 bg-white border border-black/[0.1] text-[#1c1c1e] text-xs font-medium py-1.5 px-3 rounded-lg transition ios-press flex items-center justify-center space-x-1 cursor-pointer select-none">
                                             <span>📷</span>
                                             <span>Tải ảnh từ máy / điện thoại</span>
-                                        </button>
+                                        </label>
                                         <button type="button" onclick="setPresetCmsImage('headerLogo', './pictrure/logo.JPG')" class="bg-white border border-black/[0.1] text-[#8E8E93] text-xs font-medium py-1.5 px-2.5 rounded-lg transition ios-press" title="Dùng logo gốc">
                                             Logo gốc
                                         </button>
@@ -1106,8 +1106,8 @@
                                 <textarea id="cms_pillar1Desc" rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs"></textarea>
                                 <div class="flex items-center space-x-2">
                                     <img id="preview_cms_pillar1Img" src="./pictrure/1.jpg" class="w-12 h-12 rounded-lg object-cover border border-black/[0.08] shrink-0">
-                                    <input type="file" id="file_cms_pillar1Img" accept="image/*" class="hidden" onchange="handleCmsImageSelect(event, 'pillar1Img')">
-                                    <button type="button" onclick="document.getElementById('file_cms_pillar1Img').click()" class="flex-1 bg-white border border-black/[0.1] text-[#1c1c1e] text-xs font-medium py-1.5 rounded-lg ios-press">Đổi ảnh</button>
+                                    <input type="file" id="file_cms_pillar1Img" accept="image/*" class="sr-only" onchange="handleCmsImageSelect(event, 'pillar1Img')">
+                                    <label for="file_cms_pillar1Img" class="flex-1 bg-white border border-black/[0.1] text-[#1c1c1e] text-xs font-medium py-1.5 rounded-lg ios-press cursor-pointer text-center select-none">📷 Đổi ảnh</label>
                                     <button type="button" onclick="setPresetCmsImage('pillar1Img', './pictrure/1.jpg')" class="bg-white border border-black/[0.1] text-[#8E8E93] text-xs font-medium px-2 py-1.5 rounded-lg ios-press" title="Ảnh gốc">Ảnh gốc</button>
                                 </div>
                                 <input type="text" id="cms_pillar1Img" oninput="updateCmsPreviewFromInput('pillar1Img')" placeholder="Link ảnh..." class="w-full px-2 py-1 rounded-lg bg-white border border-black/[0.06] text-[10px] text-[#8E8E93]">
@@ -1119,8 +1119,8 @@
                                 <textarea id="cms_pillar2Desc" rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs"></textarea>
                                 <div class="flex items-center space-x-2">
                                     <img id="preview_cms_pillar2Img" src="./pictrure/pillar_salt.jpg" class="w-12 h-12 rounded-lg object-cover border border-black/[0.08] shrink-0">
-                                    <input type="file" id="file_cms_pillar2Img" accept="image/*" class="hidden" onchange="handleCmsImageSelect(event, 'pillar2Img')">
-                                    <button type="button" onclick="document.getElementById('file_cms_pillar2Img').click()" class="flex-1 bg-white border border-black/[0.1] text-[#1c1c1e] text-xs font-medium py-1.5 rounded-lg ios-press">Đổi ảnh</button>
+                                    <input type="file" id="file_cms_pillar2Img" accept="image/*" class="sr-only" onchange="handleCmsImageSelect(event, 'pillar2Img')">
+                                    <label for="file_cms_pillar2Img" class="flex-1 bg-white border border-black/[0.1] text-[#1c1c1e] text-xs font-medium py-1.5 rounded-lg ios-press cursor-pointer text-center select-none">📷 Đổi ảnh</label>
                                     <button type="button" onclick="setPresetCmsImage('pillar2Img', './pictrure/pillar_salt.jpg')" class="bg-white border border-black/[0.1] text-[#8E8E93] text-xs font-medium px-2 py-1.5 rounded-lg ios-press" title="Ảnh gốc">Ảnh gốc</button>
                                 </div>
                                 <input type="text" id="cms_pillar2Img" oninput="updateCmsPreviewFromInput('pillar2Img')" placeholder="Link ảnh..." class="w-full px-2 py-1 rounded-lg bg-white border border-black/[0.06] text-[10px] text-[#8E8E93]">
@@ -1132,8 +1132,8 @@
                                 <textarea id="cms_pillar3Desc" rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs"></textarea>
                                 <div class="flex items-center space-x-2">
                                     <img id="preview_cms_pillar3Img" src="./pictrure/pillar_barrel.jpg" class="w-12 h-12 rounded-lg object-cover border border-black/[0.08] shrink-0">
-                                    <input type="file" id="file_cms_pillar3Img" accept="image/*" class="hidden" onchange="handleCmsImageSelect(event, 'pillar3Img')">
-                                    <button type="button" onclick="document.getElementById('file_cms_pillar3Img').click()" class="flex-1 bg-white border border-black/[0.1] text-[#1c1c1e] text-xs font-medium py-1.5 rounded-lg ios-press">Đổi ảnh</button>
+                                    <input type="file" id="file_cms_pillar3Img" accept="image/*" class="sr-only" onchange="handleCmsImageSelect(event, 'pillar3Img')">
+                                    <label for="file_cms_pillar3Img" class="flex-1 bg-white border border-black/[0.1] text-[#1c1c1e] text-xs font-medium py-1.5 rounded-lg ios-press cursor-pointer text-center select-none">📷 Đổi ảnh</label>
                                     <button type="button" onclick="setPresetCmsImage('pillar3Img', './pictrure/pillar_barrel.jpg')" class="bg-white border border-black/[0.1] text-[#8E8E93] text-xs font-medium px-2 py-1.5 rounded-lg ios-press" title="Ảnh gốc">Ảnh gốc</button>
                                 </div>
                                 <input type="text" id="cms_pillar3Img" oninput="updateCmsPreviewFromInput('pillar3Img')" placeholder="Link ảnh..." class="w-full px-2 py-1 rounded-lg bg-white border border-black/[0.06] text-[10px] text-[#8E8E93]">
@@ -1150,8 +1150,8 @@
                                 <textarea id="cms_recipe1Desc" rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs"></textarea>
                                 <div class="flex items-center space-x-2">
                                     <img id="preview_cms_recipe1Img" src="./pictrure/recipe_thitkho.jpg" class="w-12 h-12 rounded-lg object-cover border border-black/[0.08] shrink-0">
-                                    <input type="file" id="file_cms_recipe1Img" accept="image/*" class="hidden" onchange="handleCmsImageSelect(event, 'recipe1Img')">
-                                    <button type="button" onclick="document.getElementById('file_cms_recipe1Img').click()" class="flex-1 bg-white border border-black/[0.1] text-[#1c1c1e] text-xs font-medium py-1.5 rounded-lg ios-press">Đổi ảnh</button>
+                                    <input type="file" id="file_cms_recipe1Img" accept="image/*" class="sr-only" onchange="handleCmsImageSelect(event, 'recipe1Img')">
+                                    <label for="file_cms_recipe1Img" class="flex-1 bg-white border border-black/[0.1] text-[#1c1c1e] text-xs font-medium py-1.5 rounded-lg ios-press cursor-pointer text-center select-none">📷 Đổi ảnh</label>
                                     <button type="button" onclick="setPresetCmsImage('recipe1Img', './pictrure/recipe_thitkho.jpg')" class="bg-white border border-black/[0.1] text-[#8E8E93] text-xs font-medium px-2 py-1.5 rounded-lg ios-press" title="Ảnh gốc">Ảnh gốc</button>
                                 </div>
                                 <input type="text" id="cms_recipe1Img" oninput="updateCmsPreviewFromInput('recipe1Img')" placeholder="Link ảnh..." class="w-full px-2 py-1 rounded-lg bg-white border border-black/[0.06] text-[10px] text-[#8E8E93]">
@@ -1163,8 +1163,8 @@
                                 <textarea id="cms_recipe2Desc" rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs"></textarea>
                                 <div class="flex items-center space-x-2">
                                     <img id="preview_cms_recipe2Img" src="./pictrure/recipe_mamtoiot.jpg" class="w-12 h-12 rounded-lg object-cover border border-black/[0.08] shrink-0">
-                                    <input type="file" id="file_cms_recipe2Img" accept="image/*" class="hidden" onchange="handleCmsImageSelect(event, 'recipe2Img')">
-                                    <button type="button" onclick="document.getElementById('file_cms_recipe2Img').click()" class="flex-1 bg-white border border-black/[0.1] text-[#1c1c1e] text-xs font-medium py-1.5 rounded-lg ios-press">Đổi ảnh</button>
+                                    <input type="file" id="file_cms_recipe2Img" accept="image/*" class="sr-only" onchange="handleCmsImageSelect(event, 'recipe2Img')">
+                                    <label for="file_cms_recipe2Img" class="flex-1 bg-white border border-black/[0.1] text-[#1c1c1e] text-xs font-medium py-1.5 rounded-lg ios-press cursor-pointer text-center select-none">📷 Đổi ảnh</label>
                                     <button type="button" onclick="setPresetCmsImage('recipe2Img', './pictrure/recipe_mamtoiot.jpg')" class="bg-white border border-black/[0.1] text-[#8E8E93] text-xs font-medium px-2 py-1.5 rounded-lg ios-press" title="Ảnh gốc">Ảnh gốc</button>
                                 </div>
                                 <input type="text" id="cms_recipe2Img" oninput="updateCmsPreviewFromInput('recipe2Img')" placeholder="Link ảnh..." class="w-full px-2 py-1 rounded-lg bg-white border border-black/[0.06] text-[10px] text-[#8E8E93]">
@@ -1176,8 +1176,8 @@
                                 <textarea id="cms_recipe3Desc" rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs"></textarea>
                                 <div class="flex items-center space-x-2">
                                     <img id="preview_cms_recipe3Img" src="./pictrure/recipe_haisan.jpg" class="w-12 h-12 rounded-lg object-cover border border-black/[0.08] shrink-0">
-                                    <input type="file" id="file_cms_recipe3Img" accept="image/*" class="hidden" onchange="handleCmsImageSelect(event, 'recipe3Img')">
-                                    <button type="button" onclick="document.getElementById('file_cms_recipe3Img').click()" class="flex-1 bg-white border border-black/[0.1] text-[#1c1c1e] text-xs font-medium py-1.5 rounded-lg ios-press">Đổi ảnh</button>
+                                    <input type="file" id="file_cms_recipe3Img" accept="image/*" class="sr-only" onchange="handleCmsImageSelect(event, 'recipe3Img')">
+                                    <label for="file_cms_recipe3Img" class="flex-1 bg-white border border-black/[0.1] text-[#1c1c1e] text-xs font-medium py-1.5 rounded-lg ios-press cursor-pointer text-center select-none">📷 Đổi ảnh</label>
                                     <button type="button" onclick="setPresetCmsImage('recipe3Img', './pictrure/recipe_haisan.jpg')" class="bg-white border border-black/[0.1] text-[#8E8E93] text-xs font-medium px-2 py-1.5 rounded-lg ios-press" title="Ảnh gốc">Ảnh gốc</button>
                                 </div>
                                 <input type="text" id="cms_recipe3Img" oninput="updateCmsPreviewFromInput('recipe3Img')" placeholder="Link ảnh..." class="w-full px-2 py-1 rounded-lg bg-white border border-black/[0.06] text-[10px] text-[#8E8E93]">
@@ -1684,10 +1684,10 @@
                             <img id="imagePreview" src="./pictrure/hero_bottle_large.jpg" alt="Preview" class="w-full h-full object-cover">
                         </div>
                         <div class="flex-1 space-y-1.5">
-                            <input type="file" id="prodImageFileInput" accept="image/*" class="hidden" onchange="handleDeviceImageSelect(event)">
-                            <button type="button" onclick="document.getElementById('prodImageFileInput').click()" class="bg-[#007AFF] hover:bg-[#0066CC] text-white text-xs font-semibold px-3 py-1.5 rounded-xl transition shadow-xs flex items-center space-x-1.5 ios-press">
+                            <input type="file" id="prodImageFileInput" accept="image/*" class="sr-only" onchange="handleDeviceImageSelect(event)">
+                            <label for="prodImageFileInput" class="bg-[#007AFF] hover:bg-[#0066CC] text-white text-xs font-semibold px-3 py-1.5 rounded-xl transition shadow-xs inline-flex items-center space-x-1.5 ios-press cursor-pointer select-none">
                                 <span>📷 Chọn ảnh từ máy tính / ĐT</span>
-                            </button>
+                            </label>
                             <input type="text" id="prodImage" oninput="handleProdImageInput(this.value)" placeholder="./pictrure/hero_bottle_large.jpg hoặc link web..." class="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-[11px] text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#007AFF] font-mono" value="./pictrure/hero_bottle_large.jpg">
                             <div class="flex flex-wrap gap-1 pt-0.5">
                                 <button type="button" onclick="handleProdImageInput('./pictrure/hero_bottle_large.jpg')" class="text-[10px] text-sky-800 hover:bg-sky-100 font-semibold bg-sky-50 border border-sky-200 px-2 py-0.5 rounded-md transition ios-press">
@@ -2635,6 +2635,18 @@
             }
         }
 
+        let isCmsDirty = false;
+        let isSavingAdminData = false;
+        let lastLocalAdminSaveAt = 0;
+        let isUploadingImage = false;
+        let pendingImageUploadPromise = null;
+
+        document.addEventListener('input', (ev) => {
+            if (ev.target && ev.target.closest && ev.target.closest('#tab-cms')) {
+                isCmsDirty = true;
+            }
+        });
+
         async function fetchOrdersFromGoogleSheet(silent = false) {
             if (!activeSheetSession || !activeSheetSession.token) {
                 lockAdminSession();
@@ -2711,13 +2723,17 @@
                     if (typeof renderCustomersCRM === 'function') renderCustomersCRM();
                 }
 
-                // 4. Sản phẩm & Nội dung web (nếu có)
-                if (Array.isArray(res.products) && res.products.length > 0) {
+                // 4. Sản phẩm & Nội dung web (không ghi đè khi đang mở form sửa ảnh, đang tải ảnh hoặc vừa lưu < 20s)
+                const recentlySaved = (Date.now() - lastLocalAdminSaveAt) < 20000;
+                const prodModalEl = document.getElementById('productModal');
+                const isProdModalOpen = prodModalEl && !prodModalEl.classList.contains('hidden');
+
+                if (Array.isArray(res.products) && res.products.length > 0 && !isSavingAdminData && !isUploadingImage && !recentlySaved && !isProdModalOpen) {
                     products = res.products.map(p => Object.assign({}, p, { image: upgradeLegacyProductImage(p.id, p.image) }));
                     localStorage.setItem('baco_products', JSON.stringify(products));
                     renderProducts();
                 }
-                if (res.siteContent && Object.keys(res.siteContent).length > 0) {
+                if (res.siteContent && Object.keys(res.siteContent).length > 0 && !isCmsDirty && !isSavingAdminData && !isUploadingImage && !recentlySaved) {
                     const mergedCfg = Object.assign({}, DEFAULT_SITE_CONTENT, res.siteContent);
                     localStorage.setItem('baco_site_content', JSON.stringify(mergedCfg));
                     loadSiteContentIntoAdmin();
@@ -4613,136 +4629,282 @@
             if (prod) openProductModal(prod);
         }
 
-        function deleteProduct(id) {
+        async function deleteProduct(id) {
             const prod = products.find(p => p.id === id);
             if (!prod) return;
             if (confirm(`Bạn có chắc chắn muốn xóa sản phẩm "${prod.name}"?`)) {
+                isSavingAdminData = true;
+                lastLocalAdminSaveAt = Date.now();
                 products = products.filter(p => p.id !== id);
                 localStorage.setItem('baco_products', JSON.stringify(products));
                 localStorage.setItem('baco_products_custom_saved', 'true');
                 renderProducts();
                 renderAnalytics();
-                showAdminToast(`Đã xóa "${prod.name}" & đồng bộ lên Cơ sở dữ liệu!`, 'info');
-
-                // Đồng bộ danh sách sản phẩm lên Google Sheet
-                syncToGoogleSheet({
-                    action: 'save_products',
-                    products: products
-                });
+                try {
+                    const ok = await syncToGoogleSheet({
+                        action: 'save_products',
+                        products: products,
+                        timestamp: new Date().toLocaleString('vi-VN')
+                    });
+                    lastLocalAdminSaveAt = Date.now();
+                    if (ok) {
+                        showAdminToast(`Đã xóa "${prod.name}" & đồng bộ lên Cơ sở dữ liệu!`, 'info');
+                    } else {
+                        showAdminToast(`Đã xóa trên máy nhưng chưa đồng bộ được lên Cơ sở dữ liệu.`, 'error');
+                    }
+                } finally {
+                    isSavingAdminData = false;
+                }
             }
         }
 
-        function handleSaveProduct(e) {
+        async function handleSaveProduct(e) {
             e.preventDefault();
-            const editId = document.getElementById('editProductId').value;
-            const catSelect = document.getElementById('prodCategory');
-            const stockInputVal = document.getElementById('prodStock') ? Math.max(0, Math.floor(Number(document.getElementById('prodStock').value) || 0)) : 100;
-            const selectInStock = document.getElementById('prodInStock').value === "true";
-            const newProd = {
-                id: editId || 'prod_' + Date.now(),
-                name: document.getElementById('prodName').value.trim(),
-                category: catSelect ? catSelect.value : 'Mắm Nhĩ Thượng Hạng',
-                price: Number(document.getElementById('prodPrice').value),
-                unit: document.getElementById('prodUnit').value.trim() || 'Chai 500ml',
-                tag: document.getElementById('prodTag').value,
-                stock: stockInputVal,
-                inStock: selectInStock && stockInputVal > 0,
-                image: document.getElementById('prodImage').value.trim() || './pictrure/hero_bottle_large.jpg',
-                desc: document.getElementById('prodDesc').value.trim()
-            };
-
-            if (editId) {
-                const idx = products.findIndex(p => p.id === editId);
-                if (idx !== -1) products[idx] = newProd;
-                showAdminToast('Đã cập nhật sản phẩm & đồng bộ lên Cơ sở dữ liệu!', 'success');
-            } else {
-                products.push(newProd);
-                showAdminToast('Đã thêm sản phẩm mới & đồng bộ lên Cơ sở dữ liệu!', 'success');
+            isSavingAdminData = true;
+            lastLocalAdminSaveAt = Date.now();
+            const submitBtn = e.target ? e.target.querySelector('button[type="submit"]') : null;
+            const prevBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '⏳ Đang lưu & đồng bộ ảnh...';
             }
 
-            localStorage.setItem('baco_products', JSON.stringify(products));
-            localStorage.setItem('baco_products_custom_saved', 'true');
-            closeProductModal();
-            renderProducts();
-            renderAnalytics();
+            try {
+                if (pendingImageUploadPromise) {
+                    await Promise.race([
+                        pendingImageUploadPromise.catch(() => {}),
+                        new Promise(resolve => setTimeout(resolve, 6000))
+                    ]);
+                }
 
-            // Đồng bộ danh sách sản phẩm lên Google Sheet
-            syncToGoogleSheet({
-                action: 'save_products',
-                products: products
+                const editId = document.getElementById('editProductId').value;
+                const catSelect = document.getElementById('prodCategory');
+                const stockInputVal = document.getElementById('prodStock') ? Math.max(0, Math.floor(Number(document.getElementById('prodStock').value) || 0)) : 100;
+                const selectInStock = document.getElementById('prodInStock').value === "true";
+                const newProd = {
+                    id: editId || 'prod_' + Date.now(),
+                    name: document.getElementById('prodName').value.trim(),
+                    category: catSelect ? catSelect.value : 'Mắm Nhĩ Thượng Hạng',
+                    price: Number(document.getElementById('prodPrice').value),
+                    unit: document.getElementById('prodUnit').value.trim() || 'Chai 500ml',
+                    tag: document.getElementById('prodTag').value,
+                    stock: stockInputVal,
+                    inStock: selectInStock && stockInputVal > 0,
+                    image: document.getElementById('prodImage').value.trim() || './pictrure/hero_bottle_large.jpg',
+                    desc: document.getElementById('prodDesc').value.trim()
+                };
+
+                if (editId) {
+                    const idx = products.findIndex(p => p.id === editId);
+                    if (idx !== -1) products[idx] = newProd;
+                } else {
+                    products.push(newProd);
+                }
+
+                localStorage.setItem('baco_products', JSON.stringify(products));
+                localStorage.setItem('baco_products_custom_saved', 'true');
+                closeProductModal();
+                renderProducts();
+                renderAnalytics();
+
+                const ok = await syncToGoogleSheet({
+                    action: 'save_products',
+                    products: products,
+                    timestamp: new Date().toLocaleString('vi-VN')
+                });
+                lastLocalAdminSaveAt = Date.now();
+                if (ok) {
+                    showAdminToast(editId ? 'Đã cập nhật sản phẩm & đồng bộ lên Cơ sở dữ liệu!' : 'Đã thêm sản phẩm mới & đồng bộ lên Cơ sở dữ liệu!', 'success');
+                } else {
+                    showAdminToast('Lỗi đồng bộ sản phẩm lên Cơ sở dữ liệu. Vui lòng thử bấm lưu lại!', 'error');
+                }
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = prevBtnHtml;
+                }
+                isSavingAdminData = false;
+            }
+        }
+
+        // Vẽ ảnh lên canvas giữ độ nét Retina và bảo toàn nền trong suốt (PNG/WebP)
+        function encodeImageToCanvasDataUrl(img, maxSide, quality, preferAlpha) {
+            let width = img.naturalWidth || img.width || 800;
+            let height = img.naturalHeight || img.height || 800;
+            if (width > height && width > maxSide) {
+                height = Math.max(1, Math.round((height * maxSide) / width));
+                width = maxSide;
+            } else if (height >= width && height > maxSide) {
+                width = Math.max(1, Math.round((width * maxSide) / height));
+                height = maxSide;
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            try { ctx.imageSmoothingQuality = 'high'; } catch (e) {}
+
+            ctx.clearRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+
+            let result = canvas.toDataURL('image/webp', quality);
+            if (!result.startsWith('data:image/webp')) {
+                // Trình duyệt cũ không xuất được WebP -> tô nền trắng trước khi xuất JPEG để ảnh PNG tách nền không bị đen
+                ctx.globalCompositeOperation = 'destination-over';
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, width, height);
+                ctx.globalCompositeOperation = 'source-over';
+                result = canvas.toDataURL('image/jpeg', quality);
+            } else if (!preferAlpha) {
+                // Với ảnh chụp thông thường không có kênh trong suốt, giữ nguyên WebP nét cao
+            }
+            return result;
+        }
+
+        // Xử lý ảnh từ Điện thoại & Máy tính:
+        // 1) Nén an toàn <= 39.000 ký tự để 100% không bao giờ lỗi giới hạn 50.000 ký tự/ô của Google Sheet
+        // 2) Đồng thời tải bản Full-HD lên Google Drive CDN (nếu backend đã cấp quyền DriveApp) để ảnh nét căng
+        function processAndUploadImageFile(file, prefix, applyResultCallback) {
+            if (!file) return;
+            const fileName = String(file.name || '');
+            const fileType = String(file.type || '');
+            if (fileType && !fileType.startsWith('image/') && !/\.(jpg|jpeg|png|webp|gif|bmp|svg|heic|heif|avif)$/i.test(fileName)) {
+                showAdminToast('Tệp đã chọn không phải hình ảnh hợp lệ (vui lòng chọn JPG, PNG hoặc WebP).', 'error');
+                return;
+            }
+
+            const hasAlpha = /image\/(png|webp|gif|svg)/i.test(fileType) || /\.(png|webp|gif|svg)$/i.test(fileName);
+
+            const handleDecodedImage = (img, cleanupUrl) => {
+                if (cleanupUrl) {
+                    try { URL.revokeObjectURL(cleanupUrl); } catch (e) {}
+                }
+                try {
+                    // Bản 1: Chuẩn HD sắc nét (1280px) để tải lên Google Drive CDN
+                    const hdDataUrl = encodeImageToCanvasDataUrl(img, 1280, 0.86, hasAlpha);
+
+                    // Bản 2: Chuẩn an toàn tuyệt đối <= 39.000 ký tự cho Google Sheet (phòng trường hợp chưa bật Drive)
+                    let safeMaxSide = 960;
+                    let safeQuality = 0.82;
+                    let safeDataUrl = encodeImageToCanvasDataUrl(img, safeMaxSide, safeQuality, hasAlpha);
+                    let guardSteps = 0;
+                    while (safeDataUrl.length > 39000 && guardSteps < 14) {
+                        guardSteps++;
+                        if (safeQuality > 0.52) {
+                            safeQuality = Math.max(0.45, Number((safeQuality - 0.1).toFixed(2)));
+                        } else {
+                            safeMaxSide = Math.max(220, Math.round(safeMaxSide * 0.8));
+                        }
+                        safeDataUrl = encodeImageToCanvasDataUrl(img, safeMaxSide, safeQuality, hasAlpha);
+                    }
+
+                    // Hiển thị và gán ngay lập tức để giao diện phản hồi tức thì trên mọi thiết bị
+                    applyResultCallback(safeDataUrl, 'local');
+
+                    // Tải ngầm bản Full-HD lên Google Drive CDN nếu phiên quản trị đang hoạt động
+                    if (activeSheetSession && activeSheetSession.token) {
+                        isUploadingImage = true;
+                        const uploadTask = callSheetAuthAction({
+                            action: 'upload_image',
+                            sessionToken: activeSheetSession.token,
+                            prefix: prefix || 'img',
+                            dataUrl: hdDataUrl
+                        }).then(res => {
+                            if (res && res.status === 'success' && res.url) {
+                                applyResultCallback(res.url, 'drive', safeDataUrl);
+                            }
+                        }).catch(() => {
+                            // Nếu chưa cấp quyền Drive hoặc mạng chập chờn, giữ nguyên safeDataUrl đã nén chuẩn <= 39.000 ký tự
+                        }).finally(() => {
+                            isUploadingImage = false;
+                            if (pendingImageUploadPromise === uploadTask) {
+                                pendingImageUploadPromise = null;
+                            }
+                        });
+                        pendingImageUploadPromise = uploadTask;
+                    }
+                } catch (err) {
+                    console.error('Lỗi nén ảnh:', err);
+                    showAdminToast('Không thể xử lý ảnh này. Vui lòng thử ảnh định dạng JPG hoặc PNG.', 'error');
+                }
+            };
+
+            const loadViaFileReader = () => {
+                const reader = new FileReader();
+                reader.onerror = function() {
+                    showAdminToast('Không thể đọc tệp ảnh từ thiết bị. Vui lòng thử chọn lại!', 'error');
+                };
+                reader.onload = function(ev) {
+                    const fallbackImg = new Image();
+                    fallbackImg.onerror = function() {
+                        const isHeic = /\.(heic|heif)$/i.test(fileName) || /heic|heif/i.test(fileType);
+                        showAdminToast(
+                            isHeic
+                                ? 'Trình duyệt máy tính chưa hỗ trợ ảnh HEIC của iPhone. Vui lòng đổi sang JPG/PNG hoặc tải trực tiếp từ điện thoại!'
+                                : 'Định dạng ảnh không được trình duyệt hỗ trợ. Vui lòng chọn ảnh JPG, PNG hoặc WebP.',
+                            'error'
+                        );
+                    };
+                    fallbackImg.onload = function() {
+                        handleDecodedImage(fallbackImg, null);
+                    };
+                    fallbackImg.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            };
+
+            // Ưu tiên URL.createObjectURL để tránh tràn RAM trên điện thoại khi chọn ảnh camera 12MP–48MP
+            if (window.URL && typeof URL.createObjectURL === 'function') {
+                try {
+                    const objUrl = URL.createObjectURL(file);
+                    const img = new Image();
+                    img.onload = function() {
+                        handleDecodedImage(img, objUrl);
+                    };
+                    img.onerror = function() {
+                        try { URL.revokeObjectURL(objUrl); } catch (e) {}
+                        loadViaFileReader();
+                    };
+                    img.src = objUrl;
+                    return;
+                } catch (e) {}
+            }
+            loadViaFileReader();
+        }
+
+        function compressImageFileToDataUrl(file, callback) {
+            processAndUploadImageFile(file, 'img', function(urlOrDataUrl) {
+                if (typeof callback === 'function') callback(urlOrDataUrl);
             });
         }
 
-        // Hàm xử lý ảnh thông minh: Giữ độ nét cao (1200px, WebP/JPEG chất lượng cao, khử răng cưa Retina)
-        // Đảm bảo ảnh luôn sắc nét khi xem trên điện thoại & máy tính, đồng thời không vượt quá giới hạn Google Sheet
-        function compressImageFileToDataUrl(file, callback) {
-            const reader = new FileReader();
-            reader.onload = function(event) {
-                const img = new Image();
-                img.onload = function() {
-                    const canvas = document.createElement('canvas');
-                    let width = img.width;
-                    let height = img.height;
-                    const maxDim = 1200; // Tăng từ 640px lên 1200px giúp ảnh nét căng trên màn hình Retina
-
-                    if (width > height && width > maxDim) {
-                        height = Math.round((height * maxDim) / width);
-                        width = maxDim;
-                    } else if (height > maxDim) {
-                        width = Math.round((width * maxDim) / height);
-                        height = maxDim;
-                    }
-
-                    canvas.width = width;
-                    canvas.height = height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.imageSmoothingEnabled = true;
-                    ctx.imageSmoothingQuality = 'high';
-                    ctx.drawImage(img, 0, 0, width, height);
-
-                    // Ưu tiên chuẩn WebP (độ nét cao hơn 40% so với JPEG ở cùng kích thước)
-                    let format = 'image/webp';
-                    let quality = 0.88;
-                    let result = canvas.toDataURL(format, quality);
-
-                    // Nếu trình duyệt không xuất được WebP thì fallback sang JPEG
-                    if (!result.startsWith('data:image/webp')) {
-                        format = 'image/jpeg';
-                        result = canvas.toDataURL(format, quality);
-                    }
-
-                    // Điều chỉnh nhẹ nếu dung lượng vượt quá giới hạn 46.000 ký tự (an toàn cho ô Google Sheet 50.000)
-                    while (result.length > 46000 && quality > 0.45) {
-                        quality -= 0.08;
-                        result = canvas.toDataURL(format, quality);
-                    }
-
-                    // Nếu vẫn hơi lớn do ảnh quá nhiều chi tiết phức tạp, co nhẹ kích thước để giữ chất lượng hạt ảnh
-                    if (result.length > 46000) {
-                        const scale = 0.82;
-                        canvas.width = Math.round(width * scale);
-                        canvas.height = Math.round(height * scale);
-                        ctx.imageSmoothingEnabled = true;
-                        ctx.imageSmoothingQuality = 'high';
-                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                        result = canvas.toDataURL(format, 0.75);
-                    }
-
-                    callback(result);
-                };
-                img.src = event.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
         function handleDeviceImageSelect(e) {
-            const file = e.target.files[0];
+            const inputTrigger = e && e.target ? e.target : null;
+            const file = inputTrigger && inputTrigger.files ? inputTrigger.files[0] : null;
             if (!file) return;
-            showAdminToast('Đang tối ưu độ nét ảnh chuẩn HD...', 'info');
-            compressImageFileToDataUrl(file, function(compressedBase64) {
-                document.getElementById('imagePreview').src = compressedBase64;
-                document.getElementById('prodImage').value = compressedBase64;
-                showAdminToast('Đã nạp ảnh HD thành công!', 'success');
+            // Reset value ngay để chọn lại cùng 1 bức ảnh lần 2 vẫn kích hoạt sự kiện onchange
+            try { inputTrigger.value = ''; } catch (err) {}
+
+            showAdminToast('Đang tải & tối ưu ảnh chuẩn HD...', 'info');
+            processAndUploadImageFile(file, 'product', function(resultUrl, source, previousLocalUrl) {
+                const previewEl = document.getElementById('imagePreview');
+                const prodImgEl = document.getElementById('prodImage');
+                if (source === 'drive') {
+                    // Chỉ nâng cấp lên link CDN nếu người dùng chưa gõ/chọn ảnh khác đè lên
+                    if (prodImgEl && (!previousLocalUrl || prodImgEl.value === previousLocalUrl)) {
+                        prodImgEl.value = resultUrl;
+                    }
+                    if (previewEl && (!previousLocalUrl || prodImgEl.value === resultUrl)) {
+                        previewEl.src = resultUrl;
+                    }
+                    showAdminToast('Đã tải ảnh Full-HD lên máy chủ thành công!', 'success');
+                } else {
+                    if (previewEl) previewEl.src = resultUrl;
+                    if (prodImgEl) prodImgEl.value = resultUrl;
+                    showAdminToast('Đã nạp ảnh thành công! Bấm "Lưu Sản Phẩm" để hoàn tất.', 'success');
+                }
             });
         }
 
@@ -5810,15 +5972,30 @@
 
         // Xử lý khi chọn ảnh từ máy tính hoặc điện thoại cho các mục CMS
         function handleCmsImageSelect(event, fieldKey) {
-            const file = event.target.files[0];
+            const inputTrigger = event && event.target ? event.target : null;
+            const file = inputTrigger && inputTrigger.files ? inputTrigger.files[0] : null;
             if (!file) return;
+            // Reset value ngay để chọn lại cùng 1 tấm ảnh vẫn kích hoạt sự kiện onchange
+            try { inputTrigger.value = ''; } catch (err) {}
+
+            isCmsDirty = true;
             showAdminToast('Đang tải và tối ưu ảnh từ thiết bị...', 'info');
-            compressImageFileToDataUrl(file, function(compressedBase64) {
+            processAndUploadImageFile(file, 'cms_' + fieldKey, function(resultUrl, source, previousLocalUrl) {
                 const inputEl = document.getElementById(`cms_${fieldKey}`);
                 const previewEl = document.getElementById(`preview_cms_${fieldKey}`);
-                if (inputEl) inputEl.value = compressedBase64;
-                if (previewEl) previewEl.src = compressedBase64;
-                showAdminToast('Đã nạp ảnh thành công! Nhớ bấm "Lưu & Đồng Bộ" nhé.', 'success');
+                if (source === 'drive') {
+                    if (inputEl && (!previousLocalUrl || inputEl.value === previousLocalUrl)) {
+                        inputEl.value = resultUrl;
+                    }
+                    if (previewEl && (!previousLocalUrl || (inputEl && inputEl.value === resultUrl))) {
+                        previewEl.src = resultUrl;
+                    }
+                    showAdminToast('Đã tải ảnh Full-HD lên máy chủ! Nhớ bấm "Lưu & Đồng Bộ" bên dưới.', 'success');
+                } else {
+                    if (inputEl) inputEl.value = resultUrl;
+                    if (previewEl) previewEl.src = resultUrl;
+                    showAdminToast('Đã nạp ảnh thành công! Nhớ bấm "Lưu & Đồng Bộ" nhé.', 'success');
+                }
             });
         }
 
@@ -5836,6 +6013,7 @@
         }
 
         function setPresetCmsImage(fieldKey, path) {
+            isCmsDirty = true;
             const inputEl = document.getElementById(`cms_${fieldKey}`);
             const previewEl = document.getElementById(`preview_cms_${fieldKey}`);
             if (inputEl) inputEl.value = path;
@@ -5856,6 +6034,7 @@
         }
 
         function updateCmsPreviewFromInput(fieldKey) {
+            isCmsDirty = true;
             const inputEl = document.getElementById(`cms_${fieldKey}`);
             const previewEl = document.getElementById(`preview_cms_${fieldKey}`);
             if (inputEl && previewEl) {
@@ -5918,50 +6097,77 @@
         }
 
         async function saveSiteContentFromAdmin() {
-            const data = {};
-            for (const key in DEFAULT_SITE_CONTENT) {
-                const input = document.getElementById(`cms_${key}`);
-                if (input) {
-                    data[key] = input.value.trim() || DEFAULT_SITE_CONTENT[key];
-                }
+            isSavingAdminData = true;
+            lastLocalAdminSaveAt = Date.now();
+            const btn = document.getElementById('cmsSaveBtnMain');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<span>⏳ Đang đồng bộ ảnh & nội dung lên Cơ sở dữ liệu...</span>';
             }
             try {
-                localStorage.setItem('baco_site_content', JSON.stringify(data));
-                const btn = document.getElementById('cmsSaveBtnMain');
-                if (btn) {
-                    btn.innerHTML = '<span>⏳ Đang đồng bộ lên Cơ sở dữ liệu...</span>';
+                if (pendingImageUploadPromise) {
+                    await Promise.race([
+                        pendingImageUploadPromise.catch(() => {}),
+                        new Promise(resolve => setTimeout(resolve, 6000))
+                    ]);
                 }
-                await syncToGoogleSheet({
+
+                const data = {};
+                for (const key in DEFAULT_SITE_CONTENT) {
+                    const input = document.getElementById(`cms_${key}`);
+                    if (input) {
+                        data[key] = input.value.trim() || DEFAULT_SITE_CONTENT[key];
+                    }
+                }
+
+                localStorage.setItem('baco_site_content', JSON.stringify(data));
+                const ok = await syncToGoogleSheet({
                     action: 'save_site_content',
                     content: data,
                     timestamp: new Date().toLocaleString('vi-VN')
                 });
-                if (btn) {
-                    btn.innerHTML = '<span>💾</span><span>Lưu Nội Dung & Đồng Bộ Cơ Sở Dữ Liệu</span>';
+                lastLocalAdminSaveAt = Date.now();
+                if (ok) {
+                    isCmsDirty = false;
+                    showAdminToast('Đã lưu nội dung & hình ảnh website lên Cơ sở dữ liệu thành công!', 'success');
+                } else {
+                    showAdminToast('Chưa đồng bộ được lên Cơ sở dữ liệu (vui lòng kiểm tra kết nối hoặc bấm lưu lại).', 'error');
                 }
-                showAdminToast('Đã lưu nội dung website & đồng bộ lên Cơ sở dữ liệu thành công!', 'success');
             } catch(e) {
                 showAdminToast('Lỗi lưu nội dung: ' + e.message, 'error');
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<span>💾</span><span>Lưu Nội Dung & Đồng Bộ Cơ Sở Dữ Liệu</span>';
+                }
+                isSavingAdminData = false;
             }
         }
 
-        function resetSiteContentDefault() {
+        async function resetSiteContentDefault() {
             const verify = prompt('⚠️ Thao tác này sẽ ghi đè toàn bộ nội dung chữ & ảnh trang web về mặc định.\nNhập chính xác chữ MACDINH để xác nhận:');
             if (verify === null) return;
             if (verify.trim().toUpperCase() !== 'MACDINH') {
                 showAdminToast('Đã hủy khôi phục mặc định (chưa nhập đúng MACDINH).', 'info');
                 return;
             }
+            isSavingAdminData = true;
+            lastLocalAdminSaveAt = Date.now();
             try {
+                isCmsDirty = false;
                 localStorage.removeItem('baco_site_content');
                 loadSiteContentIntoAdmin();
-                syncToGoogleSheet({
+                await syncToGoogleSheet({
                     action: 'save_site_content',
                     content: DEFAULT_SITE_CONTENT,
                     timestamp: new Date().toLocaleString('vi-VN')
                 });
+                lastLocalAdminSaveAt = Date.now();
                 showAdminToast('Đã khôi phục nội dung mặc định & đồng bộ lên Cơ sở dữ liệu!', 'info');
-            } catch(e) {}
+            } catch(e) {
+            } finally {
+                isSavingAdminData = false;
+            }
         }
 
 

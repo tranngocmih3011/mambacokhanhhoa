@@ -106,6 +106,9 @@ function doGet(e) {
     return jsonSuccess({ paid: false, payment_status: "Unpaid", orderCode: checkCode });
   }
 
+  if (param.action === "get_public_catalog") {
+    return getPublicCatalogData_();
+  }
   if (param.action === "lookup_order") {
     return lookupOrderInSheet_(param.orderCode, param.phone);
   }
@@ -155,7 +158,12 @@ function doPost(e) {
       return handleVerifyVoucher_(data.code, Number(data.subtotal) || 0);
     }
 
-    // ĐỌC DỮ LIỆU QUẢN TRỊ & PUSH SUBSCRIPTIONS (BẮT BUỘC XÁC THỰC SERVER-SIDE)
+    // ĐỌC DỮ LIỆU QUẢN TRỊ & TẢI ẢNH LÊN GOOGLE DRIVE (BẮT BUỘC XÁC THỰC SERVER-SIDE)
+    if (action === "upload_image") {
+      var authUpload = requireAdminSession_(data);
+      if (!authUpload.ok) return jsonError(authUpload.message);
+      return handleUploadImageToDrive_(ss, data, authUpload.username);
+    }
     if (action === "get_admin_dashboard_data") {
       var authRead = requireAdminSession_(data);
       if (!authRead.ok) return jsonError(authRead.message);
@@ -2796,5 +2804,111 @@ function dinhDangDongVoucher(sheet, row, isActive) {
   sheet.getRange(row, 6).setBackground(isActive ? "#dcfce7" : "#fee2e2").setFontColor(isActive ? "#166534" : "#991b1b").setFontWeight("bold").setHorizontalAlignment("center");
 }
 
+// ========================================================
+// UPLOAD ẢNH LÊN GOOGLE DRIVE CDN & ĐỒNG BỘ CATALOG CÔNG KHAI (KHÔNG LỘ PII)
+// ========================================================
+function handleUploadImageToDrive_(ss, data, actor) {
+  try {
+    var rawDataUrl = String(data.dataUrl || "");
+    var m = rawDataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,([\s\S]+)$/);
+    if (!m) return jsonError("Định dạng dữ liệu ảnh không hợp lệ.");
+    var mimeType = m[1];
+    var b64 = m[2];
+    if (b64.length > 5500000) return jsonError("Ảnh quá lớn (tối đa ~4MB sau tối ưu).");
 
+    var ext = "jpg";
+    if (mimeType.indexOf("webp") !== -1) ext = "webp";
+    else if (mimeType.indexOf("png") !== -1) ext = "png";
 
+    var folderName = "BaCo_Web_Images";
+    var folders = DriveApp.getFoldersByName(folderName);
+    var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(folderName);
+
+    var safePrefix = String(data.prefix || "img").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 32) || "img";
+    var fileName = safePrefix + "_" + Date.now() + "." + ext;
+    var bytes = Utilities.base64Decode(b64);
+    var blob = Utilities.newBlob(bytes, mimeType, fileName);
+    var file = folder.createFile(blob);
+    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+
+    var cdnUrl = "https://lh3.googleusercontent.com/d/" + file.getId();
+    if (ss) logDataChange_(ss, actor || "admin", "UPLOAD_IMAGE", fileName, "", cdnUrl);
+    return jsonSuccess({ url: cdnUrl, fileId: file.getId(), fileName: fileName });
+  } catch (e) {
+    if (ss) logSystemError_(ss, "WARN", "UPLOAD_IMAGE_FALLBACK", "", e.toString());
+    return jsonError("Drive upload unavailable: " + e.toString());
+  }
+}
+
+function getPublicCatalogData_() {
+  var ss = layBangTinh();
+  if (!ss) return jsonError("Spreadsheet unavailable");
+
+  var products = [];
+  var siteContent = {};
+  var reviews = [];
+
+  try {
+    var prodSheet = ss.getSheetByName("SanPham");
+    if (prodSheet && prodSheet.getLastRow() >= 3) {
+      var rowsP = prodSheet.getRange("A3:J" + prodSheet.getLastRow()).getValues();
+      for (var p = 0; p < rowsP.length; p++) {
+        var rp = rowsP[p];
+        if (!rp[1]) continue;
+        var st = String(rp[6] || "").toLowerCase();
+        var stockV = (rp[9] === "" || rp[9] === null || rp[9] === undefined) ? (st.indexOf("hết") !== -1 ? 0 : 100) : Number(rp[9]);
+        products.push({
+          id: String(rp[0] || ("prod_" + (p + 1))),
+          name: String(rp[1] || ""),
+          price: Number(rp[2]) || 0,
+          unit: String(rp[3] || "Chai 500ml"),
+          category: String(rp[4] || "Mắm Nhĩ Thượng Hạng"),
+          tag: String(rp[5] || "Đặc Biệt"),
+          inStock: st.indexOf("hết") === -1 && stockV > 0,
+          desc: String(rp[7] || ""),
+          image: String(rp[8] || "./pictrure/hero_bottle_large.jpg"),
+          stock: Math.max(0, Math.floor(stockV || 0))
+        });
+      }
+    }
+  } catch (e1) {}
+
+  try {
+    var cfgSheet = ss.getSheetByName("NoiDungWeb");
+    if (cfgSheet && cfgSheet.getLastRow() >= 3) {
+      var rowsCfg = cfgSheet.getRange("A3:B" + cfgSheet.getLastRow()).getValues();
+      for (var k = 0; k < rowsCfg.length; k++) {
+        var key = String(rowsCfg[k][0] || "").trim();
+        if (key) siteContent[key] = String(rowsCfg[k][1] || "");
+      }
+    }
+  } catch (e2) {}
+
+  try {
+    var revSheet = ss.getSheetByName("DanhGia");
+    if (revSheet && revSheet.getLastRow() >= 3) {
+      var rowsR = revSheet.getRange("A3:K" + revSheet.getLastRow()).getValues();
+      for (var r = 0; r < rowsR.length; r++) {
+        var rr = rowsR[r];
+        if (String(rr[10] || "approved").toLowerCase() === "hidden") continue;
+        if (!rr[3] && !rr[9]) continue;
+        reviews.push({
+          id: String(rr[2] || ("REV-" + (r + 1))),
+          date: String(rr[1] || ""),
+          name: String(rr[3] || "Khách mua online"),
+          location: String(rr[5] || "Toàn quốc"),
+          product: String(rr[6] || "Nước mắm Ba Cô"),
+          rating: Number(rr[7]) || 5,
+          tags: String(rr[8] || "").split(",").map(function(t) { return t.trim(); }).filter(Boolean),
+          comment: String(rr[9] || "")
+        });
+      }
+    }
+  } catch (e3) {}
+
+  return jsonSuccess({
+    products: products,
+    siteContent: siteContent,
+    reviews: reviews
+  });
+}
