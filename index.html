@@ -3229,6 +3229,7 @@
             }
 
             homeProductsList = prods;
+            renderHomeCategoryBar();
             renderHomeProductsGrid();
 
             // Đồng bộ ra menu chọn sản phẩm trong form đặt hàng
@@ -3240,14 +3241,55 @@
             }
         }
 
-        function filterHomeProducts(cat) {
-            activeHomeCategory = cat;
-            document.querySelectorAll('.home-cat-btn').forEach(btn => {
-                const isSelected = btn.getAttribute('data-cat') === cat;
-                btn.className = isSelected
+        const DEFAULT_HOME_CATEGORIES = [
+            'Mắm Nhĩ Thượng Hạng',
+            'Mắm Truyền Thống',
+            'Quà Biếu VIP',
+            'Can Lớn Gia Đình'
+        ];
+
+        function getHomeProductCategories() {
+            let cats = [...DEFAULT_HOME_CATEGORIES];
+            try {
+                const raw = localStorage.getItem('baco_site_content');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    let c = parsed && parsed.productCategories;
+                    if (typeof c === 'string') {
+                        try { c = JSON.parse(c); } catch(e) { c = c.split(',').map(s => s.trim()).filter(Boolean); }
+                    }
+                    if (Array.isArray(c) && c.length > 0) {
+                        cats = c.map(x => String(x || '').trim()).filter(Boolean);
+                    }
+                }
+            } catch(e) {}
+            return cats;
+        }
+
+        function renderHomeCategoryBar() {
+            const bar = document.getElementById('homeCategoryBar');
+            if (!bar) return;
+            const cats = getHomeProductCategories();
+            if (activeHomeCategory !== 'all' && !cats.includes(activeHomeCategory)) {
+                activeHomeCategory = 'all';
+            }
+            const allCls = activeHomeCategory === 'all'
+                ? "home-cat-btn shrink-0 bg-slate-900 text-white shadow-sm px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition"
+                : "home-cat-btn shrink-0 bg-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition";
+            const catBtns = cats.map(cat => {
+                const isSelected = activeHomeCategory === cat;
+                const cls = isSelected
                     ? "home-cat-btn shrink-0 bg-slate-900 text-white shadow-sm px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition"
                     : "home-cat-btn shrink-0 bg-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition";
-            });
+                const safeCat = escHtml(cat).replace(/'/g, "\\'");
+                return `<button type="button" onclick="filterHomeProducts('${safeCat}')" data-cat="${escHtml(cat)}" class="${cls}">${escHtml(cat)}</button>`;
+            }).join('');
+            bar.innerHTML = `<button type="button" onclick="filterHomeProducts('all')" data-cat="all" class="${allCls}">Tất cả</button>${catBtns}`;
+        }
+
+        function filterHomeProducts(cat) {
+            activeHomeCategory = cat;
+            renderHomeCategoryBar();
             renderHomeProductsGrid();
         }
 
@@ -4308,6 +4350,7 @@
             if (!raw) return;
             try {
                 const c = JSON.parse(raw);
+                renderHomeCategoryBar();
 
                 // ================= 0. HEADER / MENU / LOGO =================
                 // 1. Logo Header

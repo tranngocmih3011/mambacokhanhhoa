@@ -1198,13 +1198,50 @@
             setTimeout(() => toast.remove(), 3000);
         }
 
+        const DEFAULT_CATALOG_CATEGORIES = [
+            'Mắm Nhĩ Thượng Hạng',
+            'Mắm Truyền Thống',
+            'Quà Biếu VIP',
+            'Can Lớn Gia Đình'
+        ];
+
+        function getCatalogProductCategories() {
+            let cats = [...DEFAULT_CATALOG_CATEGORIES];
+            try {
+                const raw = localStorage.getItem('baco_site_content');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    let c = parsed && parsed.productCategories;
+                    if (typeof c === 'string') {
+                        try { c = JSON.parse(c); } catch(e) { c = c.split(',').map(s => s.trim()).filter(Boolean); }
+                    }
+                    if (Array.isArray(c) && c.length > 0) {
+                        cats = c.map(x => String(x || '').trim()).filter(Boolean);
+                    }
+                }
+            } catch(e) {}
+            return cats;
+        }
+
         function updateCategoryPillsUI() {
-            document.querySelectorAll('.cat-pill-btn').forEach(btn => {
-                const cat = btn.getAttribute('data-cat');
-                btn.className = (cat === selectedCat)
+            const bar = document.getElementById('catalogCategoryBar');
+            const cats = getCatalogProductCategories();
+            if (selectedCat !== 'all' && !cats.includes(selectedCat)) {
+                selectedCat = 'all';
+            }
+            if (bar) {
+                const allCls = selectedCat === 'all'
                     ? "cat-pill-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-900 text-white shadow-sm"
                     : "cat-pill-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition bg-slate-100 text-slate-700 hover:bg-slate-200/70";
-            });
+                const catBtns = cats.map(cat => {
+                    const cls = (cat === selectedCat)
+                        ? "cat-pill-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-900 text-white shadow-sm"
+                        : "cat-pill-btn shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition bg-slate-100 text-slate-700 hover:bg-slate-200/70";
+                    const safeCat = escHtml(cat).replace(/'/g, "\\'");
+                    return `<button type="button" onclick="selectCatalogCategory('${safeCat}')" data-cat="${escHtml(cat)}" class="${cls}">${escHtml(cat)}</button>`;
+                }).join('');
+                bar.innerHTML = `<button type="button" onclick="selectCatalogCategory('all')" data-cat="all" class="${allCls}">Tất cả</button>${catBtns}`;
+            }
         }
 
         function loadCatalogProducts() {
@@ -2671,6 +2708,7 @@
                         if (jsonApi.siteContent && Object.keys(jsonApi.siteContent).length > 0) {
                             localStorage.setItem('baco_site_content', JSON.stringify(jsonApi.siteContent));
                             applyBrandInfo();
+                            updateCategoryPillsUI();
                         }
                         if (Array.isArray(jsonApi.products) && jsonApi.products.length > 0) {
                             const normalizedProds = jsonApi.products.map(p => ({

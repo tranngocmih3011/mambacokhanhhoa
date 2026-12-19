@@ -252,7 +252,7 @@
         }
     </style>
     <!-- Precompiled Tailwind CSS (đặt sau <style> để giữ đúng thứ tự ưu tiên) -->
-    <link rel="stylesheet" href="./assets/admin.css?v=20261219c">
+    <link rel="stylesheet" href="./assets/admin.css?v=20261219d">
 </head>
 <body class="bg-[#f5f7fb] text-[#1a1f36] antialiased min-h-screen flex flex-col pb-safe-bottom">
 
@@ -797,6 +797,9 @@
                         <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1c1c1e]">Sản Phẩm</h1>
                     </div>
                     <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="openCategoryManagerModal()" class="bg-white/95 hover:bg-sky-50 text-[#007AFF] border border-sky-200 font-semibold text-xs px-2.5 py-1.5 rounded-lg transition ios-press">
+                            🏷️ Dòng SP
+                        </button>
                         <button type="button" onclick="pushAllTablesToSheetNow()" class="bg-white/95 hover:bg-emerald-50 text-[#1c1c1e] border border-black/[0.08] font-medium text-xs px-2.5 py-1.5 rounded-lg transition ios-press">
                             Đồng bộ
                         </button>
@@ -814,22 +817,8 @@
                                class="w-full pl-8 pr-4 py-2 bg-[#767680]/[0.12] focus:bg-white rounded-xl text-xs sm:text-sm border-0 focus:ring-2 focus:ring-[#007AFF] transition outline-none">
                     </div>
 
-                    <div class="flex items-center space-x-1.5 overflow-x-auto pb-0.5 no-scrollbar text-xs">
-                        <button type="button" onclick="setProductCategoryFilter('all')" id="prodCatBtn-all" class="prod-cat-pill shrink-0 px-3 py-1.5 rounded-lg font-semibold bg-[#1c1c1e] text-white transition ios-press">
-                            Tất cả (<span id="prodCount-all">0</span>)
-                        </button>
-                        <button type="button" onclick="setProductCategoryFilter('Mắm Nhĩ Thượng Hạng')" id="prodCatBtn-nhi" class="prod-cat-pill shrink-0 px-3 py-1.5 rounded-lg font-medium bg-white text-[#1c1c1e] border border-black/[0.08] transition ios-press">
-                            Mắm Nhĩ (<span id="prodCount-nhi">0</span>)
-                        </button>
-                        <button type="button" onclick="setProductCategoryFilter('Mắm Truyền Thống')" id="prodCatBtn-truyenthong" class="prod-cat-pill shrink-0 px-3 py-1.5 rounded-lg font-medium bg-white text-[#1c1c1e] border border-black/[0.08] transition ios-press">
-                            Truyền Thống (<span id="prodCount-truyenthong">0</span>)
-                        </button>
-                        <button type="button" onclick="setProductCategoryFilter('Quà Biếu VIP')" id="prodCatBtn-quabieu" class="prod-cat-pill shrink-0 px-3 py-1.5 rounded-lg font-medium bg-white text-[#1c1c1e] border border-black/[0.08] transition ios-press">
-                            Quà Biếu (<span id="prodCount-quabieu">0</span>)
-                        </button>
-                        <button type="button" onclick="setProductCategoryFilter('Can Lớn Gia Đình')" id="prodCatBtn-canlon" class="prod-cat-pill shrink-0 px-3 py-1.5 rounded-lg font-medium bg-white text-[#1c1c1e] border border-black/[0.08] transition ios-press">
-                            Can Lớn (<span id="prodCount-canlon">0</span>)
-                        </button>
+                    <div id="adminProductCatBar" class="flex items-center space-x-1.5 overflow-x-auto pb-0.5 no-scrollbar text-xs">
+                        <!-- Render động theo danh sách dòng sản phẩm -->
                     </div>
                 </div>
 
@@ -1818,49 +1807,48 @@
         </div>
     </div>
 
-    <!-- ================= 4. MODAL THÊM / SỬA SẢN PHẨM (iOS Bottom Sheet trên mobile) ================= -->
-    <div id="productModal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 hidden">
-        <div class="bg-white rounded-t-[28px] sm:rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl relative border border-slate-100 max-h-[92vh] overflow-y-auto space-y-3.5">
+    <!-- ================= 4. MODAL THÊM / SỬA SẢN PHẨM (Rộng rãi, Thoải mái) ================= -->
+    <div id="productModal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-6 hidden">
+        <div class="bg-white rounded-t-[28px] sm:rounded-3xl max-w-3xl w-full p-5 sm:p-8 shadow-2xl relative border border-slate-100 max-h-[92vh] overflow-y-auto space-y-5">
             <!-- iOS Grabber Bar trên điện thoại -->
             <div class="w-10 h-1.5 bg-slate-300 rounded-full mx-auto sm:hidden mb-1"></div>
 
-            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-                <h3 id="modalTitle" class="text-base sm:text-lg font-bold text-slate-900">➕ Thêm Sản Phẩm Mới</h3>
-                <button onclick="closeProductModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 font-bold transition ios-press">✕</button>
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
+                <h3 id="modalTitle" class="text-lg sm:text-xl font-bold text-slate-900">➕ Thêm Sản Phẩm Mới</h3>
+                <button onclick="closeProductModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 font-bold transition ios-press">✕</button>
             </div>
 
-            <form id="productForm" onsubmit="handleSaveProduct(event)" class="space-y-3">
+            <form id="productForm" onsubmit="handleSaveProduct(event)" class="space-y-4 sm:space-y-5">
                 <input type="hidden" id="editProductId" value="">
                 
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Tên sản phẩm *</label>
-                    <input type="text" id="prodName" required placeholder="Ví dụ: Nước Mắm Nhĩ Thượng Hạng 40° Đạm" class="w-full px-3.5 py-2 rounded-xl bg-[#767680]/[0.08] border border-slate-200/70 text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none transition">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                    <div class="md:col-span-7">
+                        <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">Tên sản phẩm *</label>
+                        <input type="text" id="prodName" required placeholder="Ví dụ: Nước Mắm Nhĩ Thượng Hạng 40° Đạm" class="w-full px-4 py-2.5 rounded-xl bg-[#767680]/[0.08] border border-slate-200/70 text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none transition">
+                    </div>
+                    <div class="md:col-span-5">
+                        <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">Quy cách đóng gói</label>
+                        <input type="text" id="prodUnit" placeholder="Chai 500ml" class="w-full px-4 py-2.5 rounded-xl bg-[#767680]/[0.08] border border-slate-200/70 text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                    </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Dòng sản phẩm (Danh mục)</label>
-                        <select id="prodCategory" class="w-full px-3 py-2 rounded-xl bg-[#767680]/[0.08] border border-slate-200/70 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none font-semibold">
-                            <option value="Mắm Nhĩ Thượng Hạng">🌟 Mắm Nhĩ Thượng Hạng</option>
-                            <option value="Mắm Truyền Thống">🍳 Mắm Truyền Thống</option>
-                            <option value="Quà Biếu VIP">🎁 Quà Biếu VIP</option>
-                            <option value="Can Lớn Gia Đình">🏡 Can Lớn Gia Đình</option>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <div class="sm:col-span-2 lg:col-span-1">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="block text-xs sm:text-sm font-bold text-slate-700">Dòng sản phẩm</label>
+                            <button type="button" onclick="openCategoryManagerModal()" class="text-[11px] font-semibold text-[#007AFF] hover:underline">+ Quản lý</button>
+                        </div>
+                        <select id="prodCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-[#767680]/[0.08] border border-slate-200/70 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none font-semibold">
+                            <!-- Render động qua renderAdminCategoryUI() -->
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Quy cách đóng gói</label>
-                        <input type="text" id="prodUnit" placeholder="Chai 500ml" class="w-full px-3.5 py-2 rounded-xl bg-[#767680]/[0.08] border border-slate-200/70 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-3 gap-2.5">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Giá bán (VNĐ) *</label>
-                        <input type="number" id="prodPrice" required placeholder="180000" class="w-full px-3 py-2 rounded-xl bg-[#767680]/[0.08] border border-slate-200/70 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none font-bold text-amber-700">
+                        <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">Giá bán (VNĐ) *</label>
+                        <input type="number" id="prodPrice" required placeholder="180000" class="w-full px-3.5 py-2.5 rounded-xl bg-[#767680]/[0.08] border border-slate-200/70 text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none font-bold text-amber-700">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Huy hiệu</label>
-                        <select id="prodTag" class="w-full px-2.5 py-2 rounded-xl bg-[#767680]/[0.08] border border-slate-200/70 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                        <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">Huy hiệu</label>
+                        <select id="prodTag" class="w-full px-3 py-2.5 rounded-xl bg-[#767680]/[0.08] border border-slate-200/70 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
                             <option value="Đặc Biệt">Đặc Biệt</option>
                             <option value="Bán Chạy">Bán Chạy</option>
                             <option value="Phổ Biến">Phổ Biến</option>
@@ -1869,61 +1857,96 @@
                             <option value="Mới Ra Mắt">Mới Ra Mắt</option>
                         </select>
                     </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Kho hàng</label>
-                        <select id="prodInStock" class="w-full px-2.5 py-2 rounded-xl bg-[#767680]/[0.08] border border-slate-200/70 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
-                            <option value="true">🟢 Còn hàng</option>
-                            <option value="false">🔴 Hết hàng</option>
-                        </select>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">Kho</label>
+                            <select id="prodInStock" class="w-full px-2.5 py-2.5 rounded-xl bg-[#767680]/[0.08] border border-slate-200/70 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                <option value="true">🟢 Còn</option>
+                                <option value="false">🔴 Hết</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">Tồn (SP)</label>
+                            <input type="number" id="prodStock" min="0" value="100" required class="w-full px-2.5 py-2.5 rounded-xl bg-[#767680]/[0.08] border border-slate-200/70 text-xs sm:text-sm font-semibold focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                        </div>
                     </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Số lượng tồn kho (SP) *</label>
-                    <input type="number" id="prodStock" min="0" value="100" required class="w-full px-3 py-2 rounded-xl bg-[#767680]/[0.08] border border-slate-200/70 text-xs sm:text-sm font-semibold focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
-                </div>
 
-                <!-- Thêm ảnh sản phẩm bằng đường dẫn gốc (giữ nguyên độ nét cao) -->
+                <!-- Thêm ảnh sản phẩm bằng đường dẫn gốc -->
                 <div>
-                    <label for="prodImage" class="block text-xs font-bold text-slate-700 mb-1">Link ảnh sản phẩm (giữ nguyên độ nét gốc) *</label>
-                    <div class="flex items-center space-x-3 bg-[#F2F2F7]/70 p-2.5 rounded-2xl border border-black/[0.06]">
-                        <div class="relative w-16 h-16 rounded-xl overflow-hidden bg-slate-200 border border-black/[0.08] flex-shrink-0 flex items-center justify-center shadow-inner">
+                    <label for="prodImage" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">Link ảnh sản phẩm (giữ nguyên độ nét gốc) *</label>
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-3.5 bg-[#F2F2F7]/70 p-3.5 rounded-2xl border border-black/[0.06]">
+                        <div class="relative w-20 h-20 rounded-xl overflow-hidden bg-slate-200 border border-black/[0.08] flex-shrink-0 flex items-center justify-center shadow-inner">
                             <img id="imagePreview" src="./pictrure/hero_bottle_large.jpg" alt="Preview" class="w-full h-full object-cover">
                         </div>
-                        <div class="flex-1 space-y-1.5">
-                            <input type="text" id="prodImage" oninput="handleProdImageInput(this.value)" placeholder="Dán link ảnh gốc (Google Drive công khai, URL trực tiếp)..." class="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#007AFF] font-mono" value="./pictrure/hero_bottle_large.jpg">
-                            <p class="text-[10px] text-slate-500">Hỗ trợ tự chuyển link chia sẻ Google Drive sang ảnh gốc siêu nét.</p>
-                            <div class="flex flex-wrap gap-1 pt-0.5">
-                                <button type="button" onclick="handleProdImageInput('./pictrure/hero_bottle_large.jpg')" class="text-[10px] text-sky-800 hover:bg-sky-100 font-semibold bg-sky-50 border border-sky-200 px-2 py-0.5 rounded-md transition ios-press">
-                                    🍾 Chai 40°N
-                                </button>
-                                <button type="button" onclick="handleProdImageInput('./pictrure/prod_mamnhi43.jpg')" class="text-[10px] text-amber-800 hover:bg-amber-100 font-semibold bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md transition ios-press">
-                                    ✨ Chai 43°N
-                                </button>
-                                <button type="button" onclick="handleProdImageInput('./pictrure/prod_hopqua.jpg')" class="text-[10px] text-rose-800 hover:bg-rose-100 font-semibold bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-md transition ios-press">
-                                    🎁 Hộp Quà
-                                </button>
-                                <button type="button" onclick="handleProdImageInput('./pictrure/prod_can2l.jpg')" class="text-[10px] text-emerald-800 hover:bg-emerald-100 font-semibold bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md transition ios-press">
-                                    🏡 Can 2L
-                                </button>
+                        <div class="flex-1 space-y-2">
+                            <input type="text" id="prodImage" oninput="handleProdImageInput(this.value)" placeholder="Dán link ảnh gốc (Google Drive công khai, URL trực tiếp)..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#007AFF] font-mono" value="./pictrure/hero_bottle_large.jpg">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <p class="text-[11px] text-slate-500">Hỗ trợ tự chuyển link chia sẻ Google Drive sang ảnh gốc siêu nét.</p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <button type="button" onclick="handleProdImageInput('./pictrure/hero_bottle_large.jpg')" class="text-[11px] text-sky-800 hover:bg-sky-100 font-semibold bg-sky-50 border border-sky-200 px-2.5 py-1 rounded-lg transition ios-press">
+                                        🍾 Chai 40°N
+                                    </button>
+                                    <button type="button" onclick="handleProdImageInput('./pictrure/prod_mamnhi43.jpg')" class="text-[11px] text-amber-800 hover:bg-amber-100 font-semibold bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg transition ios-press">
+                                        ✨ Chai 43°N
+                                    </button>
+                                    <button type="button" onclick="handleProdImageInput('./pictrure/prod_hopqua.jpg')" class="text-[11px] text-rose-800 hover:bg-rose-100 font-semibold bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-lg transition ios-press">
+                                        🎁 Hộp Quà
+                                    </button>
+                                    <button type="button" onclick="handleProdImageInput('./pictrure/prod_can2l.jpg')" class="text-[11px] text-emerald-800 hover:bg-emerald-100 font-semibold bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg transition ios-press">
+                                        🏡 Can 2L
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Mô tả ngắn</label>
-                    <textarea id="prodDesc" rows="2" placeholder="Hương vị, công dụng, cách dùng..." class="w-full px-3.5 py-2 rounded-xl bg-[#767680]/[0.08] border border-slate-200/70 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
+                    <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">Mô tả ngắn</label>
+                    <textarea id="prodDesc" rows="3" placeholder="Hương vị, công dụng, cách dùng..." class="w-full px-4 py-2.5 rounded-xl bg-[#767680]/[0.08] border border-slate-200/70 text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
                 </div>
 
-                <div class="pt-1 flex gap-2.5">
-                    <button type="button" onclick="closeProductModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 rounded-2xl text-sm transition ios-press">
+                <div class="pt-2 flex gap-3">
+                    <button type="button" onclick="closeProductModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 rounded-2xl text-sm transition ios-press">
                         Đóng
                     </button>
-                    <button type="submit" class="flex-1 bg-[#007AFF] hover:bg-[#0066CC] text-white font-semibold py-2.5 rounded-2xl text-sm transition shadow-md ios-press">
-                        💾 Lưu & Đồng Bộ Dữ Liệu
+                    <button type="submit" class="flex-1 bg-[#007AFF] hover:bg-[#0066CC] text-white font-semibold py-3 rounded-2xl text-sm transition shadow-md ios-press">
+                        💾 Lưu &amp; Đồng Bộ Dữ Liệu
                     </button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- ================= 4B. MODAL QUẢN LÝ DÒNG SẢN PHẨM (THÊM / SỬA / XOÁ THỦ CÔNG) ================= -->
+    <div id="categoryManagerModal" class="fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 hidden">
+        <div class="bg-white rounded-t-[28px] sm:rounded-3xl max-w-xl w-full p-5 sm:p-7 shadow-2xl relative border border-slate-100 max-h-[88vh] overflow-y-auto space-y-4">
+            <div class="w-10 h-1.5 bg-slate-300 rounded-full mx-auto sm:hidden mb-1"></div>
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-slate-900">🏷️ Quản Lý Dòng Sản Phẩm</h3>
+                    <p class="text-[11px] text-slate-500">Thêm, sửa tên hoặc xoá dòng sản phẩm (tự đồng bộ ra trang chủ &amp; cửa hàng)</p>
+                </div>
+                <button type="button" onclick="closeCategoryManagerModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 font-bold transition ios-press">✕</button>
+            </div>
+
+            <form onsubmit="handleAddCategory(event)" class="flex gap-2">
+                <input type="text" id="newCategoryNameInput" required placeholder="Nhập tên dòng sản phẩm mới (VD: Nước Mắm Chay)..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#767680]/[0.08] border border-slate-200/70 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                <button type="submit" class="bg-[#007AFF] hover:bg-[#0066CC] text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition ios-press shrink-0">
+                    + Thêm
+                </button>
+            </form>
+
+            <div id="categoryManagerList" class="divide-y divide-slate-100 border border-slate-200/80 rounded-2xl overflow-hidden bg-slate-50/50">
+                <!-- Render động danh sách dòng sản phẩm -->
+            </div>
+
+            <div class="flex justify-end pt-1">
+                <button type="button" onclick="closeCategoryManagerModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition ios-press">
+                    Đóng
+                </button>
+            </div>
         </div>
     </div>
 
@@ -4618,22 +4641,208 @@
             }
         }
 
+        // ================= XỬ LÝ DÒNG SẢN PHẨM (THÊM / SỬA / XOÁ THỦ CÔNG) =================
+        const DEFAULT_PRODUCT_CATEGORIES = [
+            'Mắm Nhĩ Thượng Hạng',
+            'Mắm Truyền Thống',
+            'Quà Biếu VIP',
+            'Can Lớn Gia Đình'
+        ];
+
+        function getProductCategories() {
+            try {
+                const raw = localStorage.getItem('baco_site_content');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    let cats = parsed && parsed.productCategories;
+                    if (typeof cats === 'string') {
+                        try { cats = JSON.parse(cats); } catch(e) { cats = cats.split(',').map(s => s.trim()).filter(Boolean); }
+                    }
+                    if (Array.isArray(cats) && cats.length > 0) {
+                        return cats.map(c => String(c || '').trim()).filter(Boolean);
+                    }
+                }
+            } catch(e) {}
+            return [...DEFAULT_PRODUCT_CATEGORIES];
+        }
+
+        async function saveProductCategories(cats, shouldSyncProducts = false) {
+            const cleanCats = Array.from(new Set(cats.map(c => String(c || '').trim()).filter(Boolean)));
+            if (cleanCats.length === 0) return;
+            let content = {};
+            try {
+                content = JSON.parse(localStorage.getItem('baco_site_content') || '{}') || {};
+            } catch(e) { content = {}; }
+            const merged = Object.assign({}, DEFAULT_SITE_CONTENT, content, { productCategories: cleanCats });
+            localStorage.setItem('baco_site_content', JSON.stringify(merged));
+            renderAdminCategoryUI();
+            renderProducts();
+            lastLocalAdminSaveAt = Date.now();
+            await syncToGoogleSheet({
+                action: 'save_site_content',
+                content: merged,
+                timestamp: new Date().toLocaleString('vi-VN')
+            });
+            if (shouldSyncProducts) {
+                localStorage.setItem('baco_products', JSON.stringify(products));
+                localStorage.setItem('baco_products_custom_saved', 'true');
+                await syncToGoogleSheet({
+                    action: 'save_products',
+                    products: products
+                });
+            }
+        }
+
+        function renderAdminCategoryUI() {
+            const cats = getProductCategories();
+
+            // 1. Thanh lọc danh mục ở tab Sản phẩm
+            const bar = document.getElementById('adminProductCatBar');
+            if (bar) {
+                if (currentProductCategoryFilter !== 'all' && !cats.includes(currentProductCategoryFilter)) {
+                    currentProductCategoryFilter = 'all';
+                }
+                const allBtnClass = currentProductCategoryFilter === 'all'
+                    ? 'prod-cat-pill shrink-0 px-3 py-1.5 rounded-xl font-bold bg-slate-900 text-white transition ios-press shadow-xs'
+                    : 'prod-cat-pill shrink-0 px-3 py-1.5 rounded-xl font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition ios-press';
+                const catButtons = cats.map(cat => {
+                    const count = products.filter(p => (p.category || cats[0]) === cat).length;
+                    const isSelected = currentProductCategoryFilter === cat;
+                    const cls = isSelected
+                        ? 'prod-cat-pill shrink-0 px-3 py-1.5 rounded-xl font-bold bg-slate-900 text-white transition ios-press shadow-xs'
+                        : 'prod-cat-pill shrink-0 px-3 py-1.5 rounded-xl font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition ios-press';
+                    const safeCat = escapeHTML(cat).replace(/'/g, "\\'");
+                    return `<button type="button" onclick="setProductCategoryFilter('${safeCat}')" class="${cls}">${escapeHTML(cat)} (<span>${count}</span>)</button>`;
+                }).join('');
+                bar.innerHTML = `<button type="button" onclick="setProductCategoryFilter('all')" class="${allBtnClass}">Tất cả (<span>${products.length}</span>)</button>${catButtons}`;
+            }
+
+            // 2. Dropdown trong Modal Thêm/Sửa Sản phẩm
+            const selectEl = document.getElementById('prodCategory');
+            if (selectEl) {
+                const prevVal = selectEl.value;
+                selectEl.innerHTML = cats.map(cat => `<option value="${escapeHTML(cat)}">${escapeHTML(cat)}</option>`).join('');
+                if (prevVal && cats.includes(prevVal)) {
+                    selectEl.value = prevVal;
+                }
+            }
+
+            // 3. Danh sách trong Modal Quản lý Dòng Sản Phẩm
+            const listEl = document.getElementById('categoryManagerList');
+            if (listEl) {
+                listEl.innerHTML = cats.map((cat, idx) => {
+                    const count = products.filter(p => (p.category || cats[0]) === cat).length;
+                    const safeCatAttr = escapeHTML(cat).replace(/'/g, "\\'");
+                    return `
+                        <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 bg-white">
+                            <div class="min-w-0 flex-1">
+                                <div class="text-xs sm:text-sm font-semibold text-slate-900 truncate">${escapeHTML(cat)}</div>
+                                <div class="text-[11px] text-slate-400">${count} sản phẩm</div>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" onclick="handleRenameCategory(${idx})" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-sky-50 text-slate-700 hover:text-[#007AFF] text-xs font-semibold transition ios-press">
+                                    ✏️ Sửa
+                                </button>
+                                <button type="button" onclick="handleDeleteCategory(${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold transition ios-press">
+                                    🗑️ Xoá
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function openCategoryManagerModal() {
+            renderAdminCategoryUI();
+            const inp = document.getElementById('newCategoryNameInput');
+            if (inp) inp.value = '';
+            document.getElementById('categoryManagerModal').classList.remove('hidden');
+        }
+
+        function closeCategoryManagerModal() {
+            document.getElementById('categoryManagerModal').classList.add('hidden');
+        }
+
+        async function handleAddCategory(e) {
+            e.preventDefault();
+            const inp = document.getElementById('newCategoryNameInput');
+            const name = (inp ? inp.value : '').trim();
+            if (!name) return;
+            const cats = getProductCategories();
+            if (cats.some(c => c.toLowerCase() === name.toLowerCase())) {
+                showAdminToast(`Dòng sản phẩm "${name}" đã tồn tại!`, 'error');
+                return;
+            }
+            cats.push(name);
+            if (inp) inp.value = '';
+            await saveProductCategories(cats, false);
+            const catSelect = document.getElementById('prodCategory');
+            if (catSelect) catSelect.value = name;
+            showAdminToast(`Đã thêm dòng sản phẩm "${name}"!`, 'success');
+        }
+
+        async function handleRenameCategory(idx) {
+            const cats = getProductCategories();
+            const oldName = cats[idx];
+            if (!oldName) return;
+            const newNameRaw = prompt(`Nhập tên mới cho dòng sản phẩm "${oldName}":`, oldName);
+            if (newNameRaw === null) return;
+            const newName = newNameRaw.trim();
+            if (!newName || newName === oldName) return;
+            if (cats.some((c, i) => i !== idx && c.toLowerCase() === newName.toLowerCase())) {
+                showAdminToast(`Dòng sản phẩm "${newName}" đã tồn tại!`, 'error');
+                return;
+            }
+            cats[idx] = newName;
+            let prodChanged = false;
+            products.forEach(p => {
+                if ((p.category || cats[0]) === oldName) {
+                    p.category = newName;
+                    prodChanged = true;
+                }
+            });
+            if (currentProductCategoryFilter === oldName) {
+                currentProductCategoryFilter = newName;
+            }
+            await saveProductCategories(cats, prodChanged);
+            showAdminToast(`Đã đổi tên "${oldName}" thành "${newName}"!`, 'success');
+        }
+
+        async function handleDeleteCategory(idx) {
+            const cats = getProductCategories();
+            const target = cats[idx];
+            if (!target) return;
+            if (cats.length <= 1) {
+                showAdminToast('Cần giữ lại ít nhất 1 dòng sản phẩm!', 'error');
+                return;
+            }
+            const affectedCount = products.filter(p => (p.category || cats[0]) === target).length;
+            const fallbackCat = cats.find((_, i) => i !== idx) || DEFAULT_PRODUCT_CATEGORIES[0];
+            const msg = affectedCount > 0
+                ? `Dòng "${target}" đang có ${affectedCount} sản phẩm. Nếu xoá, các sản phẩm này sẽ chuyển sang "${fallbackCat}". Bạn chắc chắn muốn xoá?`
+                : `Bạn có chắc muốn xoá dòng sản phẩm "${target}"?`;
+            if (!confirm(msg)) return;
+            const nextCats = cats.filter((_, i) => i !== idx);
+            let prodChanged = false;
+            products.forEach(p => {
+                if ((p.category || cats[0]) === target) {
+                    p.category = fallbackCat;
+                    prodChanged = true;
+                }
+            });
+            if (currentProductCategoryFilter === target) {
+                currentProductCategoryFilter = 'all';
+            }
+            await saveProductCategories(nextCats, prodChanged);
+            showAdminToast(`Đã xoá dòng sản phẩm "${target}"!`, 'success');
+        }
+
         // ================= XỬ LÝ SẢN PHẨM (PHÂN VÙNG HẠNG MỤC & HỢP NHẤT LIỀN KHỐI) =================
         function setProductCategoryFilter(cat) {
             currentProductCategoryFilter = cat;
             currentProductPage = 1;
-            document.querySelectorAll('.prod-cat-pill').forEach(btn => {
-                const isSelected = (cat === 'all' && btn.id === 'prodCatBtn-all') ||
-                                   (cat === 'Mắm Nhĩ Thượng Hạng' && btn.id === 'prodCatBtn-nhi') ||
-                                   (cat === 'Mắm Truyền Thống' && btn.id === 'prodCatBtn-truyenthong') ||
-                                   (cat === 'Quà Biếu VIP' && btn.id === 'prodCatBtn-quabieu') ||
-                                   (cat === 'Can Lớn Gia Đình' && btn.id === 'prodCatBtn-canlon');
-                if (isSelected) {
-                    btn.className = "prod-cat-pill shrink-0 px-3 py-1.5 rounded-xl font-bold bg-slate-900 text-white transition ios-press shadow-xs";
-                } else {
-                    btn.className = "prod-cat-pill shrink-0 px-3 py-1.5 rounded-xl font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition ios-press";
-                }
-            });
+            renderAdminCategoryUI();
             renderProducts();
         }
 
@@ -4667,22 +4876,13 @@
         }
 
         function renderProducts() {
-            // 1. Cập nhật số lượng từng danh mục
-            const cAll = products.length;
-            const cNhi = products.filter(p => (p.category || '').includes('Nhĩ')).length;
-            const cTruyenThong = products.filter(p => (p.category || '').includes('Truyền Thống')).length;
-            const cQuaBieu = products.filter(p => (p.category || '').includes('Quà Biếu')).length;
-            const cCanLon = products.filter(p => (p.category || '').includes('Can Lớn')).length;
-
-            const elAll = document.getElementById('prodCount-all'); if (elAll) elAll.textContent = cAll;
-            const elNhi = document.getElementById('prodCount-nhi'); if (elNhi) elNhi.textContent = cNhi;
-            const elTT = document.getElementById('prodCount-truyenthong'); if (elTT) elTT.textContent = cTruyenThong;
-            const elQB = document.getElementById('prodCount-quabieu'); if (elQB) elQB.textContent = cQuaBieu;
-            const elCL = document.getElementById('prodCount-canlon'); if (elCL) elCL.textContent = cCanLon;
+            // 1. Cập nhật bộ lọc dòng sản phẩm động
+            renderAdminCategoryUI();
+            const cats = getProductCategories();
 
             // 2. Lọc sản phẩm theo danh mục và từ khóa tìm kiếm
             const filtered = products.filter(p => {
-                const matchCat = currentProductCategoryFilter === 'all' || (p.category || 'Mắm Nhĩ Thượng Hạng') === currentProductCategoryFilter;
+                const matchCat = currentProductCategoryFilter === 'all' || (p.category || cats[0]) === currentProductCategoryFilter;
                 const matchSearch = !productSearchQuery || 
                                     (p.name && p.name.toLowerCase().includes(productSearchQuery)) ||
                                     (p.id && p.id.toLowerCase().includes(productSearchQuery)) ||
@@ -4814,6 +5014,8 @@
 
         function openProductModal(prod = null) {
             document.getElementById('productForm').reset();
+            renderAdminCategoryUI();
+            const cats = getProductCategories();
             const titleEl = document.getElementById('modalTitle');
             const editIdEl = document.getElementById('editProductId');
             const imgPreview = document.getElementById('imagePreview');
@@ -4826,7 +5028,16 @@
                 document.getElementById('prodName').value = prod.name;
                 document.getElementById('prodPrice').value = prod.price;
                 document.getElementById('prodUnit').value = prod.unit || '';
-                if (catSelect) catSelect.value = prod.category || 'Mắm Nhĩ Thượng Hạng';
+                if (catSelect) {
+                    const targetCat = prod.category || cats[0];
+                    if (!cats.includes(targetCat)) {
+                        const opt = document.createElement('option');
+                        opt.value = targetCat;
+                        opt.textContent = targetCat;
+                        catSelect.appendChild(opt);
+                    }
+                    catSelect.value = targetCat;
+                }
                 document.getElementById('prodTag').value = prod.tag || 'Đặc Biệt';
                 const stockQty = (typeof prod.stock === 'number' && !isNaN(prod.stock)) ? prod.stock : (prod.inStock ? 100 : 0);
                 document.getElementById('prodInStock').value = (prod.inStock && stockQty > 0) ? "true" : "false";
@@ -4838,7 +5049,7 @@
             } else {
                 titleEl.textContent = '➕ Thêm Sản Phẩm Mới';
                 editIdEl.value = '';
-                if (catSelect) catSelect.value = 'Mắm Nhĩ Thượng Hạng';
+                if (catSelect) catSelect.value = cats[0] || 'Mắm Nhĩ Thượng Hạng';
                 if (document.getElementById('prodStock')) document.getElementById('prodStock').value = 100;
                 prodImgInput.value = './pictrure/hero_bottle_large.jpg';
                 imgPreview.src = './pictrure/hero_bottle_large.jpg';
@@ -6021,7 +6232,8 @@
             productsShow: 'true',
             wholesaleShow: 'true',
             reviewsShow: 'true',
-            faqShow: 'true'
+            faqShow: 'true',
+            productCategories: ['Mắm Nhĩ Thượng Hạng', 'Mắm Truyền Thống', 'Quà Biếu VIP', 'Can Lớn Gia Đình']
         };
 
         let currentCmsFolder = 'hero';
@@ -6171,6 +6383,7 @@
                         data[key] = val || DEFAULT_SITE_CONTENT[key];
                     }
                 }
+                data.productCategories = getProductCategories();
 
                 localStorage.setItem('baco_site_content', JSON.stringify(data));
                 const ok = await syncToGoogleSheet({
