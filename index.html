@@ -3665,7 +3665,8 @@
                 'process1Tag', 'process1Img', 'process1Title', 'process1Desc',
                 'process2Tag', 'process2Img', 'process2Title', 'process2Desc',
                 'process3Tag', 'process3Img', 'process3Title', 'process3Desc',
-                'process4Tag', 'process4Img', 'process4Title', 'process4Desc'
+                'process4Tag', 'process4Img', 'process4Title', 'process4Desc',
+                'pillarsShow', 'recipesShow', 'galleryShow', 'productsShow', 'wholesaleShow', 'reviewsShow', 'faqShow'
             ]);
             const PUBLIC_CATALOG_URL = "https://script.google.com/macros/s/AKfycbwebXDUV66ufVUa9tWkK5ZFP0WkVwejPf0CfWqwE64TjPU8RBMaQOc1pNRNgyAZwClQuQ/exec?action=get_public_catalog&_t=" + Date.now();
             const PUBLIC_VOUCHERS_URL = "https://script.google.com/macros/s/AKfycbwebXDUV66ufVUa9tWkK5ZFP0WkVwejPf0CfWqwE64TjPU8RBMaQOc1pNRNgyAZwClQuQ/exec?action=get_vouchers&_t=" + Date.now();
@@ -4606,9 +4607,18 @@
                 if (c.recipe3Desc) { const el = document.getElementById('recipe3Desc'); if (el) el.textContent = c.recipe3Desc; }
                 if (c.recipe3Img) { const el = document.getElementById('recipe3Img'); if (el) el.src = c.recipe3Img; }
 
+                // Tự động ẩn/hiện đồng bộ cả Khối nội dung lẫn Mục trên thanh Menu Navbar (Desktop & Mobile)
+                const syncSectionVisibility = (sectionId, showFlagVal) => {
+                    const isVisible = showFlagVal !== 'false';
+                    const secEl = document.getElementById(sectionId);
+                    if (secEl) secEl.classList.toggle('hidden', !isVisible);
+                    document.querySelectorAll(`header a[href="#${sectionId}"], #mobileMenu a[href="#${sectionId}"]`).forEach(linkEl => {
+                        linkEl.style.display = isVisible ? '' : 'none';
+                    });
+                };
+
                 // Chứng nhận & Cam kết chất lượng
-                const certSec = document.getElementById('certifications');
-                if (certSec) certSec.classList.toggle('hidden', c.certShow === 'false');
+                syncSectionVisibility('certifications', c.certShow);
                 if (c.certBadge) { const el = document.getElementById('certBadgeEl'); if (el) el.textContent = c.certBadge; }
                 if (c.certTitle) { const el = document.getElementById('certTitleEl'); if (el) el.textContent = c.certTitle; }
                 if (c.certSubtitle) { const el = document.getElementById('certSubtitleEl'); if (el) el.textContent = c.certSubtitle; }
@@ -4619,8 +4629,7 @@
                 }
 
                 // Quy trình 4 bước
-                const procSec = document.getElementById('process');
-                if (procSec) procSec.classList.toggle('hidden', c.processShow === 'false');
+                syncSectionVisibility('process', c.processShow);
                 if (c.processBadge) { const el = document.getElementById('processBadgeEl'); if (el) el.textContent = c.processBadge; }
                 if (c.processTitle) { const el = document.getElementById('processTitleEl'); if (el) el.textContent = c.processTitle; }
                 if (c.processSubtitle) { const el = document.getElementById('processSubtitleEl'); if (el) el.textContent = c.processSubtitle; }
@@ -4630,6 +4639,15 @@
                     if (c[`process${pi}Title`]) { const el = document.getElementById(`process${pi}TitleEl`); if (el) el.textContent = c[`process${pi}Title`]; }
                     if (c[`process${pi}Desc`]) { const el = document.getElementById(`process${pi}DescEl`); if (el) el.textContent = c[`process${pi}Desc`]; }
                 }
+
+                // Các mục khác trên thanh Menu Navbar (Ẩn mục nào -> tự ẩn trên Menu)
+                syncSectionVisibility('about', c.pillarsShow);
+                syncSectionVisibility('recipes', c.recipesShow);
+                syncSectionVisibility('gallery', c.galleryShow);
+                syncSectionVisibility('products', c.productsShow);
+                syncSectionVisibility('wholesale', c.wholesaleShow);
+                syncSectionVisibility('reviews', c.reviewsShow);
+                syncSectionVisibility('faq', c.faqShow);
             } catch(e) {
                 console.warn('Lỗi load CMS nội dung trang:', e);
             }

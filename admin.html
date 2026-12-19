@@ -1099,6 +1099,47 @@
                                     <input type="text" id="cms_headerNav8" placeholder="Hỏi đáp" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
                                 </div>
                             </div>
+
+                            <div class="pt-3 border-t border-slate-200/70 space-y-3">
+                                <p class="text-xs font-semibold text-slate-700">Bật / Ẩn các mục trên Website (ẩn mục nào sẽ tự động ẩn luôn trên Menu Navbar):</p>
+                                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                                    <div>
+                                        <label class="block text-[11px] text-slate-500 font-medium mb-1">Bộ sưu tập</label>
+                                        <select id="cms_galleryShow" class="w-full px-2.5 py-2 rounded-xl bg-white border border-slate-200/90 text-xs font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                            <option value="true">Đang hiện</option>
+                                            <option value="false">Ẩn đi</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] text-slate-500 font-medium mb-1">Sản phẩm</label>
+                                        <select id="cms_productsShow" class="w-full px-2.5 py-2 rounded-xl bg-white border border-slate-200/90 text-xs font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                            <option value="true">Đang hiện</option>
+                                            <option value="false">Ẩn đi</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] text-slate-500 font-medium mb-1">Mua sỉ & Đại lý</label>
+                                        <select id="cms_wholesaleShow" class="w-full px-2.5 py-2 rounded-xl bg-white border border-slate-200/90 text-xs font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                            <option value="true">Đang hiện</option>
+                                            <option value="false">Ẩn đi</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] text-slate-500 font-medium mb-1">Đánh giá</label>
+                                        <select id="cms_reviewsShow" class="w-full px-2.5 py-2 rounded-xl bg-white border border-slate-200/90 text-xs font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                            <option value="true">Đang hiện</option>
+                                            <option value="false">Ẩn đi</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] text-slate-500 font-medium mb-1">Hỏi đáp</label>
+                                        <select id="cms_faqShow" class="w-full px-2.5 py-2 rounded-xl bg-white border border-slate-200/90 text-xs font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                            <option value="true">Đang hiện</option>
+                                            <option value="false">Ẩn đi</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -1152,12 +1193,18 @@
 
                     <!-- THƯ MỤC 4: 3 TRỤ CỘT TINH HOA -->
                     <div id="cmsFolderPanel-pillars" class="hidden ios-card p-5 sm:p-7 space-y-6">
-                        <div class="border-b border-black/[0.06] pb-4">
-                            <h3 class="text-sm font-bold text-[#1c1c1e] flex items-center space-x-2">
-                                <span>🪵</span>
-                                <span>3 Trụ Cột Tạo Nên Giọt Ngọc</span>
-                            </h3>
-                            <p class="text-xs text-[#8E8E93] mt-1">Chỉnh sửa tiêu đề, mô tả và link ảnh cho 3 thẻ trụ cột trên trang chủ.</p>
+                        <div class="border-b border-black/[0.06] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h3 class="text-sm font-bold text-[#1c1c1e] flex items-center space-x-2">
+                                    <span>🪵</span>
+                                    <span>3 Trụ Cột Tạo Nên Giọt Ngọc</span>
+                                </h3>
+                                <p class="text-xs text-[#8E8E93] mt-1">Chỉnh sửa tiêu đề, mô tả và link ảnh cho 3 thẻ trụ cột trên trang chủ.</p>
+                            </div>
+                            <select id="cms_pillarsShow" class="px-3 py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs font-semibold text-sky-800 focus:ring-2 focus:ring-[#007AFF] focus:outline-none self-start sm:self-auto">
+                                <option value="true">Đang hiện mục này</option>
+                                <option value="false">Ẩn mục này</option>
+                            </select>
                         </div>
 
                         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -1222,12 +1269,18 @@
 
                     <!-- THƯ MỤC 5: GÓC ẨM THỰC -->
                     <div id="cmsFolderPanel-recipes" class="hidden ios-card p-5 sm:p-7 space-y-6">
-                        <div class="border-b border-black/[0.06] pb-4">
-                            <h3 class="text-sm font-bold text-[#1c1c1e] flex items-center space-x-2">
-                                <span>🍲</span>
-                                <span>Góc Ẩm Thực & Món Ngon</span>
-                            </h3>
-                            <p class="text-xs text-[#8E8E93] mt-1">Chỉnh sửa tên món, công thức gợi ý và hình ảnh hiển thị trong mục Ẩm thực.</p>
+                        <div class="border-b border-black/[0.06] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h3 class="text-sm font-bold text-[#1c1c1e] flex items-center space-x-2">
+                                    <span>🍲</span>
+                                    <span>Góc Ẩm Thực & Món Ngon</span>
+                                </h3>
+                                <p class="text-xs text-[#8E8E93] mt-1">Chỉnh sửa tên món, công thức gợi ý và hình ảnh hiển thị trong mục Ẩm thực.</p>
+                            </div>
+                            <select id="cms_recipesShow" class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-800 focus:ring-2 focus:ring-[#007AFF] focus:outline-none self-start sm:self-auto">
+                                <option value="true">Đang hiện mục này</option>
+                                <option value="false">Ẩn mục này</option>
+                            </select>
                         </div>
 
                         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -6100,7 +6153,14 @@
             process4Tag: 'Giọt nhĩ đầu',
             process4Img: './pictrure/prod_mamnhi43.jpg',
             process4Title: 'Chắt Lọc Đóng Chai',
-            process4Desc: 'Kéo rút dòng nhĩ đầu tiên sánh đặc màu cánh gián, kiểm nghiệm và đóng chai thủy tinh.'
+            process4Desc: 'Kéo rút dòng nhĩ đầu tiên sánh đặc màu cánh gián, kiểm nghiệm và đóng chai thủy tinh.',
+            pillarsShow: 'true',
+            recipesShow: 'true',
+            galleryShow: 'true',
+            productsShow: 'true',
+            wholesaleShow: 'true',
+            reviewsShow: 'true',
+            faqShow: 'true'
         };
 
         let currentCmsFolder = 'hero';

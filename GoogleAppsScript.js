@@ -443,7 +443,14 @@ function doPost(e) {
         process4Tag: "⏳ 6. Quy Trình - Nhãn bước 4",
         process4Img: "⏳ 6. Quy Trình - Ảnh bước 4",
         process4Title: "⏳ 6. Quy Trình - Tiêu đề bước 4",
-        process4Desc: "⏳ 6. Quy Trình - Mô tả bước 4"
+        process4Desc: "⏳ 6. Quy Trình - Mô tả bước 4",
+        pillarsShow: "🪵 3. Ba Trụ Cột - Hiển thị mục 3 Trụ cột",
+        recipesShow: "🍲 4. Góc Ẩm Thực - Hiển thị mục Ẩm thực",
+        galleryShow: "🖼️ Menu - Hiển thị Bộ sưu tập",
+        productsShow: "🛍️ Menu - Hiển thị Sản phẩm",
+        wholesaleShow: "🤝 Menu - Hiển thị Mua sỉ & Đại lý",
+        reviewsShow: "⭐ Menu - Hiển thị Đánh giá",
+        faqShow: "❓ Menu - Hiển thị Hỏi đáp"
       };
 
       var keys = Object.keys(data.content);
