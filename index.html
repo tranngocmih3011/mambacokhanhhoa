@@ -338,7 +338,7 @@
         }
     </style>
     <!-- Precompiled Tailwind CSS (đặt sau <style> để giữ đúng thứ tự ưu tiên như Tailwind CDN) -->
-    <link rel="stylesheet" href="./assets/index.css?v=20261219d">
+    <link rel="stylesheet" href="./assets/index.css?v=20261219e">
 </head>
 <body class="font-sans liquid-canvas text-slate-800 antialiased selection:bg-sky-500 selection:text-white pb-24 lg:pb-0 relative min-h-screen overflow-x-hidden">
 
@@ -1614,8 +1614,8 @@
                 </div>
             </div>
 
-            <!-- Danh sách đánh giá nạp động từ JS (Mobile: Slide Carousel; Desktop: Khối gộp 2/3 bên trái + 2 thẻ 1/3 bên phải) -->
-            <div id="reviewsListContainer" onscroll="updateReviewDots()" class="flex overflow-x-auto snap-x snap-mandatory scroll-pl-4 gap-3.5 sm:gap-6 pb-3 pt-1 -mx-4 px-4 no-scrollbar md:grid md:grid-cols-12 md:gap-4 md:mx-0 md:px-3 md:py-3 md:bg-white md:rounded-[28px] md:border md:border-slate-200/80 md:shadow-[0_14px_38px_-14px_rgba(15,23,42,0.08)] md:overflow-visible scroll-smooth">
+            <!-- Danh sách đánh giá nạp động từ JS (Mobile: Slide Carousel; Desktop: Khối gộp gọn 2/3 bên trái + 2 thẻ 1/3 bên phải) -->
+            <div id="reviewsListContainer" onscroll="updateReviewDots()" class="flex overflow-x-auto snap-x snap-mandatory scroll-pl-4 gap-3.5 sm:gap-6 pb-3 pt-1 -mx-4 px-4 no-scrollbar md:grid md:grid-cols-12 md:gap-3 md:max-w-5xl md:mx-auto md:px-2.5 md:py-2.5 md:bg-white md:rounded-3xl md:border md:border-slate-200/80 md:shadow-[0_12px_32px_-14px_rgba(15,23,42,0.08)] md:overflow-visible scroll-smooth">
                 <!-- Nạp qua renderReviews() -->
             </div>
 
@@ -4710,6 +4710,14 @@
                 .replace(/'/g, '&#39;');
         }
 
+        let activeFeaturedReviewId = null;
+
+        function selectFeaturedReview(reviewId) {
+            if (!reviewId || activeFeaturedReviewId === reviewId) return;
+            activeFeaturedReviewId = reviewId;
+            renderReviews();
+        }
+
         function renderReviews() {
             const container = document.getElementById('reviewsListContainer');
             if (!container) return;
@@ -4721,36 +4729,50 @@
             }
 
             if (approvedReviews.length === 0) {
-                container.innerHTML = `<div class="col-span-3 text-center py-10 text-slate-400 text-xs font-light">Chưa có đánh giá nào. Hãy là người đầu tiên đánh giá!</div>`;
+                container.innerHTML = `<div class="col-span-12 text-center py-10 text-slate-400 text-xs font-light">Chưa có đánh giá nào. Hãy là người đầu tiên đánh giá!</div>`;
                 const dotsEl = document.getElementById('reviewDots');
                 if (dotsEl) dotsEl.innerHTML = '';
                 return;
             }
 
-            container.innerHTML = approvedReviews.map((r, idx) => {
+            // Đưa đánh giá đang được chọn lên vị trí ô to (2/3 bên trái trên Desktop)
+            const getRevKey = (r, i) => String(r.id || `rev_${i}`);
+            let orderedReviews = approvedReviews.map((r, i) => ({ item: r, key: getRevKey(r, i) }));
+            if (activeFeaturedReviewId) {
+                const foundIdx = orderedReviews.findIndex(x => x.key === activeFeaturedReviewId);
+                if (foundIdx > 0) {
+                    const [picked] = orderedReviews.splice(foundIdx, 1);
+                    orderedReviews.unshift(picked);
+                }
+            } else if (orderedReviews.length > 0) {
+                activeFeaturedReviewId = orderedReviews[0].key;
+            }
+
+            container.innerHTML = orderedReviews.map(({ item: r, key: revKey }, idx) => {
                 const stars = '★'.repeat(Math.max(1, Math.min(5, Number(r.rating) || 5)));
                 const initial = escHtml((r.name || 'KH').trim().split(' ').pop().substring(0, 2).toUpperCase());
                 const isFeaturedDesktop = idx === 0;
+                const safeRevKey = escHtml(revKey).replace(/'/g, "\\'");
                 const desktopSpanClass = isFeaturedDesktop
-                    ? 'md:col-span-8 md:row-span-2 md:p-8 md:bg-gradient-to-br md:from-sky-50/70 md:via-white md:to-amber-50/40 md:border-sky-200/70'
-                    : 'md:col-span-4 md:p-5 md:bg-slate-50/60 md:border-slate-200/70';
+                    ? 'md:col-span-8 md:row-span-2 md:p-5 lg:p-6 md:bg-gradient-to-br md:from-sky-50/70 md:via-white md:to-amber-50/40 md:border-sky-200/80'
+                    : 'md:col-span-4 md:p-3.5 md:bg-slate-50/70 md:border-slate-200/70 md:cursor-pointer md:hover:bg-sky-50/50';
                 const quoteClass = isFeaturedDesktop
-                    ? 'text-slate-600 italic text-xs sm:text-sm md:text-lg leading-relaxed md:leading-[1.75] font-normal'
-                    : 'text-slate-600 italic text-xs sm:text-sm leading-relaxed font-normal md:line-clamp-3';
+                    ? 'text-slate-600 italic text-xs sm:text-sm md:text-[15px] leading-relaxed md:leading-[1.65] font-normal'
+                    : 'text-slate-600 italic text-xs leading-relaxed font-normal md:line-clamp-2';
                 const tagsHtml = (r.tags && r.tags.length > 0)
-                    ? `<div class="flex flex-wrap gap-1.5 pt-1">
-                         ${r.tags.map(t => `<span class="text-[10px] font-mono bg-sky-50 text-sky-800 border border-sky-200/80 px-2.5 py-0.5 rounded-full">${escHtml(t)}</span>`).join('')}
+                    ? `<div class="flex flex-wrap gap-1 pt-0.5 ${isFeaturedDesktop ? '' : 'md:hidden'}">
+                         ${r.tags.map(t => `<span class="text-[10px] font-mono bg-sky-50 text-sky-800 border border-sky-200/80 px-2 py-0.5 rounded-full">${escHtml(t)}</span>`).join('')}
                        </div>`
                     : '';
 
                 return `
-                    <div class="review-card w-[76vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 md:shrink snap-start bg-white p-4 sm:p-6 rounded-2xl sm:rounded-[22px] border border-slate-200/90 hover:border-sky-300 space-y-3.5 shadow-sm md:shadow-none hover:shadow-md transition-all duration-300 flex flex-col justify-between text-slate-800 ${desktopSpanClass}">
-                        <div class="${isFeaturedDesktop ? 'space-y-3 md:space-y-4' : 'space-y-2.5'}">
+                    <div ${!isFeaturedDesktop ? `onclick="selectFeaturedReview('${safeRevKey}')" title="Bấm để xem chi tiết đánh giá này"` : ''} class="review-card w-[76vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 md:shrink snap-start bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 hover:border-sky-300 space-y-2.5 shadow-sm md:shadow-none hover:shadow-sm transition-all duration-300 flex flex-col justify-between text-slate-800 ${desktopSpanClass}">
+                        <div class="${isFeaturedDesktop ? 'space-y-2.5 md:space-y-3' : 'space-y-1.5'}">
                             <div class="flex items-center justify-between">
-                                <div class="text-amber-500 ${isFeaturedDesktop ? 'text-sm md:text-base' : 'text-sm'} tracking-wider font-bold">${stars}</div>
+                                <div class="text-amber-500 ${isFeaturedDesktop ? 'text-sm' : 'text-xs'} tracking-wider font-bold">${stars}</div>
                                 <span class="text-[10px] text-slate-400 font-mono">${escHtml(r.date || '')}</span>
                             </div>
-                            <div class="bg-sky-50 text-sky-800 border border-sky-200/80 text-[10px] ${isFeaturedDesktop ? 'md:text-xs md:px-3.5 md:py-1' : ''} font-medium px-3 py-0.5 rounded-full inline-block truncate max-w-full">
+                            <div class="bg-sky-50 text-sky-800 border border-sky-200/80 text-[10px] ${isFeaturedDesktop ? 'md:text-[11px] md:px-3 md:py-0.5' : ''} font-medium px-2.5 py-0.5 rounded-full inline-block truncate max-w-full">
                                 🛍️ ${escHtml(r.product || 'Nước mắm Ba Cô')}
                             </div>
                             <p class="${quoteClass}">
@@ -4758,17 +4780,18 @@
                             </p>
                             ${tagsHtml}
                         </div>
-                        <div class="flex items-center space-x-3 pt-3.5 border-t border-slate-100">
-                            <div class="${isFeaturedDesktop ? 'w-9 h-9 md:w-11 md:h-11 md:text-sm' : 'w-9 h-9 text-xs'} rounded-full bg-gradient-to-tr from-sky-600 to-sky-700 text-white font-bold flex items-center justify-center shadow-sm shrink-0">
+                        <div class="flex items-center space-x-2.5 ${isFeaturedDesktop ? 'pt-3' : 'pt-2.5'} border-t border-slate-100">
+                            <div class="${isFeaturedDesktop ? 'w-9 h-9 text-xs' : 'w-8 h-8 text-[11px]'} rounded-full bg-gradient-to-tr from-sky-600 to-sky-700 text-white font-bold flex items-center justify-center shadow-xs shrink-0">
                                 ${initial}
                             </div>
                             <div class="min-w-0 flex-1">
-                                <div class="font-display font-bold text-slate-900 text-xs sm:text-sm ${isFeaturedDesktop ? 'md:text-base' : ''} flex items-center space-x-1.5">
+                                <div class="font-display font-bold text-slate-900 text-xs ${isFeaturedDesktop ? 'sm:text-sm' : ''} flex items-center space-x-1">
                                     <span class="truncate">${escHtml(r.name)}</span>
                                     <span class="text-emerald-500 text-xs shrink-0" title="Đã xác thực mua hàng">✓</span>
                                 </div>
-                                <span class="text-[10px] ${isFeaturedDesktop ? 'md:text-xs' : ''} text-slate-500 block truncate font-normal">${escHtml(r.location || 'Khách hàng thân thiết')}</span>
+                                <span class="text-[10px] text-slate-500 block truncate font-normal">${escHtml(r.location || 'Khách hàng thân thiết')}</span>
                             </div>
+                            ${!isFeaturedDesktop ? '<span class="hidden md:inline-flex text-[10px] font-semibold text-sky-600 shrink-0">Xem →</span>' : ''}
                         </div>
                     </div>
                 `;
