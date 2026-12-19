@@ -1672,10 +1672,10 @@
                     <input type="text" id="note" placeholder="Ví dụ: Giao giờ hành chính, gọi trước khi giao..." class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white transition text-xs sm:text-sm">
                 </div>
 
-                <!-- Phương thức thanh toán (COD & Chuyển khoản VietQR SePay) -->
+                <!-- Phương thức thanh toán (Tạm ẩn Quét mã VietQR, chỉ hiển thị COD) -->
                 <div class="space-y-2 pt-1">
-                    <label class="block text-xs sm:text-sm font-semibold text-slate-700">Chọn phương thức thanh toán</label>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <label class="block text-xs sm:text-sm font-semibold text-slate-700">Phương thức thanh toán</label>
+                    <div class="grid grid-cols-1 gap-2.5">
                         <!-- Option 1: COD -->
                         <div onclick="selectPaymentMethod('cod')" class="relative flex items-center p-3 sm:p-3.5 border-2 border-amber-600 bg-amber-50/70 rounded-2xl cursor-pointer transition select-none payment-card" id="cardCod">
                             <input type="radio" name="paymentMethod" value="COD (Thanh toán tiền mặt khi nhận hàng)" checked class="w-4 h-4 text-amber-600 border-slate-300 focus:ring-amber-500 pointer-events-none">
@@ -1685,8 +1685,8 @@
                             </div>
                         </div>
 
-                        <!-- Option 2: VietQR SePay -->
-                        <div onclick="selectPaymentMethod('bank')" class="relative flex items-center p-3 sm:p-3.5 border-2 border-slate-200 bg-white rounded-2xl cursor-pointer transition hover:border-amber-300 select-none payment-card" id="cardBank">
+                        <!-- Option 2: VietQR SePay (Tạm ẩn) -->
+                        <div onclick="selectPaymentMethod('cod')" class="hidden relative flex items-center p-3 sm:p-3.5 border-2 border-slate-200 bg-white rounded-2xl cursor-pointer transition hover:border-amber-300 select-none payment-card" id="cardBank">
                             <input type="radio" name="paymentMethod" value="Chuyển khoản VietQR (SePay)" class="w-4 h-4 text-amber-600 border-slate-300 focus:ring-amber-500 pointer-events-none">
                             <div class="ml-2.5">
                                 <span class="block font-bold text-xs sm:text-sm text-slate-900">💳 Quét mã VietQR</span>
