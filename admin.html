@@ -2445,15 +2445,24 @@
         }
 
         async function callSheetAuthAction(payload) {
-            const res = await fetch(GOOGLE_SCRIPT_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify(payload),
-                redirect: 'follow',
-                cache: 'no-store'
-            });
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            return await res.json();
+            let lastErr = null;
+            for (let attempt = 0; attempt < 2; attempt++) {
+                try {
+                    const res = await fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(payload),
+                        redirect: 'follow',
+                        cache: 'no-store'
+                    });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    return await res.json();
+                } catch (err) {
+                    lastErr = err;
+                    if (attempt === 0) await new Promise(r => setTimeout(r, 500));
+                }
+            }
+            throw lastErr || new Error('Network error');
         }
 
         async function verifySheetSessionAndOpen() {
@@ -2684,26 +2693,33 @@
                 lockAdminSession();
                 return false;
             }
-            try {
-                const securedPayload = Object.assign({}, payload, { sessionToken: activeSheetSession.token });
-                const res = await fetch(GOOGLE_SCRIPT_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify(securedPayload),
-                    redirect: 'follow',
-                    cache: 'no-store'
-                });
-                const json = await res.json().catch(() => null);
-                if (json && json.status === 'error' && String(json.message || '').toLowerCase().includes('unauthorized')) {
-                    lockAdminSession();
-                    showAdminToast('Phiên đăng nhập hết hạn hoặc không hợp lệ. Vui lòng đăng nhập lại.', 'error');
+            for (let attempt = 0; attempt < 2; attempt++) {
+                try {
+                    const securedPayload = Object.assign({}, payload, { sessionToken: activeSheetSession.token });
+                    const res = await fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(securedPayload),
+                        redirect: 'follow',
+                        cache: 'no-store'
+                    });
+                    const json = await res.json().catch(() => null);
+                    if (json && json.status === 'error' && String(json.message || '').toLowerCase().includes('unauthorized')) {
+                        lockAdminSession();
+                        showAdminToast('Phiên đăng nhập hết hạn hoặc không hợp lệ. Vui lòng đăng nhập lại.', 'error');
+                        return false;
+                    }
+                    return !json || json.status === 'success';
+                } catch (err) {
+                    if (attempt === 0) {
+                        await new Promise(r => setTimeout(r, 500));
+                        continue;
+                    }
+                    console.error("Lỗi đồng bộ lên Google Sheet:", err);
                     return false;
                 }
-                return !json || json.status === 'success';
-            } catch (err) {
-                console.error("Lỗi đồng bộ lên Google Sheet:", err);
-                return false;
             }
+            return false;
         }
 
         // Đẩy toàn bộ Sản Phẩm & Nội Dung Website hiện tại lên Google Sheet để tạo/cập nhật 2 bảng SanPham và NoiDungWeb
@@ -4668,7 +4684,7 @@
 
         async function saveProductCategories(cats, shouldSyncProducts = false) {
             const cleanCats = Array.from(new Set(cats.map(c => String(c || '').trim()).filter(Boolean)));
-            if (cleanCats.length === 0) return;
+            if (cleanCats.length === 0) return false;
             let content = {};
             try {
                 content = JSON.parse(localStorage.getItem('baco_site_content') || '{}') || {};
@@ -4678,19 +4694,26 @@
             renderAdminCategoryUI();
             renderProducts();
             lastLocalAdminSaveAt = Date.now();
-            await syncToGoogleSheet({
+            const sheetContentPayload = Object.assign({}, merged, { productCategories: JSON.stringify(cleanCats) });
+            const okContent = await syncToGoogleSheet({
                 action: 'save_site_content',
-                content: merged,
+                content: sheetContentPayload,
                 timestamp: new Date().toLocaleString('vi-VN')
             });
+            let okProd = true;
             if (shouldSyncProducts) {
                 localStorage.setItem('baco_products', JSON.stringify(products));
                 localStorage.setItem('baco_products_custom_saved', 'true');
-                await syncToGoogleSheet({
+                okProd = await syncToGoogleSheet({
                     action: 'save_products',
                     products: products
                 });
             }
+            if (!okContent || !okProd) {
+                showAdminToast('Chưa đồng bộ được lên Cơ sở dữ liệu. Vui lòng kiểm tra kết nối và thử lại!', 'error');
+                return false;
+            }
+            return true;
         }
 
         function renderAdminCategoryUI() {
@@ -6383,7 +6406,7 @@
                         data[key] = val || DEFAULT_SITE_CONTENT[key];
                     }
                 }
-                data.productCategories = getProductCategories();
+                data.productCategories = JSON.stringify(getProductCategories());
 
                 localStorage.setItem('baco_site_content', JSON.stringify(data));
                 const ok = await syncToGoogleSheet({
