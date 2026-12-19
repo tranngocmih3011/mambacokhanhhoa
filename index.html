@@ -211,12 +211,12 @@
 
         /* TONE MÀU TƯƠI SÁNG: NỀN TRẮNG & XANH DƯƠNG (LIQUID GLASS LIGHT) */
         .liquid-canvas {
-            background-color: #ffffff;
+            background-color: #f5f8fc;
             background-image: 
-                radial-gradient(at 10% 10%, rgba(2, 132, 199, 0.07) 0px, transparent 40%),
-                radial-gradient(at 90% 15%, rgba(14, 165, 233, 0.08) 0px, transparent 40%),
-                radial-gradient(at 30% 50%, rgba(245, 158, 11, 0.04) 0px, transparent 50%),
-                radial-gradient(at 80% 85%, rgba(2, 132, 199, 0.06) 0px, transparent 45%);
+                radial-gradient(at 10% 10%, rgba(2, 132, 199, 0.08) 0px, transparent 42%),
+                radial-gradient(at 90% 15%, rgba(14, 165, 233, 0.09) 0px, transparent 42%),
+                radial-gradient(at 30% 50%, rgba(245, 158, 11, 0.05) 0px, transparent 50%),
+                radial-gradient(at 80% 85%, rgba(2, 132, 199, 0.07) 0px, transparent 45%);
             background-attachment: fixed;
             color: #0f172a;
         }
@@ -357,7 +357,7 @@
         }
     </style>
     <!-- Precompiled Tailwind CSS (đặt sau <style> để giữ đúng thứ tự ưu tiên như Tailwind CDN) -->
-    <link rel="stylesheet" href="./assets/index.css?v=20261219h">
+    <link rel="stylesheet" href="./assets/index.css?v=20261219i">
 </head>
 <body class="font-sans liquid-canvas text-slate-800 antialiased selection:bg-sky-500 selection:text-white pb-24 lg:pb-0 relative min-h-screen overflow-x-hidden">
 
@@ -648,7 +648,7 @@
             <!-- 3 Trụ Cột Dạng Slide (Mobile giữ nguyên carousel; Desktop dạng editorial full-bleed gọn gàng) -->
             <div id="pillarsSlider" onscroll="updatePillarDots()" class="flex overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-pl-4 gap-3.5 sm:gap-5 md:gap-5 lg:gap-6 pb-3 pt-1 -mx-4 px-4 no-scrollbar md:grid md:grid-cols-3 md:max-w-5xl md:mx-auto md:px-0 md:pb-0 md:pt-0 scroll-smooth">
                 <!-- Slide 1: Cá Cơm Than -->
-                <div class="pillar-card w-[76vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 md:shrink snap-start group bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-0 md:overflow-hidden flex flex-col justify-between border border-slate-200/90 md:border-slate-200/75 shadow-sm md:shadow-[0_10px_28px_-12px_rgba(15,23,42,0.08)] hover:shadow-xl md:hover:shadow-[0_22px_44px_-14px_rgba(14,116,144,0.16)] md:hover:-translate-y-1.5 hover:border-sky-300 md:hover:border-sky-200 transition-all duration-500">
+                <div class="pillar-card w-[76vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 md:shrink snap-start group bg-white/85 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-0 md:overflow-hidden flex flex-col justify-between border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_12px_32px_-10px_rgba(15,23,42,0.1),0_2px_6px_-1px_rgba(15,23,42,0.04)] hover:shadow-[0_24px_48px_-14px_rgba(14,116,144,0.18)] md:hover:-translate-y-1.5 hover:ring-sky-300/70 transition-all duration-500">
                     <div>
                         <!-- Header badge (Mobile only) -->
                         <div class="flex md:hidden items-center justify-between mb-3">
@@ -691,7 +691,7 @@
                 </div>
 
                 <!-- Slide 2: Muối Hạt Tinh Khiết -->
-                <div class="pillar-card w-[76vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 md:shrink snap-start group bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-0 md:overflow-hidden flex flex-col justify-between border border-slate-200/90 md:border-slate-200/75 shadow-sm md:shadow-[0_10px_28px_-12px_rgba(15,23,42,0.08)] hover:shadow-xl md:hover:shadow-[0_22px_44px_-14px_rgba(217,119,6,0.16)] md:hover:-translate-y-1.5 hover:border-amber-300 md:hover:border-amber-200 transition-all duration-500">
+                <div class="pillar-card w-[76vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 md:shrink snap-start group bg-white/85 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-0 md:overflow-hidden flex flex-col justify-between border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_12px_32px_-10px_rgba(15,23,42,0.1),0_2px_6px_-1px_rgba(15,23,42,0.04)] hover:shadow-[0_24px_48px_-14px_rgba(217,119,6,0.18)] md:hover:-translate-y-1.5 hover:ring-amber-300/70 transition-all duration-500">
                     <div>
                         <!-- Header badge (Mobile only) -->
                         <div class="flex md:hidden items-center justify-between mb-3">
@@ -734,7 +734,7 @@
                 </div>
 
                 <!-- Slide 3: Thùng Gỗ Bời Lời -->
-                <div class="pillar-card w-[76vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 md:shrink snap-start group bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-0 md:overflow-hidden flex flex-col justify-between border border-slate-200/90 md:border-slate-200/75 shadow-sm md:shadow-[0_10px_28px_-12px_rgba(15,23,42,0.08)] hover:shadow-xl md:hover:shadow-[0_22px_44px_-14px_rgba(5,150,105,0.16)] md:hover:-translate-y-1.5 hover:border-emerald-300 md:hover:border-emerald-200 transition-all duration-500">
+                <div class="pillar-card w-[76vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 md:shrink snap-start group bg-white/85 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-0 md:overflow-hidden flex flex-col justify-between border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_12px_32px_-10px_rgba(15,23,42,0.1),0_2px_6px_-1px_rgba(15,23,42,0.04)] hover:shadow-[0_24px_48px_-14px_rgba(5,150,105,0.18)] md:hover:-translate-y-1.5 hover:ring-emerald-300/70 transition-all duration-500">
                     <div>
                         <!-- Header badge (Mobile only) -->
                         <div class="flex md:hidden items-center justify-between mb-3">
@@ -805,22 +805,22 @@
 
             <!-- 4 Thẻ Cam Kết Vàng -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">
-                <div class="bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-lg hover:border-sky-300 transition duration-300 wow-reveal delay-100">
+                <div class="bg-white/85 backdrop-blur-xl p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_10px_28px_-10px_rgba(15,23,42,0.08)] hover:shadow-[0_20px_40px_-12px_rgba(2,132,199,0.15)] hover:-translate-y-1 hover:ring-sky-300/70 transition-all duration-300 wow-reveal delay-100">
                     <div id="cert1IconEl" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-sky-50 text-sky-700 flex items-center justify-center text-lg sm:text-xl mb-2.5 sm:mb-3 border border-sky-100">🌿</div>
                     <h3 id="cert1TitleEl" class="font-bold text-xs sm:text-base text-slate-900 mb-1 leading-snug">100% Nguyên Bản Tự Nhiên</h3>
                     <p id="cert1DescEl" class="text-[11px] sm:text-xs text-slate-600 leading-relaxed">Chỉ gồm cá cơm than và muối biển tinh khiết. Không chất bảo quản, không màu tổng hợp.</p>
                 </div>
-                <div class="bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-lg hover:border-amber-300 transition duration-300 wow-reveal delay-200">
+                <div class="bg-white/85 backdrop-blur-xl p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_10px_28px_-10px_rgba(15,23,42,0.08)] hover:shadow-[0_20px_40px_-12px_rgba(217,119,6,0.15)] hover:-translate-y-1 hover:ring-amber-300/70 transition-all duration-300 wow-reveal delay-200">
                     <div id="cert2IconEl" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-lg sm:text-xl mb-2.5 sm:mb-3 border border-amber-100">⭐</div>
                     <h3 id="cert2TitleEl" class="font-bold text-xs sm:text-base text-slate-900 mb-1 leading-snug">Độ Đạm Hữu Cơ Tuyển Lựa</h3>
                     <p id="cert2DescEl" class="text-[11px] sm:text-xs text-slate-600 leading-relaxed">Độ đạm thật từ 35°N đến 43°N hoàn toàn từ cá cơm thủy phân tự nhiên, hậu vị ngọt sâu.</p>
                 </div>
-                <div class="bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-lg hover:border-emerald-300 transition duration-300 wow-reveal delay-300">
+                <div class="bg-white/85 backdrop-blur-xl p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_10px_28px_-10px_rgba(15,23,42,0.08)] hover:shadow-[0_20px_40px_-12px_rgba(5,150,105,0.15)] hover:-translate-y-1 hover:ring-emerald-300/70 transition-all duration-300 wow-reveal delay-300">
                     <div id="cert3IconEl" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg sm:text-xl mb-2.5 sm:mb-3 border border-emerald-100">📋</div>
                     <h3 id="cert3TitleEl" class="font-bold text-xs sm:text-base text-slate-900 mb-1 leading-snug">Chuẩn Vệ Sinh ATTP</h3>
                     <p id="cert3DescEl" class="text-[11px] sm:text-xs text-slate-600 leading-relaxed">Cơ sở đạt chuẩn ATTP Khánh Hòa. Quy trình chiết rót, đóng chai thủy tinh vô trùng khép kín.</p>
                 </div>
-                <div class="bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-lg hover:border-rose-300 transition duration-300 wow-reveal delay-400">
+                <div class="bg-white/85 backdrop-blur-xl p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_10px_28px_-10px_rgba(15,23,42,0.08)] hover:shadow-[0_20px_40px_-12px_rgba(225,29,72,0.14)] hover:-translate-y-1 hover:ring-rose-300/70 transition-all duration-300 wow-reveal delay-400">
                     <div id="cert4IconEl" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-rose-50 text-rose-700 flex items-center justify-center text-lg sm:text-xl mb-2.5 sm:mb-3 border border-rose-100">🛡️</div>
                     <h3 id="cert4TitleEl" class="font-bold text-xs sm:text-base text-slate-900 mb-1 leading-snug">Bảo Hành Vỡ Hỏng 1 Đổi 1</h3>
                     <p id="cert4DescEl" class="text-[11px] sm:text-xs text-slate-600 leading-relaxed">Đóng xốp chống sốc 3 lớp. Kiểm tra hàng trước khi thanh toán. Lỗi vỡ đền mới 100%.</p>
@@ -1210,28 +1210,28 @@
                 
                 <!-- 4 Lợi Ích Khách Sỉ -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm hover:border-sky-300 transition flex items-start space-x-3.5 wow-reveal delay-100">
+                    <div class="bg-white/85 backdrop-blur-xl p-4 rounded-2xl border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_10px_28px_-10px_rgba(15,23,42,0.08)] hover:shadow-[0_18px_36px_-12px_rgba(2,132,199,0.14)] hover:ring-sky-300/70 transition-all flex items-start space-x-3.5 wow-reveal delay-100">
                         <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700 shrink-0 text-lg font-bold">💰</div>
                         <div>
                             <h4 class="font-display font-bold text-sm text-slate-900">Chiết Khấu Đến 35%</h4>
                             <p class="text-xs text-slate-500 mt-0.5">Bảng giá sỉ phân cấp linh hoạt từ đơn số lượng nhỏ.</p>
                         </div>
                     </div>
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm hover:border-sky-300 transition flex items-start space-x-3.5 wow-reveal delay-200">
+                    <div class="bg-white/85 backdrop-blur-xl p-4 rounded-2xl border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_10px_28px_-10px_rgba(15,23,42,0.08)] hover:shadow-[0_18px_36px_-12px_rgba(2,132,199,0.14)] hover:ring-sky-300/70 transition-all flex items-start space-x-3.5 wow-reveal delay-200">
                         <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-700 shrink-0 text-lg font-bold">🚚</div>
                         <div>
                             <h4 class="font-display font-bold text-sm text-slate-900">Vận Chuyển Toàn Quốc</h4>
                             <p class="text-xs text-slate-500 mt-0.5">Đóng thùng chống sốc cẩn thận, hỗ trợ cước vận chuyển.</p>
                         </div>
                     </div>
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm hover:border-sky-300 transition flex items-start space-x-3.5 wow-reveal delay-300">
+                    <div class="bg-white/85 backdrop-blur-xl p-4 rounded-2xl border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_10px_28px_-10px_rgba(15,23,42,0.08)] hover:shadow-[0_18px_36px_-12px_rgba(2,132,199,0.14)] hover:ring-sky-300/70 transition-all flex items-start space-x-3.5 wow-reveal delay-300">
                         <div class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-700 shrink-0 text-lg font-bold">📸</div>
                         <div>
                             <h4 class="font-display font-bold text-sm text-slate-900">Ấn Phẩm & Trưng Bày</h4>
                             <p class="text-xs text-slate-500 mt-0.5">Cung cấp bộ media chất lượng cao và tài liệu điểm bán.</p>
                         </div>
                     </div>
-                    <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm hover:border-sky-300 transition flex items-start space-x-3.5 wow-reveal delay-400">
+                    <div class="bg-white/85 backdrop-blur-xl p-4 rounded-2xl border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_10px_28px_-10px_rgba(15,23,42,0.08)] hover:shadow-[0_18px_36px_-12px_rgba(2,132,199,0.14)] hover:ring-sky-300/70 transition-all flex items-start space-x-3.5 wow-reveal delay-400">
                         <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 shrink-0 text-lg font-bold">🛡️</div>
                         <div>
                             <h4 class="font-display font-bold text-sm text-slate-900">Bảo Vệ Thị Trường</h4>
@@ -1242,7 +1242,7 @@
             </div>
 
             <!-- Form đăng ký nhận báo giá sỉ -->
-            <div class="md:col-span-6 lg:col-span-5 bg-white p-5 sm:p-6 lg:p-8 rounded-3xl border border-sky-200 shadow-xl space-y-4 wow-reveal wow-fade-right delay-200">
+            <div class="md:col-span-6 lg:col-span-5 bg-white/90 backdrop-blur-xl p-5 sm:p-6 lg:p-8 rounded-3xl border border-white/95 ring-1 ring-sky-200/70 shadow-[0_20px_50px_-15px_rgba(2,132,199,0.16),0_4px_12px_-2px_rgba(15,23,42,0.05)] space-y-4 wow-reveal wow-fade-right delay-200">
                 <div class="space-y-1">
                     <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-sky-700">DÀNH CHO ĐỐI TÁC THƯƠNG MẠI</span>
                     <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900">Nhận Bảng Giá Chiết Khấu Sỉ</h3>
@@ -1321,7 +1321,7 @@
             <!-- 3 Thẻ Món Ăn - Slide Carousel Chuẩn UX Mobile (Tỉ lệ đồng nhất với Trụ Cột) -->
             <div id="recipesSlider" onscroll="updateRecipeDots()" class="flex overflow-x-auto snap-x snap-mandatory scroll-pl-4 gap-3.5 sm:gap-6 pb-3 pt-1 -mx-4 px-4 no-scrollbar md:grid md:grid-cols-3 md:mx-0 md:px-0 md:pb-0 scroll-smooth">
                 <!-- Món 1: Thịt Kho Tộ -->
-                <div class="recipe-card w-[76vw] max-w-[300px] md:w-auto shrink-0 md:shrink snap-start group bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-sky-300 transition-all duration-300 flex flex-col justify-between">
+                <div class="recipe-card w-[76vw] max-w-[300px] md:w-auto shrink-0 md:shrink snap-start group bg-white/85 backdrop-blur-xl rounded-2xl sm:rounded-3xl overflow-hidden border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_12px_32px_-10px_rgba(15,23,42,0.1)] hover:shadow-[0_24px_48px_-14px_rgba(2,132,199,0.16)] md:hover:-translate-y-1.5 hover:ring-sky-300/70 transition-all duration-300 flex flex-col justify-between">
                     <div class="h-36 sm:h-56 overflow-hidden relative bg-slate-100">
                         <img loading="lazy" decoding="async" id="recipe1Img" src="./pictrure/recipe_thitkho.jpg" alt="Thịt Ba Chỉ Kho Tộ Cánh Gián" class="w-full h-full object-cover group-hover:scale-108 transition-all duration-700">
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
@@ -1340,7 +1340,7 @@
                 </div>
 
                 <!-- Món 2: Nước Mắm Tỏi Ớt -->
-                <div class="recipe-card w-[76vw] max-w-[300px] md:w-auto shrink-0 md:shrink snap-start group bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-sky-300 transition-all duration-300 flex flex-col justify-between">
+                <div class="recipe-card w-[76vw] max-w-[300px] md:w-auto shrink-0 md:shrink snap-start group bg-white/85 backdrop-blur-xl rounded-2xl sm:rounded-3xl overflow-hidden border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_12px_32px_-10px_rgba(15,23,42,0.1)] hover:shadow-[0_24px_48px_-14px_rgba(2,132,199,0.16)] md:hover:-translate-y-1.5 hover:ring-sky-300/70 transition-all duration-300 flex flex-col justify-between">
                     <div class="h-36 sm:h-56 overflow-hidden relative bg-slate-100">
                         <img loading="lazy" decoding="async" id="recipe2Img" src="./pictrure/recipe_mamtoiot.jpg" alt="Chén Nước Mắm Chua Ngọt Tỏi Ớt Nổi" class="w-full h-full object-cover group-hover:scale-108 transition-all duration-700">
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
@@ -1359,7 +1359,7 @@
                 </div>
 
                 <!-- Món 3: Hải Sản Hấp -->
-                <div class="recipe-card w-[76vw] max-w-[300px] md:w-auto shrink-0 md:shrink snap-start group bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-sky-300 transition-all duration-300 flex flex-col justify-between">
+                <div class="recipe-card w-[76vw] max-w-[300px] md:w-auto shrink-0 md:shrink snap-start group bg-white/85 backdrop-blur-xl rounded-2xl sm:rounded-3xl overflow-hidden border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_12px_32px_-10px_rgba(15,23,42,0.1)] hover:shadow-[0_24px_48px_-14px_rgba(2,132,199,0.16)] md:hover:-translate-y-1.5 hover:ring-sky-300/70 transition-all duration-300 flex flex-col justify-between">
                     <div class="h-36 sm:h-56 overflow-hidden relative bg-slate-100">
                         <img loading="lazy" decoding="async" id="recipe3Img" src="./pictrure/recipe_haisan.jpg" alt="Hải Sản Hấp Gừng Chấm Mắm Cốt" class="w-full h-full object-cover group-hover:scale-108 transition-all duration-700">
                         <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
@@ -1432,7 +1432,7 @@
             </div>
 
             <!-- Danh sách đánh giá nạp động từ JS (Mobile: Slide Carousel; Desktop: Khối gộp gọn 2/3 bên trái + 2 thẻ 1/3 bên phải) -->
-            <div id="reviewsListContainer" onscroll="updateReviewDots()" class="wow-reveal delay-150 flex overflow-x-auto snap-x snap-mandatory scroll-pl-4 gap-3.5 sm:gap-6 pb-3 pt-1 -mx-4 px-4 no-scrollbar md:grid md:grid-cols-12 md:gap-3 md:max-w-5xl md:mx-auto md:px-2.5 md:py-2.5 md:bg-white md:rounded-3xl md:border md:border-slate-200/80 md:shadow-[0_12px_32px_-14px_rgba(15,23,42,0.08)] md:overflow-visible scroll-smooth">
+            <div id="reviewsListContainer" onscroll="updateReviewDots()" class="wow-reveal delay-150 flex overflow-x-auto snap-x snap-mandatory scroll-pl-4 gap-3.5 sm:gap-6 pb-3 pt-1 -mx-4 px-4 no-scrollbar md:grid md:grid-cols-12 md:gap-3 md:max-w-5xl md:mx-auto md:px-2.5 md:py-2.5 md:bg-white/85 md:backdrop-blur-xl md:rounded-3xl md:border md:border-white/90 md:ring-1 md:ring-slate-900/[0.05] md:shadow-[0_16px_40px_-14px_rgba(15,23,42,0.11)] md:overflow-visible scroll-smooth">
                 <!-- Nạp qua renderReviews() -->
             </div>
 
@@ -1457,7 +1457,7 @@
 
             <div class="space-y-3 sm:space-y-4">
                 <!-- FAQ Item 1 -->
-                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:border-sky-300 transition wow-reveal delay-100">
+                <div class="bg-white/85 backdrop-blur-xl rounded-2xl overflow-hidden border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_10px_28px_-10px_rgba(15,23,42,0.08)] hover:ring-sky-300/70 transition wow-reveal delay-100">
                     <button onclick="toggleFaq(this)" class="w-full px-5 sm:px-6 py-4 sm:py-5 text-left font-display font-semibold text-slate-900 flex justify-between items-center focus:outline-none">
                         <span class="text-xs sm:text-base">Nước mắm truyền thống để lâu có bị sậm màu hay đóng cặn không?</span>
                         <span class="transform transition duration-300 text-sky-600 text-lg sm:text-xl font-bold ml-2">⌄</span>
@@ -1467,7 +1467,7 @@
                     </div>
                 </div>
                 <!-- FAQ Item 2 -->
-                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:border-sky-300 transition wow-reveal delay-200">
+                <div class="bg-white/85 backdrop-blur-xl rounded-2xl overflow-hidden border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_10px_28px_-10px_rgba(15,23,42,0.08)] hover:ring-sky-300/70 transition wow-reveal delay-200">
                     <button onclick="toggleFaq(this)" class="w-full px-5 sm:px-6 py-4 sm:py-5 text-left font-display font-semibold text-slate-900 flex justify-between items-center focus:outline-none">
                         <span class="text-xs sm:text-base">Bảo quản nước mắm như thế nào là tốt nhất?</span>
                         <span class="transform transition duration-300 text-sky-600 text-lg sm:text-xl font-bold ml-2">⌄</span>
@@ -1477,7 +1477,7 @@
                     </div>
                 </div>
                 <!-- FAQ Item 3 -->
-                <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:border-sky-300 transition wow-reveal delay-300">
+                <div class="bg-white/85 backdrop-blur-xl rounded-2xl overflow-hidden border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_10px_28px_-10px_rgba(15,23,42,0.08)] hover:ring-sky-300/70 transition wow-reveal delay-300">
                     <button onclick="toggleFaq(this)" class="w-full px-5 sm:px-6 py-4 sm:py-5 text-left font-display font-semibold text-slate-900 flex justify-between items-center focus:outline-none">
                         <span class="text-xs sm:text-base">Shop có giao hàng toàn quốc và kiểm tra hàng trước khi thanh toán không?</span>
                         <span class="transform transition duration-300 text-sky-600 text-lg sm:text-xl font-bold ml-2">⌄</span>
@@ -3292,7 +3292,7 @@
                 const delayClass = `delay-${Math.min((idx % 6) * 100 + 100, 500)}`;
 
                 return `
-                    <article class="bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-sky-200 hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-row sm:flex-col justify-between group wow-reveal ${delayClass}">
+                    <article class="bg-white/85 backdrop-blur-xl rounded-2xl border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_12px_32px_-10px_rgba(15,23,42,0.1),0_2px_6px_-1px_rgba(15,23,42,0.04)] hover:shadow-[0_24px_48px_-14px_rgba(2,132,199,0.18)] hover:ring-sky-300/70 hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-row sm:flex-col justify-between group wow-reveal ${delayClass}">
                         <div class="flex flex-row sm:flex-col flex-1 min-w-0">
                             <div onclick="openProductQuickView('${attrSafeId}')" class="w-[122px] xs:w-[134px] sm:w-full min-h-[136px] sm:min-h-0 sm:aspect-[4/3] relative overflow-hidden bg-slate-100 cursor-pointer shrink-0">
                                 <img loading="lazy" decoding="async" src="${escHtml(p.image || './pictrure/hero_bottle_large.jpg')}" alt="${escHtml(rawName)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
