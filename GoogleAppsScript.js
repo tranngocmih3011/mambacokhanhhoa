@@ -423,7 +423,27 @@ function doPost(e) {
         cert3Desc: "🛡️ 5. Cam Kết - Nội dung thẻ 3",
         cert4Icon: "🛡️ 5. Cam Kết - Icon thẻ 4",
         cert4Title: "🛡️ 5. Cam Kết - Tiêu đề thẻ 4",
-        cert4Desc: "🛡️ 5. Cam Kết - Nội dung thẻ 4"
+        cert4Desc: "🛡️ 5. Cam Kết - Nội dung thẻ 4",
+        processShow: "⏳ 6. Quy Trình - Hiển thị mục Quy trình",
+        processBadge: "⏳ 6. Quy Trình - Nhãn tiêu đề nhỏ",
+        processTitle: "⏳ 6. Quy Trình - Tiêu đề lớn",
+        processSubtitle: "⏳ 6. Quy Trình - Đoạn mô tả ngắn",
+        process1Tag: "⏳ 6. Quy Trình - Nhãn bước 1",
+        process1Img: "⏳ 6. Quy Trình - Ảnh bước 1",
+        process1Title: "⏳ 6. Quy Trình - Tiêu đề bước 1",
+        process1Desc: "⏳ 6. Quy Trình - Mô tả bước 1",
+        process2Tag: "⏳ 6. Quy Trình - Nhãn bước 2",
+        process2Img: "⏳ 6. Quy Trình - Ảnh bước 2",
+        process2Title: "⏳ 6. Quy Trình - Tiêu đề bước 2",
+        process2Desc: "⏳ 6. Quy Trình - Mô tả bước 2",
+        process3Tag: "⏳ 6. Quy Trình - Nhãn bước 3",
+        process3Img: "⏳ 6. Quy Trình - Ảnh bước 3",
+        process3Title: "⏳ 6. Quy Trình - Tiêu đề bước 3",
+        process3Desc: "⏳ 6. Quy Trình - Mô tả bước 3",
+        process4Tag: "⏳ 6. Quy Trình - Nhãn bước 4",
+        process4Img: "⏳ 6. Quy Trình - Ảnh bước 4",
+        process4Title: "⏳ 6. Quy Trình - Tiêu đề bước 4",
+        process4Desc: "⏳ 6. Quy Trình - Mô tả bước 4"
       };
 
       var keys = Object.keys(data.content);

@@ -252,7 +252,7 @@
         }
     </style>
     <!-- Precompiled Tailwind CSS (đặt sau <style> để giữ đúng thứ tự ưu tiên) -->
-    <link rel="stylesheet" href="./assets/admin.css?v=20261219b">
+    <link rel="stylesheet" href="./assets/admin.css?v=20261219c">
 </head>
 <body class="bg-[#f5f7fb] text-[#1a1f36] antialiased min-h-screen flex flex-col pb-safe-bottom">
 
@@ -429,13 +429,24 @@
                     <div class="space-y-0.5">
                         <div class="sidebar-group-title px-3 pb-1.5 text-[11px] font-medium text-[#8792a2]">Website</div>
 
-                        <button onclick="switchTab('content')" id="desktopTabBtn-content" title="Nội dung Web"
+                        <button onclick="openCmsSection('hero')" id="desktopTabBtn-content" title="Nội dung Web"
                                 class="sidebar-nav-btn w-full flex items-center justify-between px-3 py-2 rounded-md border-l-2 border-transparent text-[#697386] hover:bg-[#f1f5f9]/70 hover:text-[#1a1f36] text-[13px] font-medium transition">
                             <span class="flex items-center gap-2.5 min-w-0">
                                 <svg width="16" height="16" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                 <span class="sidebar-label truncate">Nội dung Web</span>
                             </span>
                         </button>
+
+                        <!-- Mục con của Nội dung Web -->
+                        <div id="cmsSidebarSubnav" class="pl-5 ml-4 border-l border-slate-200/90 space-y-0.5 pt-0.5">
+                            <button type="button" onclick="openCmsSection('hero')" id="sidebarCmsBtn-hero" class="cms-sidebar-subbtn w-full text-left px-2.5 py-1.5 rounded-md text-xs font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Banner đầu trang</button>
+                            <button type="button" onclick="openCmsSection('header')" id="sidebarCmsBtn-header" class="cms-sidebar-subbtn w-full text-left px-2.5 py-1.5 rounded-md text-xs font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Header & Menu</button>
+                            <button type="button" onclick="openCmsSection('pillars')" id="sidebarCmsBtn-pillars" class="cms-sidebar-subbtn w-full text-left px-2.5 py-1.5 rounded-md text-xs font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">3 Trụ cột</button>
+                            <button type="button" onclick="openCmsSection('process')" id="sidebarCmsBtn-process" class="cms-sidebar-subbtn w-full text-left px-2.5 py-1.5 rounded-md text-xs font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Quy trình 4 bước</button>
+                            <button type="button" onclick="openCmsSection('certs')" id="sidebarCmsBtn-certs" class="cms-sidebar-subbtn w-full text-left px-2.5 py-1.5 rounded-md text-xs font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Cam kết chất lượng</button>
+                            <button type="button" onclick="openCmsSection('recipes')" id="sidebarCmsBtn-recipes" class="cms-sidebar-subbtn w-full text-left px-2.5 py-1.5 rounded-md text-xs font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Góc ẩm thực</button>
+                            <button type="button" onclick="openCmsSection('brand')" id="sidebarCmsBtn-brand" class="cms-sidebar-subbtn w-full text-left px-2.5 py-1.5 rounded-md text-xs font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Liên hệ & Footer</button>
+                        </div>
                     </div>
                 </div>
 
@@ -862,25 +873,28 @@
                     </div>
                 </div>
 
-                <!-- Segmented Control chọn mục nội dung -->
-                <div class="ios-segmented grid grid-cols-3 sm:grid-cols-6 gap-1.5 p-1.5 sticky top-12 sm:top-14 md:top-14 z-20 rounded-2xl">
-                    <button type="button" onclick="switchCmsFolder('hero')" id="cmsFolderBtn-hero" class="cms-folder-btn active py-2.5 px-1.5 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-center ios-press">
+                <!-- Thanh cuộn ngang chọn mục chỉ hiện trên Mobile (Desktop dùng mục con ở Sidebar trái) -->
+                <div class="md:hidden ios-segmented flex overflow-x-auto no-scrollbar gap-1.5 p-1.5 sticky top-12 sm:top-14 z-20 rounded-2xl">
+                    <button type="button" onclick="switchCmsFolder('hero')" id="cmsFolderBtn-hero" class="cms-folder-btn active py-2 px-3 rounded-xl text-xs font-semibold transition whitespace-nowrap shrink-0 ios-press">
                         Banner
                     </button>
-                    <button type="button" onclick="switchCmsFolder('header')" id="cmsFolderBtn-header" class="cms-folder-btn py-2.5 px-1.5 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-center ios-press">
+                    <button type="button" onclick="switchCmsFolder('header')" id="cmsFolderBtn-header" class="cms-folder-btn py-2 px-3 rounded-xl text-xs font-semibold transition whitespace-nowrap shrink-0 ios-press">
                         Header
                     </button>
-                    <button type="button" onclick="switchCmsFolder('brand')" id="cmsFolderBtn-brand" class="cms-folder-btn py-2.5 px-1.5 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-center ios-press">
-                        Liên hệ
-                    </button>
-                    <button type="button" onclick="switchCmsFolder('pillars')" id="cmsFolderBtn-pillars" class="cms-folder-btn py-2.5 px-1.5 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-center ios-press">
+                    <button type="button" onclick="switchCmsFolder('pillars')" id="cmsFolderBtn-pillars" class="cms-folder-btn py-2 px-3 rounded-xl text-xs font-semibold transition whitespace-nowrap shrink-0 ios-press">
                         Trụ cột
                     </button>
-                    <button type="button" onclick="switchCmsFolder('recipes')" id="cmsFolderBtn-recipes" class="cms-folder-btn py-2.5 px-1.5 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-center ios-press">
+                    <button type="button" onclick="switchCmsFolder('process')" id="cmsFolderBtn-process" class="cms-folder-btn py-2 px-3 rounded-xl text-xs font-semibold transition whitespace-nowrap shrink-0 ios-press">
+                        Quy trình
+                    </button>
+                    <button type="button" onclick="switchCmsFolder('certs')" id="cmsFolderBtn-certs" class="cms-folder-btn py-2 px-3 rounded-xl text-xs font-semibold transition whitespace-nowrap shrink-0 ios-press">
+                        Cam kết
+                    </button>
+                    <button type="button" onclick="switchCmsFolder('recipes')" id="cmsFolderBtn-recipes" class="cms-folder-btn py-2 px-3 rounded-xl text-xs font-semibold transition whitespace-nowrap shrink-0 ios-press">
                         Ẩm thực
                     </button>
-                    <button type="button" onclick="switchCmsFolder('certs')" id="cmsFolderBtn-certs" class="cms-folder-btn py-2.5 px-1.5 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-center ios-press">
-                        Cam kết
+                    <button type="button" onclick="switchCmsFolder('brand')" id="cmsFolderBtn-brand" class="cms-folder-btn py-2 px-3 rounded-xl text-xs font-semibold transition whitespace-nowrap shrink-0 ios-press">
+                        Liên hệ
                     </button>
                 </div>
 
@@ -1344,6 +1358,106 @@
                                     <input type="text" id="cms_cert4Title" class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
                                 </div>
                                 <textarea id="cms_cert4Desc" rows="2" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm leading-relaxed focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- THƯ MỤC 7: QUY TRÌNH 4 BƯỚC ĐÚC KẾT GIỌT NGỌC -->
+                    <div id="cmsFolderPanel-process" class="hidden ios-card p-5 sm:p-7 space-y-6">
+                        <div class="border-b border-black/[0.06] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h3 class="text-sm font-bold text-[#1c1c1e] flex items-center space-x-2">
+                                    <span>⏳</span>
+                                    <span>Quy Trình 4 Bước Đúc Kết Giọt Ngọc</span>
+                                </h3>
+                                <p class="text-xs text-[#8E8E93] mt-1">Chỉnh sửa tiêu đề, nhãn giai đoạn, mô tả và hình ảnh cho 4 bước quy trình trên trang chủ.</p>
+                            </div>
+                            <select id="cms_processShow" class="px-3 py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs font-semibold text-sky-800 focus:ring-2 focus:ring-[#007AFF] focus:outline-none self-start sm:self-auto">
+                                <option value="true">Đang hiện mục này</option>
+                                <option value="false">Ẩn mục này</option>
+                            </select>
+                        </div>
+
+                        <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="cms_processBadge" class="block text-xs font-semibold text-slate-700 mb-1.5">Nhãn tiêu đề nhỏ</label>
+                                    <input type="text" id="cms_processBadge" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="cms_processTitle" class="block text-xs font-semibold text-slate-700 mb-1.5">Tiêu đề lớn</label>
+                                    <input type="text" id="cms_processTitle" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="cms_processSubtitle" class="block text-xs font-semibold text-slate-700 mb-1.5">Mô tả ngắn</label>
+                                <textarea id="cms_processSubtitle" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm leading-relaxed focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                            <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-bold text-slate-800">Bước 01</span>
+                                    <button type="button" onclick="setPresetCmsImage('process1Img', './pictrure/1.jpg')" class="bg-white border border-slate-200 text-slate-600 hover:text-[#1c1c1e] text-xs font-medium px-2.5 py-1 rounded-lg ios-press">Ảnh gốc</button>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                    <input type="text" id="cms_process1Tag" placeholder="Nhãn (VD: Rạng đông)" class="sm:col-span-1 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs font-medium focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                    <input type="text" id="cms_process1Title" placeholder="Tiêu đề bước 1" class="sm:col-span-2 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                </div>
+                                <textarea id="cms_process1Desc" rows="2" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm leading-relaxed focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
+                                <div class="flex items-center space-x-3 pt-1">
+                                    <img id="preview_cms_process1Img" src="./pictrure/1.jpg" class="w-14 h-14 rounded-xl object-cover border border-black/[0.08] shrink-0 bg-white">
+                                    <input type="text" id="cms_process1Img" oninput="updateCmsPreviewFromInput('process1Img')" placeholder="Dán link ảnh gốc..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-bold text-slate-800">Bước 02</span>
+                                    <button type="button" onclick="setPresetCmsImage('process2Img', './pictrure/pillar_salt.jpg')" class="bg-white border border-slate-200 text-slate-600 hover:text-[#1c1c1e] text-xs font-medium px-2.5 py-1 rounded-lg ios-press">Ảnh gốc</button>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                    <input type="text" id="cms_process2Tag" placeholder="Nhãn (VD: Tỉ lệ 3:1)" class="sm:col-span-1 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs font-medium focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                    <input type="text" id="cms_process2Title" placeholder="Tiêu đề bước 2" class="sm:col-span-2 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                </div>
+                                <textarea id="cms_process2Desc" rows="2" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm leading-relaxed focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
+                                <div class="flex items-center space-x-3 pt-1">
+                                    <img id="preview_cms_process2Img" src="./pictrure/pillar_salt.jpg" class="w-14 h-14 rounded-xl object-cover border border-black/[0.08] shrink-0 bg-white">
+                                    <input type="text" id="cms_process2Img" oninput="updateCmsPreviewFromInput('process2Img')" placeholder="Dán link ảnh gốc..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-bold text-slate-800">Bước 03</span>
+                                    <button type="button" onclick="setPresetCmsImage('process3Img', './pictrure/pillar_barrel.jpg')" class="bg-white border border-slate-200 text-slate-600 hover:text-[#1c1c1e] text-xs font-medium px-2.5 py-1 rounded-lg ios-press">Ảnh gốc</button>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                    <input type="text" id="cms_process3Tag" placeholder="Nhãn (VD: 365 ngày)" class="sm:col-span-1 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs font-medium focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                    <input type="text" id="cms_process3Title" placeholder="Tiêu đề bước 3" class="sm:col-span-2 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                </div>
+                                <textarea id="cms_process3Desc" rows="2" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm leading-relaxed focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
+                                <div class="flex items-center space-x-3 pt-1">
+                                    <img id="preview_cms_process3Img" src="./pictrure/pillar_barrel.jpg" class="w-14 h-14 rounded-xl object-cover border border-black/[0.08] shrink-0 bg-white">
+                                    <input type="text" id="cms_process3Img" oninput="updateCmsPreviewFromInput('process3Img')" placeholder="Dán link ảnh gốc..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-bold text-slate-800">Bước 04</span>
+                                    <button type="button" onclick="setPresetCmsImage('process4Img', './pictrure/prod_mamnhi43.jpg')" class="bg-white border border-slate-200 text-slate-600 hover:text-[#1c1c1e] text-xs font-medium px-2.5 py-1 rounded-lg ios-press">Ảnh gốc</button>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                    <input type="text" id="cms_process4Tag" placeholder="Nhãn (VD: Giọt nhĩ đầu)" class="sm:col-span-1 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs font-medium focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                    <input type="text" id="cms_process4Title" placeholder="Tiêu đề bước 4" class="sm:col-span-2 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                </div>
+                                <textarea id="cms_process4Desc" rows="2" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm leading-relaxed focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
+                                <div class="flex items-center space-x-3 pt-1">
+                                    <img id="preview_cms_process4Img" src="./pictrure/prod_mamnhi43.jpg" class="w-14 h-14 rounded-xl object-cover border border-black/[0.08] shrink-0 bg-white">
+                                    <input type="text" id="cms_process4Img" oninput="updateCmsPreviewFromInput('process4Img')" placeholder="Dán link ảnh gốc..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -5966,16 +6080,54 @@
             cert3Desc: 'Cơ sở đạt chuẩn ATTP Khánh Hòa. Quy trình chiết rót, đóng chai thủy tinh vô trùng khép kín.',
             cert4Icon: '🛡️',
             cert4Title: 'Bảo Hành Vỡ Hỏng 1 Đổi 1',
-            cert4Desc: 'Đóng xốp chống sốc 3 lớp. Kiểm tra hàng trước khi thanh toán. Lỗi vỡ đền mới 100%.'
+            cert4Desc: 'Đóng xốp chống sốc 3 lớp. Kiểm tra hàng trước khi thanh toán. Lỗi vỡ đền mới 100%.',
+            processShow: 'true',
+            processBadge: 'Hành Trình Tinh Lọc 365 Ngày',
+            processTitle: 'Quy Trình 4 Bước Đúc Kết Giọt Ngọc',
+            processSubtitle: 'Mỗi mẻ mắm là sự hòa quyện giữa nắng, gió và sự kiên định bền bỉ của nghệ nhân làm mắm',
+            process1Tag: 'Rạng đông',
+            process1Img: './pictrure/1.jpg',
+            process1Title: 'Đánh Bắt Cá Sớm',
+            process1Desc: 'Cá cơm than vừa cập bến Cam Ranh lúc sáng sớm, tuyển lựa từng con tươi roi rói.',
+            process2Tag: 'Tỉ lệ 3:1',
+            process2Img: './pictrure/pillar_salt.jpg',
+            process2Title: 'Ướp Muối Boong Tàu',
+            process2Desc: 'Trộn muối hạt lưu kho 12 tháng ngay trên boong tàu để giữ trọn vẹn đạm tự nhiên.',
+            process3Tag: '365 ngày',
+            process3Img: './pictrure/pillar_barrel.jpg',
+            process3Title: 'Ủ Gỗ Tự Nhiên',
+            process3Desc: 'Ủ ròng rã 12-15 tháng trong thùng gỗ bời lời, hấp thụ tinh hoa nắng ấm biển đảo.',
+            process4Tag: 'Giọt nhĩ đầu',
+            process4Img: './pictrure/prod_mamnhi43.jpg',
+            process4Title: 'Chắt Lọc Đóng Chai',
+            process4Desc: 'Kéo rút dòng nhĩ đầu tiên sánh đặc màu cánh gián, kiểm nghiệm và đóng chai thủy tinh.'
         };
 
-        // Chuyển đổi giữa 6 thư mục nội dung phía trên (không cần lướt xuống)
+        let currentCmsFolder = 'hero';
+
+        function openCmsSection(folderKey) {
+            if (typeof switchTab === 'function') {
+                switchTab('content');
+            }
+            switchCmsFolder(folderKey || 'hero');
+        }
+
+        // Chuyển đổi giữa 7 thư mục nội dung (đồng bộ cả Sidebar trái lẫn thanh Mobile)
         function switchCmsFolder(folderKey) {
-            ['header', 'hero', 'brand', 'pillars', 'recipes', 'certs'].forEach(f => {
+            currentCmsFolder = folderKey;
+            ['header', 'hero', 'brand', 'pillars', 'recipes', 'certs', 'process'].forEach(f => {
+                const isActive = f === folderKey;
                 const panel = document.getElementById(`cmsFolderPanel-${f}`);
                 const btn = document.getElementById(`cmsFolderBtn-${f}`);
-                if (panel) panel.classList.toggle('hidden', f !== folderKey);
-                if (btn) btn.classList.toggle('active', f === folderKey);
+                const sideBtn = document.getElementById(`sidebarCmsBtn-${f}`);
+                if (panel) panel.classList.toggle('hidden', !isActive);
+                if (btn) btn.classList.toggle('active', isActive);
+                if (sideBtn) {
+                    sideBtn.classList.toggle('bg-[#eef2ff]', isActive);
+                    sideBtn.classList.toggle('text-[#007AFF]', isActive);
+                    sideBtn.classList.toggle('font-semibold', isActive);
+                    sideBtn.classList.toggle('text-[#697386]', !isActive);
+                }
             });
         }
 
