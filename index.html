@@ -209,83 +209,86 @@
             animation: floatSlow 8s ease-in-out infinite alternate;
         }
 
-        /* TONE MÀU THỦ CÔNG ẤM ÁP: KEM SỨ & ĐÁ HỔ PHÁCH (ARTISANAL EDITORIAL) */
+        /* TONE MÀU TƯƠI SÁNG: NỀN TRẮNG & XANH DƯƠNG (LIQUID GLASS LIGHT) */
         .liquid-canvas {
-            background-color: #FAF7F2;
+            background-color: #f5f8fc;
             background-image: 
-                radial-gradient(at 12% 8%, rgba(180, 83, 9, 0.045) 0px, transparent 44%),
-                radial-gradient(at 88% 12%, rgba(15, 61, 94, 0.04) 0px, transparent 44%),
-                radial-gradient(at 50% 60%, rgba(217, 119, 6, 0.03) 0px, transparent 52%);
+                radial-gradient(at 10% 10%, rgba(2, 132, 199, 0.08) 0px, transparent 42%),
+                radial-gradient(at 90% 15%, rgba(14, 165, 233, 0.09) 0px, transparent 42%),
+                radial-gradient(at 30% 50%, rgba(245, 158, 11, 0.05) 0px, transparent 50%),
+                radial-gradient(at 80% 85%, rgba(2, 132, 199, 0.07) 0px, transparent 45%);
             background-attachment: fixed;
-            color: #1C1917;
+            color: #0f172a;
         }
 
         .liquid-glass {
-            background: rgba(255, 253, 250, 0.94);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid #E7E0D6;
-            box-shadow: 0 4px 20px -4px rgba(28, 25, 23, 0.06);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(2, 132, 199, 0.16);
+            box-shadow: 0 8px 28px -4px rgba(2, 132, 199, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.9);
         }
 
         .liquid-glass-blue {
-            background: #F5EFE6;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid #E7E0D6;
-            box-shadow: 0 6px 24px -6px rgba(28, 25, 23, 0.07);
+            background: linear-gradient(135deg, rgba(240, 249, 255, 0.96) 0%, rgba(224, 242, 254, 0.88) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(2, 132, 199, 0.28);
+            box-shadow: 0 10px 32px -4px rgba(2, 132, 199, 0.12);
         }
 
         .liquid-glass-card {
-            background: #FFFFFF;
-            border: 1px solid #E7E0D6;
-            box-shadow: 0 2px 12px -2px rgba(28, 25, 23, 0.04);
+            background: #ffffff;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 6px 20px -3px rgba(15, 23, 42, 0.05);
             transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .liquid-glass-card:hover {
-            border-color: #D6CBC0;
-            box-shadow: 0 12px 28px -6px rgba(28, 25, 23, 0.09);
+            border-color: rgba(2, 132, 199, 0.4);
+            box-shadow: 0 16px 36px -6px rgba(2, 132, 199, 0.14);
             transform: translateY(-2px);
         }
 
         .liquid-pill {
-            background: #FFFFFF;
-            border: 1px solid #E7E0D6;
-            color: #44403C;
-            box-shadow: 0 1px 3px rgba(28, 25, 23, 0.04);
+            background: #ffffff;
+            border: 1px solid rgba(2, 132, 199, 0.25);
+            color: #0369a1;
+            box-shadow: 0 2px 6px rgba(2, 132, 199, 0.05);
             transition: all 0.2s ease;
         }
 
         .liquid-pill:hover {
-            background: #FBF8F3;
-            border-color: #B45309;
-            color: #9A3412;
+            background: #f0f9ff;
+            border-color: #0284c7;
+            color: #0284c7;
         }
 
         .liquid-pill-active {
-            background: #0F3D5E !important;
-            color: #FFFFFF !important;
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+            color: #ffffff !important;
             font-weight: 700 !important;
-            border: 1px solid #0F3D5E !important;
-            box-shadow: 0 4px 12px rgba(15, 61, 94, 0.22);
+            border: 1px solid #0284c7 !important;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
         }
 
-        /* Nút đặt hàng hổ phách trầm sang trọng */
+        /* Nút đặt hàng siêu nổi bật, thu hút khách bấm vào */
         .btn-order-cta {
-            background: linear-gradient(135deg, #B45309 0%, #9A3412 100%);
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 50%, #c2410c 100%);
             color: #ffffff !important;
-            font-weight: 700;
-            box-shadow: 0 6px 18px -3px rgba(154, 52, 18, 0.34);
-            transition: all 0.22s ease;
+            font-weight: 800;
+            box-shadow: 0 8px 24px -2px rgba(234, 88, 12, 0.45);
+            transition: all 0.25s ease;
         }
         .btn-order-cta:hover {
-            background: linear-gradient(135deg, #9A3412 0%, #7C2D12 100%);
-            box-shadow: 0 10px 24px -3px rgba(154, 52, 18, 0.44);
-            transform: translateY(-1px);
+            background: linear-gradient(135deg, #fb923c 0%, #ea580c 50%, #9a3412 100%);
+            box-shadow: 0 12px 28px -2px rgba(234, 88, 12, 0.6);
+            transform: translateY(-2px);
         }
         .btn-order-cta:active {
-            transform: scale(0.97);
+            transform: scale(0.96);
         }
 
         .ambient-orb {
@@ -302,14 +305,14 @@
             height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #F5EFE6;
+            background: #f1f5f9;
         }
         ::-webkit-scrollbar-thumb {
-            background: #B45309;
+            background: #0284c7;
             border-radius: 9999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #9A3412;
+            background: #0369a1;
         }
         .no-scrollbar::-webkit-scrollbar {
             display: none;
@@ -354,77 +357,78 @@
         }
     </style>
     <!-- Precompiled Tailwind CSS (đặt sau <style> để giữ đúng thứ tự ưu tiên như Tailwind CDN) -->
-    <link rel="stylesheet" href="./assets/index.css?v=20261219j">
+    <link rel="stylesheet" href="./assets/index.css?v=20261219i">
 </head>
-<body class="font-sans liquid-canvas text-stone-800 antialiased selection:bg-amber-800 selection:text-white pb-24 lg:pb-0 relative min-h-screen overflow-x-hidden">
+<body class="font-sans liquid-canvas text-slate-800 antialiased selection:bg-sky-500 selection:text-white pb-24 lg:pb-0 relative min-h-screen overflow-x-hidden">
 
-    <!-- Ambient Atmospheric Glow Emitters (Tạo chiều sâu ánh sáng ấm áp tự nhiên) -->
-    <div class="ambient-orb w-[28rem] h-[28rem] sm:w-[45rem] sm:h-[45rem] bg-amber-600/5 top-0 -left-20"></div>
-    <div class="ambient-orb w-[26rem] h-[26rem] sm:w-[40rem] sm:h-[40rem] bg-amber-500/5 top-[650px] -right-20"></div>
-    <div class="ambient-orb w-[32rem] h-[32rem] bg-stone-400/5 top-[1700px] -left-20"></div>
+    <!-- Ambient Atmospheric Glow Emitters (Tạo chiều sâu ánh sáng cho Liquid Glass) -->
+    <!-- Ambient Atmospheric Glow Emitters (Tươi sáng phong vị biển Cam Ranh) -->
+    <div class="ambient-orb w-[28rem] h-[28rem] sm:w-[45rem] sm:h-[45rem] bg-sky-400/10 top-0 -left-20"></div>
+    <div class="ambient-orb w-[26rem] h-[26rem] sm:w-[40rem] sm:h-[40rem] bg-amber-400/10 top-[650px] -right-20"></div>
+    <div class="ambient-orb w-[32rem] h-[32rem] bg-sky-500/10 top-[1700px] -left-20"></div>
 
     <!-- Toast Notification Container -->
     <div id="toastContainer" class="fixed bottom-24 lg:bottom-6 right-4 sm:right-6 z-50 flex flex-col space-y-3 pointer-events-none"></div>
 
-    <!-- Floating Liquid Glass Dock (Smartphone) -->
-    <div class="fixed bottom-3 inset-x-3.5 z-40 max-w-md mx-auto bg-[#FFFDF9]/95 backdrop-blur-xl rounded-2xl px-3 py-2 flex items-center justify-between shadow-[0_12px_32px_rgba(28,25,23,0.12)] border border-[#E7E0D6] lg:hidden">
+    <!-- Floating Liquid Glass Dock (Tối ưu tuyệt đối cho Smartphone - Không giật lag, cố định êm ái) -->
+    <div class="fixed bottom-3 inset-x-3.5 z-40 max-w-md mx-auto bg-white/95 backdrop-blur-xl rounded-2xl px-3 py-2 flex items-center justify-between shadow-[0_12px_36px_rgba(2,132,199,0.18)] border border-sky-200/90 lg:hidden">
         <div class="flex items-center space-x-1.5">
-            <a href="tel:0985520678" class="flex flex-col items-center justify-center w-11 h-11 rounded-xl bg-[#F5EFE6]/70 hover:bg-[#F5EFE6] text-stone-700 hover:text-amber-800 text-[10px] font-semibold transition active:scale-95 border border-[#E7E0D6]" title="Hotline">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
-                <span class="mt-0.5 text-[9px] tracking-tight text-stone-600 font-medium">Gọi</span>
+            <a href="tel:0985520678" class="flex flex-col items-center justify-center w-11 h-11 rounded-xl bg-slate-50 hover:bg-sky-50 text-slate-700 hover:text-sky-700 text-[10px] font-semibold transition active:scale-95 border border-slate-100" title="Hotline">
+                <span class="text-base leading-none">📞</span>
+                <span class="mt-0.5 text-[9px] tracking-tight text-slate-600 font-medium">Gọi</span>
             </a>
-            <a href="https://zalo.me/0985520678" target="_blank" class="flex flex-col items-center justify-center w-11 h-11 rounded-xl bg-[#F5EFE6]/70 hover:bg-[#F5EFE6] text-stone-700 hover:text-[#0F3D5E] text-[10px] font-semibold transition active:scale-95 border border-[#E7E0D6]" title="Zalo">
-                <span class="text-[11px] font-extrabold text-[#0F3D5E] leading-none">Zalo</span>
-                <span class="mt-0.5 text-[9px] tracking-tight text-stone-600 font-medium">Tư vấn</span>
+            <a href="https://zalo.me/0985520678" target="_blank" class="flex flex-col items-center justify-center w-11 h-11 rounded-xl bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-600 text-[10px] font-semibold transition active:scale-95 border border-slate-100" title="Zalo">
+                <span class="text-xs font-black text-blue-600 leading-none">Zalo</span>
+                <span class="mt-0.5 text-[9px] tracking-tight text-slate-600 font-medium">Tư vấn</span>
             </a>
-            <button onclick="toggleCart()" class="relative flex flex-col items-center justify-center w-11 h-11 rounded-xl bg-[#F5EFE6]/70 hover:bg-[#F5EFE6] text-stone-700 hover:text-amber-800 text-[10px] font-semibold transition active:scale-95 border border-[#E7E0D6]" title="Giỏ hàng">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/></svg>
-                <span id="cartMobileBadge" class="absolute -top-1 -right-1 bg-[#9A3412] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow">0</span>
-                <span class="mt-0.5 text-[9px] tracking-tight text-stone-600 font-medium">Giỏ</span>
+            <button onclick="toggleCart()" class="relative flex flex-col items-center justify-center w-11 h-11 rounded-xl bg-slate-50 hover:bg-amber-50 text-slate-700 hover:text-amber-700 text-[10px] font-semibold transition active:scale-95 border border-slate-100" title="Giỏ hàng">
+                <span class="text-base leading-none">🛒</span>
+                <span id="cartMobileBadge" class="absolute -top-1 -right-1 bg-amber-600 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow">0</span>
+                <span class="mt-0.5 text-[9px] tracking-tight text-slate-600 font-medium">Giỏ</span>
             </button>
         </div>
-        <button onclick="openCheckoutModal()" class="btn-order-cta text-white font-bold text-xs px-4 sm:px-5 py-2.5 rounded-xl shadow-md flex items-center space-x-1.5 transition ml-2">
+        <button onclick="openCheckoutModal()" class="btn-order-cta shimmer-btn text-white font-extrabold text-xs px-4 sm:px-5 py-2.5 rounded-xl shadow-md flex items-center space-x-1.5 transition ml-2">
+            <span>⚡</span>
             <span>Đặt Mua Nhanh</span>
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
         </button>
     </div>
 
-    <!-- Floating Contact Widgets (Desktop góc dưới trái - gọn nhẹ tinh tế) -->
-    <div class="hidden lg:flex fixed bottom-6 left-6 z-40 flex-col space-y-2.5">
-        <button onclick="toggleCart()" class="w-12 h-12 bg-[#FFFDF9] text-stone-800 hover:text-[#9A3412] border border-[#E7E0D6] rounded-full flex items-center justify-center shadow-lg transition transform hover:scale-105 group relative" title="Giỏ hàng">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/></svg>
-            <span id="cartBadge" class="absolute -top-1 -right-1 bg-[#9A3412] text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
-            <span class="absolute left-14 bg-stone-900 text-white text-xs px-3 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap shadow pointer-events-none">Mở giỏ hàng</span>
+    <!-- Floating Contact Widgets (Dành riêng cho màn hình Desktop) -->
+    <div class="hidden lg:flex fixed bottom-6 left-6 z-40 flex-col space-y-3">
+        <button onclick="toggleCart()" class="w-14 h-14 bg-white text-sky-700 hover:text-amber-600 border border-sky-200 rounded-full flex items-center justify-center shadow-xl transition transform hover:scale-110 group relative" title="Giỏ hàng">
+            <span class="text-2xl">🛒</span>
+            <span id="cartBadge" class="absolute -top-1 -right-1 bg-amber-600 text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center shadow">0</span>
+            <span class="absolute left-16 bg-slate-900 text-white text-xs px-3 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap shadow pointer-events-none">Mở giỏ hàng</span>
         </button>
-        <a href="tel:0985520678" class="w-12 h-12 bg-[#FFFDF9] text-stone-800 hover:text-[#9A3412] border border-[#E7E0D6] rounded-full flex items-center justify-center shadow-lg transition transform hover:scale-105 group relative" title="Gọi Hotline">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
-            <span class="absolute left-14 bg-stone-900 text-white text-xs px-3 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap shadow pointer-events-none">Hotline: 0985.520.678</span>
+        <a href="tel:0985520678" class="w-14 h-14 bg-white text-emerald-600 border border-emerald-200 rounded-full flex items-center justify-center shadow-xl transition transform hover:scale-110 group relative" title="Gọi Hotline">
+            <span class="text-2xl">📞</span>
+            <span class="absolute left-16 bg-slate-900 text-white text-xs px-3 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap shadow pointer-events-none">Hotline: 0985.520.678</span>
         </a>
-        <a href="https://zalo.me/0985520678" target="_blank" class="w-12 h-12 bg-[#FFFDF9] text-[#0F3D5E] border border-[#E7E0D6] rounded-full flex items-center justify-center shadow-lg transition transform hover:scale-105 group relative" title="Chat Zalo">
-            <span class="text-xs font-extrabold">Zalo</span>
-            <span class="absolute left-14 bg-stone-900 text-white text-xs px-3 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap shadow pointer-events-none">Nhắn tin Zalo tư vấn</span>
+        <a href="https://zalo.me/0985520678" target="_blank" class="w-14 h-14 bg-white text-blue-600 border border-blue-200 rounded-full flex items-center justify-center shadow-xl transition transform hover:scale-110 group relative" title="Chat Zalo">
+            <span class="text-base font-black">Zalo</span>
+            <span class="absolute left-16 bg-slate-900 text-white text-xs px-3 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap shadow pointer-events-none">Nhắn tin Zalo tư vấn</span>
         </a>
     </div>
 
     <!-- Floating Support Widget 1-Chạm (Desktop góc dưới phải) -->
     <div id="floatingSupportWidget" class="hidden lg:flex fixed bottom-6 right-6 z-40 flex-col items-end space-y-2.5">
-        <div id="supportQuickMenu" class="hidden bg-[#FFFDF9]/98 backdrop-blur-xl border border-[#E7E0D6] rounded-2xl shadow-xl p-2 w-60 space-y-1 text-xs">
-            <a href="https://zalo.me/0985520678" target="_blank" rel="noopener noreferrer" class="site-zalo-link flex items-center justify-between px-3 py-2 rounded-xl hover:bg-[#F5EFE6] text-stone-700 hover:text-[#0F3D5E] font-semibold transition">
-                <span class="flex items-center space-x-2"><svg class="w-4 h-4 text-[#0F3D5E]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM2.25 12c0 4.556 4.03 8.25 9 8.25 1.412 0 2.75-.3 3.945-.836L21.75 21l-1.563-3.908A7.96 7.96 0 0021.75 12c0-4.556-4.03-8.25-9-8.25s-9 3.694-9 8.25z"/></svg><span>Chat Zalo tư vấn</span></span><span class="text-[10px] text-amber-800">Nhanh</span>
+        <div id="supportQuickMenu" class="hidden bg-white/95 backdrop-blur-xl border border-slate-200 rounded-2xl shadow-2xl p-2.5 w-60 space-y-1 text-xs">
+            <a href="https://zalo.me/0985520678" target="_blank" rel="noopener noreferrer" class="site-zalo-link flex items-center justify-between px-3 py-2 rounded-xl hover:bg-sky-50 text-slate-700 hover:text-sky-700 font-semibold transition">
+                <span>💬 Chat Zalo tư vấn</span><span class="text-[10px] text-sky-600">Nhanh</span>
             </a>
-            <a href="tel:0985520678" class="site-hotline-link flex items-center justify-between px-3 py-2 rounded-xl hover:bg-[#F5EFE6] text-stone-700 hover:text-amber-900 font-semibold transition">
-                <span class="flex items-center space-x-2"><svg class="w-4 h-4 text-amber-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg><span>Gọi <span class="site-hotline">0985 520 678</span></span></span><span class="text-[10px] text-stone-500">08–21h</span>
+            <a href="tel:0985520678" class="site-hotline-link flex items-center justify-between px-3 py-2 rounded-xl hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 font-semibold transition">
+                <span>📞 Gọi <span class="site-hotline">0985 520 678</span></span><span class="text-[10px] text-emerald-600">08–21h</span>
             </a>
-            <a href="./tra-cuu.html" class="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-[#F5EFE6] text-stone-700 hover:text-amber-900 font-semibold transition">
-                <span class="flex items-center space-x-2"><svg class="w-4 h-4 text-stone-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg><span>Tra cứu đơn hàng</span></span><span class="text-[10px] text-stone-500">24/7</span>
+            <a href="./tra-cuu.html" class="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-amber-50 text-slate-700 hover:text-amber-700 font-semibold transition">
+                <span>🔍 Tra cứu đơn hàng</span><span class="text-[10px] text-amber-600">24/7</span>
             </a>
-            <button type="button" onclick="toggleSupportWidget(); openQualityModal();" class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-[#F5EFE6] text-stone-700 hover:text-stone-900 font-semibold transition text-left">
-                <span class="flex items-center space-x-2"><svg class="w-4 h-4 text-stone-600" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg><span>Hồ sơ VSATTP &amp; Lô ủ</span></span><span class="text-[10px] text-stone-400">Xem</span>
+            <button type="button" onclick="toggleSupportWidget(); openQualityModal();" class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-slate-50 text-slate-700 hover:text-slate-900 font-semibold transition text-left">
+                <span>🏅 Hồ sơ VSATTP & Lô ủ</span><span class="text-[10px] text-slate-400">Xem</span>
             </button>
         </div>
-        <button type="button" onclick="toggleSupportWidget()" class="h-11 px-4 rounded-full bg-stone-900 hover:bg-stone-800 text-[#FAF7F2] shadow-lg border border-stone-700 flex items-center space-x-2 text-xs font-semibold transition active:scale-95">
-            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM2.25 12c0 4.556 4.03 8.25 9 8.25 1.412 0 2.75-.3 3.945-.836L21.75 21l-1.563-3.908A7.96 7.96 0 0021.75 12c0-4.556-4.03-8.25-9-8.25s-9 3.694-9 8.25z"/></svg>
-            <span>Tư vấn &amp; Hỗ trợ</span>
+        <button type="button" onclick="toggleSupportWidget()" class="h-12 px-4 rounded-full bg-slate-900 hover:bg-slate-800 text-white shadow-xl border border-white/15 flex items-center space-x-2 text-xs font-bold transition active:scale-95">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Hỗ trợ 1-chạm</span>
         </button>
     </div>
 
@@ -432,13 +436,12 @@
     <div id="cartDrawer" class="fixed inset-0 z-50 overflow-hidden hidden">
         <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" onclick="toggleCart()"></div>
         <div class="absolute inset-y-0 right-0 max-w-full flex pl-0 sm:pl-10 w-full sm:w-auto">
-            <div class="w-full sm:w-screen max-w-md bg-[#FFFDF9] shadow-2xl flex flex-col border-l border-[#E7E0D6]">
-                <div class="flex items-center justify-between px-5 sm:px-6 py-5 border-b border-[#E7E0D6] bg-[#F5EFE6]/70">
-                    <h2 class="text-lg sm:text-xl font-display font-bold text-stone-900 flex items-center space-x-2.5">
-                        <svg class="w-5 h-5 text-amber-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/></svg>
-                        <span>Giỏ Hàng Của Bạn</span>
+            <div class="w-full sm:w-screen max-w-md bg-white shadow-2xl flex flex-col border-l border-slate-200">
+                <div class="flex items-center justify-between px-5 sm:px-6 py-5 border-b border-sky-100 bg-sky-50/70">
+                    <h2 class="text-lg sm:text-xl font-display font-bold text-sky-950 flex items-center space-x-2">
+                        <span>🛒</span> <span>Giỏ Hàng Của Bạn</span>
                     </h2>
-                    <button onclick="toggleCart()" class="w-9 h-9 rounded-full bg-white hover:bg-[#F5EFE6] flex items-center justify-center text-stone-600 font-bold transition shadow-xs border border-[#E7E0D6]">✕</button>
+                    <button onclick="toggleCart()" class="w-9 h-9 rounded-full bg-white hover:bg-slate-100 flex items-center justify-center text-slate-600 font-bold transition shadow-sm border border-slate-200">✕</button>
                 </div>
                 <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 divide-y divide-slate-100 text-slate-800">
                     <!-- Danh sách sản phẩm trong giỏ -->
@@ -463,7 +466,7 @@
                         <span class="text-slate-900">Tổng thanh toán:</span>
                         <span id="cartTotalPrice" class="text-amber-600 font-mono text-xl sm:text-2xl font-black">0 đ</span>
                     </div>
-                    <button onclick="scrollToCheckout()" class="btn-order-cta w-full text-white font-bold py-3.5 rounded-xl shadow-md transition text-center block text-base">
+                    <button onclick="scrollToCheckout()" class="btn-order-cta shimmer-btn w-full text-white font-extrabold py-3.5 rounded-xl shadow-lg transition text-center block text-base">
                         Tiến Hành Đặt Hàng Ngay
                     </button>
                 </div>
@@ -471,42 +474,40 @@
         </div>
     </div>
 
-    <!-- Header / Navbar (Kem sứ & Đường viền ấm áp) -->
-    <header id="navbar" class="sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-xl border-b border-[#E7E0D6] shadow-[0_2px_12px_rgba(28,25,23,0.04)] transition-all duration-300">
+    <!-- Header / Navbar (Tone Trắng & Xanh Dương Tươi Sáng - Chuẩn Responsive Không Đè Lên Nhau) -->
+    <header id="navbar" class="sticky top-0 z-40 bg-white/95 backdrop-blur-xl border-b border-sky-100/90 shadow-[0_4px_20px_rgba(2,132,199,0.06)] transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
             <!-- Logo & Tên Thương Hiệu -->
             <a href="#" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;" class="flex items-center space-x-2.5 sm:space-x-3 cursor-pointer group shrink-0" title="Cuộn lên đầu trang">
                 <div class="relative group shrink-0">
-                    <img id="headerLogoImg" src="./pictrure/logo.JPG" alt="Logo Ba Cô Khánh Hòa" class="site-header-logo w-9 h-9 sm:w-11 sm:h-11 rounded-full object-cover shadow-xs ring-1 ring-amber-800/30 group-hover:ring-amber-800 transition">
+                    <img id="headerLogoImg" src="./pictrure/logo.JPG" alt="Logo Ba Cô Khánh Hòa" class="site-header-logo w-9 h-9 sm:w-11 sm:h-11 rounded-full object-cover shadow-sm ring-2 ring-sky-500/80 group-hover:ring-sky-600 transition">
+                    <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full"></span>
                 </div>
                 <div class="shrink-0">
-                    <span class="site-header-brand-name font-display font-bold text-base sm:text-lg lg:text-xl text-stone-900 tracking-wide block leading-tight group-hover:text-amber-900 transition">Ba Cô Khánh Hòa</span>
-                    <span class="site-header-brand-slogan block text-[9px] sm:text-[10px] lg:text-[11px] text-amber-800 font-semibold tracking-wider uppercase">Mắm Nhĩ Truyền Thống</span>
+                    <span class="site-header-brand-name font-display font-bold text-base sm:text-lg lg:text-xl text-slate-900 tracking-wide block leading-tight group-hover:text-sky-700 transition">Ba Cô Khánh Hòa</span>
+                    <span class="site-header-brand-slogan block text-[9px] sm:text-[10px] lg:text-[11px] text-sky-700 font-semibold tracking-wider uppercase">Mắm Nhĩ Truyền Thống</span>
                 </div>
             </a>
 
-            <!-- Menu Desktop & iPad ngang -->
-            <nav class="hidden lg:flex items-center justify-center flex-nowrap whitespace-nowrap gap-0.5 xl:gap-1 2xl:gap-1.5 font-medium text-stone-600 text-[11px] xl:text-xs 2xl:text-[13px] shrink min-w-0">
-                <a href="#about" id="headerNav1" class="px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg hover:bg-[#F5EFE6] hover:text-stone-900 transition">Câu chuyện</a>
-                <a href="#products" id="headerNav4" class="px-2.5 xl:px-3 py-1.5 rounded-lg bg-[#0F3D5E]/8 text-[#0F3D5E] border border-[#0F3D5E]/15 font-bold transition">Sản phẩm</a>
-                <a href="#wholesale" id="headerNav5" class="px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg hover:bg-[#F5EFE6] hover:text-stone-900 transition">Mua sỉ<span class="hidden 2xl:inline"> &amp; Đại lý</span></a>
-                <a href="#recipes" id="headerNav6" class="px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg hover:bg-[#F5EFE6] hover:text-stone-900 transition">Ẩm thực</a>
-                <a href="#reviews" id="headerNav7" class="px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg hover:bg-[#F5EFE6] hover:text-stone-900 transition">Đánh giá</a>
-                <a href="#faq" id="headerNav8" class="hidden xl:inline-block px-2 2xl:px-2.5 py-1.5 rounded-lg hover:bg-[#F5EFE6] hover:text-stone-900 transition">Hỏi đáp</a>
-                <a href="./tra-cuu.html" class="inline-flex items-center space-x-1.5 px-2.5 xl:px-3 py-1.5 rounded-lg bg-[#F5EFE6] hover:bg-[#EDE4D8] text-amber-900 border border-[#E7E0D6] font-semibold transition">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
-                    <span>Tra cứu</span>
-                </a>
+            <!-- Menu Desktop & iPad ngang: Hiện từ màn hình LG (1024px+) gọn gàng không chồng chéo -->
+            <nav class="hidden lg:flex items-center justify-center flex-nowrap whitespace-nowrap gap-0.5 xl:gap-1 2xl:gap-1.5 font-medium text-slate-600 text-[11px] xl:text-xs 2xl:text-[13px] shrink min-w-0">
+                <a href="#about" id="headerNav1" class="px-1.5 xl:px-2 2xl:px-2.5 py-1.5 rounded-full hover:bg-sky-50 hover:text-sky-700 transition">Câu chuyện</a>
+                <a href="#products" id="headerNav4" class="px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200/80 font-bold transition">Sản phẩm</a>
+                <a href="#wholesale" id="headerNav5" class="px-1.5 xl:px-2 2xl:px-2.5 py-1.5 rounded-full hover:bg-sky-50 hover:text-sky-700 transition">Mua sỉ<span class="hidden 2xl:inline"> &amp; Đại lý</span></a>
+                <a href="#recipes" id="headerNav6" class="px-1.5 xl:px-2 2xl:px-2.5 py-1.5 rounded-full hover:bg-sky-50 hover:text-sky-700 transition">Ẩm thực</a>
+                <a href="#reviews" id="headerNav7" class="px-1.5 xl:px-2 2xl:px-2.5 py-1.5 rounded-full hover:bg-sky-50 hover:text-sky-700 transition">Đánh giá</a>
+                <a href="#faq" id="headerNav8" class="hidden xl:inline-block px-2 2xl:px-2.5 py-1.5 rounded-full hover:bg-sky-50 hover:text-sky-700 transition">Hỏi đáp</a>
+                <a href="./tra-cuu.html" class="px-2 xl:px-2.5 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/80 font-bold transition">🔍 Tra cứu</a>
             </nav>
 
-            <!-- Nút Giỏ Hàng & Menu Mobile -->
+            <!-- Nút Giỏ Hàng & Menu Mobile / iPad dọc Hamburger -->
             <div class="flex items-center space-x-2 sm:space-x-3 shrink-0">
-                <button onclick="toggleCart()" class="relative p-2 sm:p-2.5 rounded-xl bg-white hover:bg-[#F5EFE6] text-stone-800 transition flex items-center space-x-2 px-3 sm:px-4 text-xs sm:text-sm font-semibold border border-[#E7E0D6] shadow-2xs active:scale-95 shrink-0">
-                    <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px] text-amber-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/></svg>
+                <button onclick="toggleCart()" class="relative p-2 sm:p-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 transition flex items-center space-x-2 px-3 sm:px-4 text-xs sm:text-sm font-bold border border-sky-200 shadow-2xs active:scale-95 shrink-0">
+                    <span class="text-base sm:text-lg">🛒</span>
                     <span id="headerCartBtnText" class="hidden sm:inline">Giỏ hàng</span>
-                    <span id="cartNavBadge" class="bg-[#9A3412] text-white text-xs font-bold px-1.5 py-0.5 rounded-full shadow-2xs">0</span>
+                    <span id="cartNavBadge" class="bg-amber-500 text-white text-xs font-bold px-1.5 py-0.5 rounded-full shadow-2xs">0</span>
                 </button>
-                <button id="hamburgerBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-white text-stone-700 hover:text-amber-900 border border-[#E7E0D6] transition focus:outline-none shrink-0" aria-label="Mở Menu" aria-expanded="false">
+                <button id="hamburgerBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-slate-100 text-slate-700 hover:text-sky-700 transition focus:outline-none shrink-0" aria-label="Mở Menu" aria-expanded="false">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                     </svg>
@@ -514,323 +515,339 @@
             </div>
         </div>
 
-        <!-- Mobile / iPad dọc Dropdown Menu -->
-        <div id="mobileMenu" class="hidden lg:hidden bg-[#FAF7F2]/98 backdrop-blur-xl border-b border-[#E7E0D6] shadow-xl px-4 md:px-6 py-3 font-medium text-stone-700 text-xs sm:text-sm max-h-[80vh] overflow-y-auto">
+        <!-- Mobile / iPad dọc Dropdown Menu (Lưới 2 cột trên iPad dọc, 1 cột trên điện thoại) -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white/98 backdrop-blur-xl border-b border-sky-100 shadow-xl px-4 md:px-6 py-3 font-medium text-slate-700 text-xs sm:text-sm max-h-[80vh] overflow-y-auto">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5 md:gap-2">
-                <a href="#about" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-[#F5EFE6] hover:text-stone-900 transition"><span id="mobileNav1">1. Câu chuyện thương hiệu</span></a>
-                <a href="#products" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl bg-white text-[#0F3D5E] font-bold flex items-center justify-between border border-[#E7E0D6]">
-                    <span id="mobileNav4">2. Sản phẩm đặc sản</span>
-                    <span class="text-[10px] bg-[#0F3D5E] text-white font-semibold px-2 py-0.5 rounded-md">Trực tuyến</span>
+                <a href="#about" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-sky-50 hover:text-sky-700 transition"><span id="mobileNav1">1. Câu chuyện thương hiệu</span></a>
+                <a href="#products" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl bg-sky-50 text-sky-800 font-bold flex items-center justify-between border border-sky-200/80">
+                    <span id="mobileNav4">🛍️ 4. Sản phẩm đặc sản</span>
+                    <span class="text-[10px] bg-sky-600 text-white font-bold px-2 py-0.5 rounded-full">Trực tuyến</span>
                 </a>
-                <a href="#wholesale" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-[#F5EFE6] hover:text-stone-900 transition"><span id="mobileNav5">3. Mua sỉ &amp; Đại lý toàn quốc</span></a>
-                <a href="#recipes" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-[#F5EFE6] hover:text-stone-900 transition"><span id="mobileNav6">4. Góc ẩm thực gia đình</span></a>
-                <a href="#reviews" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-[#F5EFE6] hover:text-stone-900 transition"><span id="mobileNav7">5. Đánh giá khách hàng</span></a>
-                <a href="./tra-cuu.html" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl bg-[#F5EFE6] text-amber-900 border border-[#E7E0D6] font-semibold transition">6. Tra cứu đơn hàng</a>
-                <a href="#faq" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-[#F5EFE6] hover:text-stone-900 transition md:col-span-2"><span id="mobileNav8">7. Hỏi đáp thường gặp</span></a>
+                <a href="#wholesale" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-sky-50 hover:text-sky-700 transition"><span id="mobileNav5">5. Mua sỉ & Đại lý toàn quốc</span></a>
+                <a href="#recipes" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-sky-50 hover:text-sky-700 transition"><span id="mobileNav6">6. Góc ẩm thực gia đình</span></a>
+                <a href="#reviews" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-sky-50 hover:text-sky-700 transition"><span id="mobileNav7">7. Đánh giá khách hàng</span></a>
+                <a href="./tra-cuu.html" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl bg-amber-50 text-amber-800 border border-amber-200/80 font-bold transition">🔍 8. Tra cứu đơn hàng</a>
+                <a href="#faq" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-sky-50 hover:text-sky-700 transition md:col-span-2"><span id="mobileNav8">9. Hỏi đáp thường gặp</span></a>
             </div>
-            <div class="pt-2.5 mt-2 border-t border-[#E7E0D6] flex gap-2">
-                <button onclick="openCheckoutModal(); toggleMobileMenu();" class="site-header-cta-text btn-order-cta flex-1 py-2.5 px-3 rounded-xl text-white text-center font-bold shadow-md text-xs">Đặt mua ngay</button>
-                <a href="./products.html" class="py-2.5 px-4 rounded-xl bg-white hover:bg-[#F5EFE6] text-stone-700 text-center font-semibold text-xs border border-[#E7E0D6]">Xem catalog ➔</a>
+            <div class="pt-2.5 mt-2 border-t border-slate-100 flex gap-2">
+                <button onclick="openCheckoutModal(); toggleMobileMenu();" class="site-header-cta-text btn-order-cta flex-1 py-2.5 px-3 rounded-xl text-white text-center font-bold shadow-md text-xs">⚡ Đặt mua ngay</button>
+                <a href="./products.html" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-sky-50 text-slate-700 text-center font-bold text-xs border border-slate-200">Xem catalog ➔</a>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section (Artisanal Editorial - Cân đối Mobile, Tablet & Desktop) -->
-    <section class="relative min-h-0 md:min-h-[480px] lg:min-h-[660px] flex items-center justify-center pt-2 pb-6 sm:pt-8 sm:pb-8 md:py-12 lg:pt-16 lg:pb-12 overflow-hidden">
-        <!-- Nền Hero mờ dần ở đáy để hòa quyện liền mạch vào nền trang -->
-        <div class="absolute inset-0 pointer-events-none" style="-webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 100%); mask-image: linear-gradient(to bottom, black 75%, transparent 100%);">
-            <div class="absolute inset-0 bg-gradient-to-br from-[#FBF8F3] via-[#FAF7F2]/80 to-[#F3ECE1]/85"></div>
-            <!-- Ảnh nền biển đảo Cam Ranh mờ nhẹ tinh tế -->
-            <div id="heroBgImg" class="absolute inset-0 bg-[url('./pictrure/banner_khanhhoa.webp')] bg-cover bg-center opacity-8 mix-blend-multiply scale-105 transition-transform duration-1000"></div>
-            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(15,61,94,0.06),transparent_50%),radial-gradient(ellipse_at_bottom_right,rgba(180,83,9,0.08),transparent_55%)]"></div>
+    <!-- Hero Section (Tối ưu cân đối cả Điện thoại, iPad dọc/ngang & Máy tính) -->
+    <section class="relative min-h-0 md:min-h-[480px] lg:min-h-[680px] flex items-center justify-center pt-2 pb-5 sm:pt-8 sm:pb-8 md:py-12 lg:pt-20 lg:pb-10 overflow-hidden">
+        <!-- Nền Hero có mặt nạ mờ dần ở đáy để hòa quyện liền mạch vào nền trang -->
+        <div class="absolute inset-0 pointer-events-none" style="-webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 100%); mask-image: linear-gradient(to bottom, black 72%, transparent 100%);">
+            <div class="absolute inset-0 bg-gradient-to-br from-sky-50/90 via-white/60 to-amber-50/75"></div>
+            <!-- Ảnh nền biển đảo Cam Ranh mờ nhẹ tinh tế tạo chiều sâu thị giác -->
+            <div id="heroBgImg" class="absolute inset-0 bg-[url('./pictrure/banner_khanhhoa.webp')] bg-cover bg-center opacity-10 mix-blend-multiply scale-105 transition-transform duration-1000"></div>
+            <!-- Lớp phủ mesh gradient rực rỡ tươi mới -->
+            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(14,165,233,0.14),transparent_50%),radial-gradient(ellipse_at_bottom_right,rgba(245,158,11,0.18),transparent_55%),radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.7),transparent_70%)]"></div>
         </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-6 md:gap-8 lg:gap-14 items-center">
-            <!-- CỘT CHAI NƯỚC MẮM + CHÉN MẮM ỚT -->
-            <div class="order-1 md:order-2 md:col-span-5 lg:col-span-6 relative flex flex-col justify-center items-center">
-                <!-- Hào quang hổ phách tĩnh dịu mắt -->
-                <div class="absolute -inset-4 sm:-inset-10 lg:-inset-12 bg-gradient-to-tr from-amber-700/15 via-amber-500/10 to-transparent blur-2xl sm:blur-3xl rounded-full pointer-events-none -z-10"></div>
+        <!-- Digitum Ambient Floating Orbs (Độ liền khối & chuyển động bay đa sắc màu) -->
+        <div class="shape_animate_orb w-[420px] lg:w-[500px] h-[420px] lg:h-[500px] bg-gradient-to-tr from-sky-400/25 via-blue-300/20 to-indigo-200/15 top-4 -left-12" style="filter: blur(80px);"></div>
+        <div class="shape_animate_orb w-[480px] lg:w-[600px] h-[480px] lg:h-[600px] bg-gradient-to-br from-amber-400/30 via-orange-400/20 to-amber-200/30 -top-8 -right-8" style="animation-delay: -3.5s; filter: blur(80px);"></div>
 
-                <div class="relative w-full max-w-[280px] xs:max-w-[320px] sm:max-w-[360px] md:max-w-[380px] lg:max-w-[540px] xl:max-w-[600px] flex flex-col items-center group">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-6 md:gap-8 lg:gap-14 items-center">
+            <!-- CỘT CHAI NƯỚC MẮM + CHÉN MẮM ỚT TÁCH NỀN (TRÊN MOBILE Ở ĐẦU, TỪ IPAD TRỞ LÊN Ở BÊN PHẢI) -->
+            <div class="order-1 md:order-2 md:col-span-5 lg:col-span-6 relative flex flex-col justify-center items-center">
+                <!-- Quầng sáng hổ phách ấm áp sau chai mắm và chén mắm -->
+                <div class="absolute -inset-4 sm:-inset-10 lg:-inset-14 bg-gradient-to-tr from-amber-400/40 via-orange-400/30 to-sky-300/30 blur-2xl sm:blur-3xl rounded-full pointer-events-none -z-10 animate-pulse" style="animation-duration: 4s;"></div>
+
+                <div class="relative w-full max-w-[280px] xs:max-w-[320px] sm:max-w-[360px] md:max-w-[380px] lg:max-w-[540px] xl:max-w-[620px] flex flex-col items-center group">
+                    <!-- CHAI NƯỚC MẮM VÀ CHÉN NƯỚC MẮM ỚT TÁCH NỀN TRONG SUỐT -->
                     <div class="relative flex items-center justify-center w-full py-0.5 sm:py-2">
-                        <img id="heroProductImg" src="./pictrure/hero_bottle_dish.webp" width="1024" height="1024" fetchpriority="high" decoding="async" alt="Chai Nước Mắm Nhĩ Ba Cô Khánh Hòa và Chén Mắm Ớt Tươi Tách Nền" class="w-full h-[205px] xs:h-[225px] sm:h-[340px] md:h-[360px] lg:h-[520px] xl:h-[600px] object-contain filter drop-shadow-[0_18px_32px_rgba(28,25,23,0.16)] transform hover:scale-[1.03] transition-all duration-700 ease-out select-none">
+                        <img id="heroProductImg" src="./pictrure/hero_bottle_dish.webp" width="1024" height="1024" fetchpriority="high" decoding="async" alt="Chai Nước Mắm Nhĩ Ba Cô Khánh Hòa và Chén Mắm Ớt Tươi Tách Nền" class="w-full h-[205px] xs:h-[225px] sm:h-[340px] md:h-[360px] lg:h-[540px] xl:h-[640px] object-contain filter drop-shadow-[0_16px_30px_rgba(15,23,42,0.16)] drop-shadow-[0_6px_16px_rgba(217,119,6,0.22)] transform hover:scale-105 hover:-rotate-1 transition-all duration-700 ease-out select-none">
                     </div>
-                    <!-- 3 Thông số bảo chứng tinh gọn -->
-                    <div class="flex flex-wrap items-center justify-center gap-1.5 xs:gap-2 mt-1 sm:mt-2 text-[10px] xs:text-[11px] font-semibold text-stone-700 select-none">
-                        <span class="inline-flex items-center space-x-1.5 bg-[#FFFDF9]/95 px-2.5 py-1 rounded-lg border border-[#E7E0D6] shadow-2xs">
-                            <span class="w-1.5 h-1.5 rounded-full bg-amber-700"></span>
+                    <!-- 3 Huy hiệu bảo chứng chất lượng nhỏ gọn tinh xảo dưới chân chai -->
+                    <div class="flex flex-wrap items-center justify-center gap-1.5 xs:gap-2 mt-1 sm:mt-2 text-[10px] xs:text-[11px] font-semibold text-sky-900 select-none">
+                        <span class="inline-flex items-center space-x-1 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full border border-sky-200/80 shadow-2xs">
+                            <span class="text-amber-500 font-bold">✨</span>
                             <span>40° Đạm Thật</span>
                         </span>
-                        <span class="inline-flex items-center space-x-1.5 bg-[#FFFDF9]/95 px-2.5 py-1 rounded-lg border border-[#E7E0D6] shadow-2xs">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#0F3D5E]"></span>
+                        <span class="inline-flex items-center space-x-1 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full border border-sky-200/80 shadow-2xs">
+                            <span>🐟</span>
                             <span>Cá Cơm Than</span>
                         </span>
-                        <span class="inline-flex items-center space-x-1.5 bg-[#FFFDF9]/95 px-2.5 py-1 rounded-lg border border-[#E7E0D6] shadow-2xs">
-                            <span class="w-1.5 h-1.5 rounded-full bg-stone-600"></span>
-                            <span>Ủ Gỗ 12 Tháng</span>
+                        <span class="inline-flex items-center space-x-1 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full border border-sky-200/80 shadow-2xs">
+                            <span>🪵</span>
+                            <span>Ủ Gỗ 12T</span>
                         </span>
                     </div>
                 </div>
             </div>
 
-            <!-- CỘT NỘI DUNG CHỮ & NÚT ĐẶT HÀNG -->
-            <div class="order-2 md:order-1 md:col-span-7 lg:col-span-6 space-y-3 sm:space-y-4 lg:space-y-6 text-center md:text-left">
-                <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-amber-800">Đặc sản thủ công • Cam Ranh, Khánh Hòa</p>
-                <h1 class="font-display text-[26px] xs:text-[28px] sm:text-4xl md:text-[2.6rem] lg:text-6xl xl:text-[3.75rem] font-black leading-[1.22] tracking-tight text-stone-900" id="heroMainTitle">
+            <!-- CỘT NỘI DUNG CHỮ & NÚT ĐẶT HÀNG (CÂN ĐỐI 2 CỘT NGAY TỪ IPAD) -->
+            <div class="order-2 md:order-1 md:col-span-7 lg:col-span-6 space-y-2.5 sm:space-y-4 lg:space-y-6 text-center md:text-left">
+                <!-- Tiêu đề chính -->
+                <h1 class="font-display text-[26px] xs:text-[28px] sm:text-4xl md:text-[2.6rem] lg:text-6xl xl:text-[3.8rem] font-black leading-[1.25] tracking-tight text-slate-900" id="heroMainTitle">
                     Giọt Ngọc Biển Khơi<br>
-                    <span class="inline-block pt-1 pb-2 px-1 -mx-1 leading-[1.22] bg-gradient-to-r from-[#9A3412] via-[#B45309] to-[#78350F] bg-clip-text text-transparent font-serif italic" id="heroSubTitle">
+                    <span class="inline-block pt-1 pb-2 px-1 -mx-1 leading-[1.25] bg-gradient-to-r from-amber-600 via-orange-500 to-amber-700 bg-clip-text text-transparent font-serif italic drop-shadow-2xs" id="heroSubTitle">
                         Nước Mắm Nhĩ Thượng Hạng
                     </span>
                 </h1>
 
-                <p class="text-xs sm:text-sm md:text-base lg:text-lg text-stone-600 max-w-lg mx-auto md:mx-0 leading-relaxed font-normal" id="heroDesc">
+                <!-- Đoạn mô tả giới thiệu -->
+                <p class="text-xs sm:text-sm md:text-base lg:text-lg text-slate-600 max-w-lg mx-auto md:mx-0 leading-relaxed font-normal" id="heroDesc">
                     Chắt lọc từng giọt mắm nhĩ đầu tiên sánh vàng như mật ong biển, hương thơm dịu ấm, hậu vị ngọt sâu từ đạm cá tự nhiên qua 12 tháng ủ gỗ bời lời Cam Ranh.
                 </p>
 
                 <!-- Cụm nút hành động CTA chính -->
                 <div class="pt-1 flex flex-row items-center justify-center md:justify-start gap-2.5 sm:gap-3.5 lg:gap-4">
-                    <button onclick="openCheckoutModal()" class="btn-order-cta text-white font-bold px-5 sm:px-7 lg:px-9 py-3 sm:py-3.5 lg:py-4 rounded-xl text-center transition active:scale-95 text-xs sm:text-sm lg:text-base flex items-center justify-center space-x-2 shrink-0">
+                    <button onclick="openCheckoutModal()" class="btn-order-cta shimmer-btn text-white font-extrabold px-5 sm:px-7 lg:px-10 py-2.5 sm:py-3.5 lg:py-4 rounded-xl sm:rounded-2xl shadow-md text-center transition active:scale-95 text-xs sm:text-sm lg:text-base flex items-center justify-center space-x-1.5 shrink-0">
+                        <span class="text-sm sm:text-base">⚡</span>
                         <span id="heroCtaText1">Đặt Mua Ngay</span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
                     </button>
-                    <a href="#products" class="bg-white hover:bg-[#F5EFE6] text-stone-800 font-semibold px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5 lg:py-4 rounded-xl text-center transition border border-[#E7E0D6] text-xs lg:text-sm active:scale-95 flex items-center justify-center space-x-1.5 shadow-2xs shrink-0">
+                    <a href="#products" class="bg-white hover:bg-sky-50 text-sky-800 font-bold px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 lg:py-4 rounded-xl sm:rounded-2xl text-center transition border border-sky-200 text-xs lg:text-sm active:scale-95 flex items-center justify-center space-x-1 shadow-2xs shrink-0">
                         <span id="heroCtaText2">Khám Phá</span>
                         <span>↓</span>
                     </a>
                 </div>
 
                 <!-- Đánh giá thực tế từ khách hàng -->
-                <div id="heroTrustBar" class="pt-0.5 flex items-center justify-center md:justify-start space-x-2 text-[10px] xs:text-[11px] sm:text-xs text-stone-600">
-                    <div id="heroStarsEl" class="flex text-amber-600 text-xs sm:text-sm tracking-tight">★★★★★</div>
-                    <span id="heroRatingScoreEl" class="font-bold text-stone-900">4.9/5</span>
-                    <span class="text-stone-300">•</span>
+                <div id="heroTrustBar" class="pt-0.5 flex items-center justify-center md:justify-start space-x-2 text-[10px] xs:text-[11px] sm:text-xs text-slate-600">
+                    <div id="heroStarsEl" class="flex text-amber-500 text-xs sm:text-sm tracking-tight">★★★★★</div>
+                    <span id="heroRatingScoreEl" class="font-bold text-slate-900">4.9/5</span>
+                    <span class="text-slate-300">•</span>
                     <span id="heroTrustTextEl">1.200+ gia đình tin dùng</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- About Section (3 Trụ Cột Tinh Hoa) -->
-    <section id="about" class="py-10 sm:py-14 lg:py-16 relative z-10 overflow-hidden">
+    <!-- About Section (3 Trụ Cột Tinh Hoa - Slide Carousel Chuẩn UX Mobile) -->
+    <section id="about" class="py-10 sm:py-12 lg:py-14 relative z-10 overflow-hidden">
+        <div class="shape_animate_orb w-80 h-80 bg-sky-200/30 top-1/4 -left-20"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <!-- Header Section -->
+            <!-- Header Section với bố cục phân tầng chuẩn UX Mobile -->
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 sm:mb-8 gap-3 sm:gap-4 md:max-w-5xl md:mx-auto wow-reveal">
                 <div class="space-y-1.5 sm:space-y-2 max-w-xl">
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-amber-800">Tinh Hoa Chế Tác</p>
-                    <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-stone-900 tracking-tight">
+                    <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight">
                         3 Trụ Cột Tạo Nên Giọt Ngọc
                     </h2>
                 </div>
                 <div class="flex items-center justify-between gap-3 max-w-md w-full md:w-auto pt-1 md:pt-0">
-                    <p class="text-stone-600 text-xs sm:text-sm leading-relaxed font-normal flex-1 md:border-l-2 md:border-amber-700/60 md:pl-3.5">
+                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed font-normal flex-1 md:border-l-2 md:border-amber-400/70 md:pl-3.5">
                         Không phụ gia hóa chất, Ba Cô kết tinh từ 3 tinh hoa tự nhiên của đất trời Cam Ranh.
                     </p>
+                    <!-- Nút bấm điều hướng Slide (Chỉ cần thiết trên Mobile khi vuốt slide) -->
                     <div class="flex md:hidden items-center gap-1.5 shrink-0">
-                        <button onclick="slidePillars(-1)" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#E7E0D6] text-stone-700 flex items-center justify-center shadow-2xs active:scale-90 transition hover:bg-[#F5EFE6] hover:text-amber-900" aria-label="Slide trước">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        <button onclick="slidePillars(-1)" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-slate-200 text-slate-700 flex items-center justify-center shadow-sm active:scale-90 transition hover:bg-sky-50 hover:text-sky-700 hover:border-sky-300" aria-label="Slide trước">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
                         </button>
-                        <button onclick="slidePillars(1)" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#E7E0D6] text-stone-700 flex items-center justify-center shadow-2xs active:scale-90 transition hover:bg-[#F5EFE6] hover:text-amber-900" aria-label="Slide tiếp theo">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        <button onclick="slidePillars(1)" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-slate-200 text-slate-700 flex items-center justify-center shadow-sm active:scale-90 transition hover:bg-sky-50 hover:text-sky-700 hover:border-sky-300" aria-label="Slide tiếp theo">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- 3 Trụ Cột -->
+            <!-- 3 Trụ Cột Dạng Slide (Mobile giữ nguyên carousel; Desktop dạng editorial full-bleed gọn gàng) -->
             <div id="pillarsSlider" onscroll="updatePillarDots()" class="flex overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-pl-4 gap-3.5 sm:gap-5 md:gap-5 lg:gap-6 pb-3 pt-1 -mx-4 px-4 no-scrollbar md:grid md:grid-cols-3 md:max-w-5xl md:mx-auto md:px-0 md:pb-0 md:pt-0 scroll-smooth">
                 <!-- Slide 1: Cá Cơm Than -->
-                <div class="pillar-card w-[76vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 md:shrink snap-start group bg-white rounded-2xl p-4 sm:p-5 md:p-0 md:overflow-hidden flex flex-col justify-between border border-[#E7E0D6] shadow-[0_6px_20px_-6px_rgba(28,25,23,0.06)] hover:shadow-[0_18px_36px_-10px_rgba(28,25,23,0.12)] md:hover:-translate-y-1 transition-all duration-400">
+                <div class="pillar-card w-[76vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 md:shrink snap-start group bg-white/85 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-0 md:overflow-hidden flex flex-col justify-between border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_12px_32px_-10px_rgba(15,23,42,0.1),0_2px_6px_-1px_rgba(15,23,42,0.04)] hover:shadow-[0_24px_48px_-14px_rgba(14,116,144,0.18)] md:hover:-translate-y-1.5 hover:ring-sky-300/70 transition-all duration-500">
                     <div>
+                        <!-- Header badge (Mobile only) -->
                         <div class="flex md:hidden items-center justify-between mb-3">
-                            <span class="inline-flex items-center space-x-1.5 bg-[#F5EFE6] text-stone-800 text-[10px] sm:text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-[#E7E0D6]">
+                            <span class="inline-flex items-center space-x-1.5 bg-sky-50 text-sky-800 text-[10px] sm:text-[11px] font-bold px-3 py-1 rounded-full border border-sky-200">
                                 <span>01</span>
                                 <span>•</span>
                                 <span>Biển Cam Ranh</span>
                             </span>
-                            <span class="w-7 h-7 rounded-lg bg-[#F5EFE6] text-amber-900 flex items-center justify-center text-xs font-display font-bold border border-[#E7E0D6]">Ⅰ</span>
+                            <span class="w-8 h-8 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center text-xs font-display font-bold border border-sky-200">Ⅰ</span>
                         </div>
-                        <div class="h-36 sm:h-48 md:h-44 lg:h-48 w-full rounded-xl md:rounded-none overflow-hidden mb-3.5 md:mb-0 relative bg-stone-100 border border-[#E7E0D6] md:border-0">
+                        <!-- Ảnh chuẩn tỉ lệ đồng nhất -->
+                        <div class="h-36 sm:h-48 md:h-44 lg:h-48 w-full rounded-xl sm:rounded-2xl md:rounded-none overflow-hidden mb-3.5 md:mb-0 relative bg-slate-100 border border-slate-200/60 md:border-0">
                             <img loading="lazy" decoding="async" id="pillar1Img" src="./pictrure/1.jpg" alt="Cá Cơm Than Cam Ranh" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700 ease-out">
-                            <div class="absolute inset-0 bg-gradient-to-t from-stone-950/35 md:from-stone-950/50 md:via-stone-900/10 to-transparent"></div>
-                            <span class="md:hidden absolute bottom-2.5 left-2.5 bg-[#FFFDF9]/95 text-stone-800 text-[10px] font-semibold px-2.5 py-0.5 rounded-md border border-[#E7E0D6]">
-                                Đánh bắt rạng đông
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/30 md:from-slate-950/55 md:via-slate-900/10 to-transparent"></div>
+                            <span class="md:hidden absolute bottom-2.5 left-2.5 bg-white/95 backdrop-blur-md text-sky-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-sky-200/80 shadow-sm">
+                                🐟 Đánh bắt rạng đông
                             </span>
-                            <span class="hidden md:flex absolute top-3.5 right-4 w-8 h-8 rounded-lg bg-stone-950/45 backdrop-blur-md text-white border border-white/20 items-center justify-center text-[11px] font-display font-semibold tracking-wider">
+                            <span class="hidden md:flex absolute top-3.5 right-4 w-8 h-8 rounded-full bg-slate-950/35 backdrop-blur-md text-white/95 border border-white/25 items-center justify-center text-[11px] font-display font-semibold tracking-wider">
                                 01
                             </span>
                         </div>
+                        <!-- Tiêu đề và mô tả -->
                         <div class="md:px-5 md:pt-4 md:pb-3.5">
-                            <h3 id="pillar1Title" class="font-display font-bold text-lg sm:text-xl md:text-lg md:leading-snug text-stone-900 group-hover:text-amber-900 transition">
+                            <h3 id="pillar1Title" class="font-display font-bold text-lg sm:text-xl md:text-lg md:leading-snug text-slate-900 group-hover:text-sky-700 transition">
                                 Cá Cơm Than Tươi
                             </h3>
-                            <p id="pillar1Desc" class="text-stone-600 text-xs sm:text-sm md:text-[13px] leading-relaxed mt-1.5 font-normal">
+                            <p id="pillar1Desc" class="text-slate-600 text-xs sm:text-sm md:text-[13px] leading-relaxed md:leading-relaxed mt-1.5 font-normal">
                                 Đánh bắt rạng đông, chọn lọc từng mẻ cá cơm than béo múp, óng ánh tươi xanh và ướp muối ngay trên tàu để bảo toàn độ đạm nguyên bản.
                             </p>
                         </div>
                     </div>
-                    <div class="mt-4 pt-3 md:mt-0 md:px-5 md:pt-3 md:pb-4 border-t border-[#F0EAE1] flex items-center justify-between text-[11px] text-[#0F3D5E] font-semibold">
+                    <!-- Chip đặc quyền phong cách Hero Ribbon -->
+                    <div class="mt-4 pt-3 md:mt-0 md:px-5 md:pt-3 md:pb-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-sky-700 font-semibold">
                         <span class="flex items-center space-x-1.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-[#0F3D5E]"></span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
                             <span>Ướp muối boong tàu</span>
                         </span>
-                        <span class="text-stone-400 font-normal">Tươi xanh 100%</span>
+                        <span class="text-slate-400 font-normal">Tươi xanh 100%</span>
                     </div>
                 </div>
 
                 <!-- Slide 2: Muối Hạt Tinh Khiết -->
-                <div class="pillar-card w-[76vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 md:shrink snap-start group bg-white rounded-2xl p-4 sm:p-5 md:p-0 md:overflow-hidden flex flex-col justify-between border border-[#E7E0D6] shadow-[0_6px_20px_-6px_rgba(28,25,23,0.06)] hover:shadow-[0_18px_36px_-10px_rgba(28,25,23,0.12)] md:hover:-translate-y-1 transition-all duration-400">
+                <div class="pillar-card w-[76vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 md:shrink snap-start group bg-white/85 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-0 md:overflow-hidden flex flex-col justify-between border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_12px_32px_-10px_rgba(15,23,42,0.1),0_2px_6px_-1px_rgba(15,23,42,0.04)] hover:shadow-[0_24px_48px_-14px_rgba(217,119,6,0.18)] md:hover:-translate-y-1.5 hover:ring-amber-300/70 transition-all duration-500">
                     <div>
+                        <!-- Header badge (Mobile only) -->
                         <div class="flex md:hidden items-center justify-between mb-3">
-                            <span class="inline-flex items-center space-x-1.5 bg-[#F5EFE6] text-stone-800 text-[10px] sm:text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-[#E7E0D6]">
+                            <span class="inline-flex items-center space-x-1.5 bg-amber-50 text-amber-800 text-[10px] sm:text-[11px] font-bold px-3 py-1 rounded-full border border-amber-200">
                                 <span>02</span>
                                 <span>•</span>
                                 <span>Tỉ Lệ Vàng 3:1</span>
                             </span>
-                            <span class="w-7 h-7 rounded-lg bg-[#F5EFE6] text-amber-900 flex items-center justify-center text-xs font-display font-bold border border-[#E7E0D6]">Ⅱ</span>
+                            <span class="w-8 h-8 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-display font-bold border border-amber-200">Ⅱ</span>
                         </div>
-                        <div class="h-36 sm:h-48 md:h-44 lg:h-48 w-full rounded-xl md:rounded-none overflow-hidden mb-3.5 md:mb-0 relative bg-stone-100 border border-[#E7E0D6] md:border-0">
+                        <!-- Ảnh chuẩn tỉ lệ đồng nhất -->
+                        <div class="h-36 sm:h-48 md:h-44 lg:h-48 w-full rounded-xl sm:rounded-2xl md:rounded-none overflow-hidden mb-3.5 md:mb-0 relative bg-slate-100 border border-slate-200/60 md:border-0">
                             <img loading="lazy" decoding="async" id="pillar2Img" src="./pictrure/pillar_salt.jpg" alt="Muối Biển Tinh Khiết" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700 ease-out">
-                            <div class="absolute inset-0 bg-gradient-to-t from-stone-950/35 md:from-stone-950/50 md:via-stone-900/10 to-transparent"></div>
-                            <span class="md:hidden absolute bottom-2.5 left-2.5 bg-[#FFFDF9]/95 text-stone-800 text-[10px] font-semibold px-2.5 py-0.5 rounded-md border border-[#E7E0D6]">
-                                Muối tinh xả chát
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/30 md:from-slate-950/55 md:via-slate-900/10 to-transparent"></div>
+                            <span class="md:hidden absolute bottom-2.5 left-2.5 bg-white/95 backdrop-blur-md text-amber-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-amber-200/80 shadow-sm">
+                                🧂 Muối tinh xả chát
                             </span>
-                            <span class="hidden md:flex absolute top-3.5 right-4 w-8 h-8 rounded-lg bg-stone-950/45 backdrop-blur-md text-white border border-white/20 items-center justify-center text-[11px] font-display font-semibold tracking-wider">
+                            <span class="hidden md:flex absolute top-3.5 right-4 w-8 h-8 rounded-full bg-slate-950/35 backdrop-blur-md text-white/95 border border-white/25 items-center justify-center text-[11px] font-display font-semibold tracking-wider">
                                 02
                             </span>
                         </div>
+                        <!-- Tiêu đề và mô tả -->
                         <div class="md:px-5 md:pt-4 md:pb-3.5">
-                            <h3 id="pillar2Title" class="font-display font-bold text-lg sm:text-xl md:text-lg md:leading-snug text-stone-900 group-hover:text-amber-900 transition">
+                            <h3 id="pillar2Title" class="font-display font-bold text-lg sm:text-xl md:text-lg md:leading-snug text-slate-900 group-hover:text-amber-700 transition">
                                 Muối Hạt Trắng Tinh
                             </h3>
-                            <p id="pillar2Desc" class="text-stone-600 text-xs sm:text-sm md:text-[13px] leading-relaxed mt-1.5 font-normal">
+                            <p id="pillar2Desc" class="text-slate-600 text-xs sm:text-sm md:text-[13px] leading-relaxed md:leading-relaxed mt-1.5 font-normal">
                                 Hạt muối tinh kết tinh từ nắng gắt miền Trung, lưu kho 12 tháng để xả hết vị chát gắt, giúp nước mắm có vị mặn đằm thắm dịu êm.
                             </p>
                         </div>
                     </div>
-                    <div class="mt-4 pt-3 md:mt-0 md:px-5 md:pt-3 md:pb-4 border-t border-[#F0EAE1] flex items-center justify-between text-[11px] text-amber-800 font-semibold">
+                    <!-- Chip đặc quyền phong cách Hero Ribbon -->
+                    <div class="mt-4 pt-3 md:mt-0 md:px-5 md:pt-3 md:pb-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-amber-700 font-semibold">
                         <span class="flex items-center space-x-1.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-amber-700"></span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
                             <span>3 Cá : 1 Muối biển</span>
                         </span>
-                        <span class="text-stone-400 font-normal">Lưu kho 12 tháng</span>
+                        <span class="text-slate-400 font-normal">Lưu kho 12 tháng</span>
                     </div>
                 </div>
 
                 <!-- Slide 3: Thùng Gỗ Bời Lời -->
-                <div class="pillar-card w-[76vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 md:shrink snap-start group bg-white rounded-2xl p-4 sm:p-5 md:p-0 md:overflow-hidden flex flex-col justify-between border border-[#E7E0D6] shadow-[0_6px_20px_-6px_rgba(28,25,23,0.06)] hover:shadow-[0_18px_36px_-10px_rgba(28,25,23,0.12)] md:hover:-translate-y-1 transition-all duration-400">
+                <div class="pillar-card w-[76vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 md:shrink snap-start group bg-white/85 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-0 md:overflow-hidden flex flex-col justify-between border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_12px_32px_-10px_rgba(15,23,42,0.1),0_2px_6px_-1px_rgba(15,23,42,0.04)] hover:shadow-[0_24px_48px_-14px_rgba(5,150,105,0.18)] md:hover:-translate-y-1.5 hover:ring-emerald-300/70 transition-all duration-500">
                     <div>
+                        <!-- Header badge (Mobile only) -->
                         <div class="flex md:hidden items-center justify-between mb-3">
-                            <span class="inline-flex items-center space-x-1.5 bg-[#F5EFE6] text-stone-800 text-[10px] sm:text-[11px] font-semibold px-2.5 py-1 rounded-lg border border-[#E7E0D6]">
+                            <span class="inline-flex items-center space-x-1.5 bg-emerald-50 text-emerald-800 text-[10px] sm:text-[11px] font-bold px-3 py-1 rounded-full border border-emerald-200">
                                 <span>03</span>
                                 <span>•</span>
                                 <span>Gia Truyền Lâu Đời</span>
                             </span>
-                            <span class="w-7 h-7 rounded-lg bg-[#F5EFE6] text-amber-900 flex items-center justify-center text-xs font-display font-bold border border-[#E7E0D6]">Ⅲ</span>
+                            <span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-display font-bold border border-emerald-200">Ⅲ</span>
                         </div>
-                        <div class="h-36 sm:h-48 md:h-44 lg:h-48 w-full rounded-xl md:rounded-none overflow-hidden mb-3.5 md:mb-0 relative bg-stone-100 border border-[#E7E0D6] md:border-0">
+                        <!-- Ảnh chuẩn tỉ lệ đồng nhất -->
+                        <div class="h-36 sm:h-48 md:h-44 lg:h-48 w-full rounded-xl sm:rounded-2xl md:rounded-none overflow-hidden mb-3.5 md:mb-0 relative bg-slate-100 border border-slate-200/60 md:border-0">
                             <img loading="lazy" decoding="async" id="pillar3Img" src="./pictrure/pillar_barrel.jpg" alt="Ủ Thùng Gỗ Bời Lời" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700 ease-out">
-                            <div class="absolute inset-0 bg-gradient-to-t from-stone-950/35 md:from-stone-950/50 md:via-stone-900/10 to-transparent"></div>
-                            <span class="md:hidden absolute bottom-2.5 left-2.5 bg-[#FFFDF9]/95 text-stone-800 text-[10px] font-semibold px-2.5 py-0.5 rounded-md border border-[#E7E0D6]">
-                                Gỗ bời lời phơi nắng
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/30 md:from-slate-950/55 md:via-slate-900/10 to-transparent"></div>
+                            <span class="md:hidden absolute bottom-2.5 left-2.5 bg-white/95 backdrop-blur-md text-emerald-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-emerald-200/80 shadow-sm">
+                                🪵 Gỗ bời lời phơi nắng
                             </span>
-                            <span class="hidden md:flex absolute top-3.5 right-4 w-8 h-8 rounded-lg bg-stone-950/45 backdrop-blur-md text-white border border-white/20 items-center justify-center text-[11px] font-display font-semibold tracking-wider">
+                            <span class="hidden md:flex absolute top-3.5 right-4 w-8 h-8 rounded-full bg-slate-950/35 backdrop-blur-md text-white/95 border border-white/25 items-center justify-center text-[11px] font-display font-semibold tracking-wider">
                                 03
                             </span>
                         </div>
+                        <!-- Tiêu đề và mô tả -->
                         <div class="md:px-5 md:pt-4 md:pb-3.5">
-                            <h3 id="pillar3Title" class="font-display font-bold text-lg sm:text-xl md:text-lg md:leading-snug text-stone-900 group-hover:text-amber-900 transition">
+                            <h3 id="pillar3Title" class="font-display font-bold text-lg sm:text-xl md:text-lg md:leading-snug text-slate-900 group-hover:text-emerald-700 transition">
                                 Ủ Nắng 12 Tháng
                             </h3>
-                            <p id="pillar3Desc" class="text-stone-600 text-xs sm:text-sm md:text-[13px] leading-relaxed mt-1.5 font-normal">
+                            <p id="pillar3Desc" class="text-slate-600 text-xs sm:text-sm md:text-[13px] leading-relaxed md:leading-relaxed mt-1.5 font-normal">
                                 Gỗ bời lời giữ nhiệt hoàn hảo, kích thích men vi sinh tự nhiên hoạt động suốt 365 ngày dưới nắng ấm để chắt ra những giọt mắm nhĩ vàng óng.
                             </p>
                         </div>
                     </div>
-                    <div class="mt-4 pt-3 md:mt-0 md:px-5 md:pt-3 md:pb-4 border-t border-[#F0EAE1] flex items-center justify-between text-[11px] text-emerald-800 font-semibold">
+                    <!-- Chip đặc quyền phong cách Hero Ribbon -->
+                    <div class="mt-4 pt-3 md:mt-0 md:px-5 md:pt-3 md:pb-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-emerald-700 font-semibold">
                         <span class="flex items-center space-x-1.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-700"></span>
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                             <span>Men vi sinh tự nhiên</span>
                         </span>
-                        <span class="text-stone-400 font-normal">Chắt giọt mắm nhĩ</span>
+                        <span class="text-slate-400 font-normal">Chắt giọt mắm nhĩ</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Dots Phân Trang Slide -->
+            <!-- Dots Phân Trang Slide (Hiển thị mượt mà trên Mobile & Tablet) -->
             <div id="pillarDots" class="flex md:hidden items-center justify-center gap-2 pt-2.5">
-                <button onclick="goToPillarSlide(0)" class="pillar-dot h-2 w-6 rounded-full bg-amber-800 transition-all duration-300" aria-label="Chuyển sang Trụ cột 1"></button>
-                <button onclick="goToPillarSlide(1)" class="pillar-dot h-2 w-2 rounded-full bg-stone-300 transition-all duration-300" aria-label="Chuyển sang Trụ cột 2"></button>
-                <button onclick="goToPillarSlide(2)" class="pillar-dot h-2 w-2 rounded-full bg-stone-300 transition-all duration-300" aria-label="Chuyển sang Trụ cột 3"></button>
+                <button onclick="goToPillarSlide(0)" class="pillar-dot h-2 w-6 rounded-full bg-sky-600 transition-all duration-300" aria-label="Chuyển sang Trụ cột 1"></button>
+                <button onclick="goToPillarSlide(1)" class="pillar-dot h-2 w-2 rounded-full bg-slate-300 transition-all duration-300" aria-label="Chuyển sang Trụ cột 2"></button>
+                <button onclick="goToPillarSlide(2)" class="pillar-dot h-2 w-2 rounded-full bg-slate-300 transition-all duration-300" aria-label="Chuyển sang Trụ cột 3"></button>
             </div>
-            <div class="text-center text-[10px] text-stone-400 mt-1 md:hidden">Vuốt ngang để xem đủ 3 trụ cột</div>
+            <div class="text-center text-[10px] text-slate-400 mt-1 md:hidden">👆 Vuốt ngang để xem đủ 3 trụ cột</div>
         </div>
     </section>
 
-    <!-- Cam Kết Tiêu Chuẩn Chất Lượng & VSATTP Khánh Hòa -->
+    <!-- Cam Kết Tiêu Chuẩn Chất Lượng & VSATTP Khánh Hòa (Bảo chứng niềm tin 100% - Liền mạch) -->
     <section id="certifications" class="py-10 sm:py-16 relative z-10 overflow-hidden">
+        <div class="shape_animate_orb w-72 h-72 bg-emerald-200/20 top-0 left-10"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12 wow-reveal">
-                <p id="certBadgeEl" class="text-[11px] font-semibold uppercase tracking-[0.22em] text-amber-800">Chứng Nhận &amp; Bảo Chứng Chất Lượng</p>
-                <h2 id="certTitleEl" class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-stone-900 mt-2">
+                <span class="inline-flex items-center space-x-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200/90 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider">
+                    <span id="certBadgeEl">🛡️ Chứng Nhận & Bảo Chứng Chất Lượng</span>
+                </span>
+                <h2 id="certTitleEl" class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 mt-2.5">
                     An Tâm Tuyệt Đối Cho Bữa Cơm Gia Đình
                 </h2>
-                <p id="certSubtitleEl" class="text-stone-600 text-xs sm:text-sm mt-2 font-normal">
+                <p id="certSubtitleEl" class="text-slate-600 text-xs sm:text-sm mt-2 font-normal">
                     Tuân thủ nghiêm ngặt quy chuẩn an toàn thực phẩm quốc gia, kiểm định định kỳ từng mẻ mắm trước khi xuất xưởng.
                 </p>
             </div>
 
             <!-- 4 Thẻ Cam Kết Vàng -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">
-                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-[#E7E0D6] shadow-[0_4px_16px_-4px_rgba(28,25,23,0.05)] hover:shadow-[0_14px_30px_-8px_rgba(28,25,23,0.1)] hover:-translate-y-0.5 transition-all duration-300 wow-reveal delay-100">
-                    <div id="cert1IconEl" class="w-10 h-10 rounded-xl bg-[#F5EFE6] text-amber-900 flex items-center justify-center mb-3 border border-[#E7E0D6]">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 009-9c0-4.97-4.03-9-9-9S3 7.03 3 12c0 3.74 2.28 6.94 5.53 8.31M12 3v18m0-9c2.5-2.5 5-3 7-3m-7 6c-2.5-2.5-5-3-7-3"/></svg>
-                    </div>
-                    <h3 id="cert1TitleEl" class="font-bold text-xs sm:text-base text-stone-900 mb-1 leading-snug">100% Nguyên Bản Tự Nhiên</h3>
-                    <p id="cert1DescEl" class="text-[11px] sm:text-xs text-stone-600 leading-relaxed">Chỉ gồm cá cơm than và muối biển tinh khiết. Không chất bảo quản, không màu tổng hợp.</p>
+                <div class="bg-white/85 backdrop-blur-xl p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_10px_28px_-10px_rgba(15,23,42,0.08)] hover:shadow-[0_20px_40px_-12px_rgba(2,132,199,0.15)] hover:-translate-y-1 hover:ring-sky-300/70 transition-all duration-300 wow-reveal delay-100">
+                    <div id="cert1IconEl" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-sky-50 text-sky-700 flex items-center justify-center text-lg sm:text-xl mb-2.5 sm:mb-3 border border-sky-100">🌿</div>
+                    <h3 id="cert1TitleEl" class="font-bold text-xs sm:text-base text-slate-900 mb-1 leading-snug">100% Nguyên Bản Tự Nhiên</h3>
+                    <p id="cert1DescEl" class="text-[11px] sm:text-xs text-slate-600 leading-relaxed">Chỉ gồm cá cơm than và muối biển tinh khiết. Không chất bảo quản, không màu tổng hợp.</p>
                 </div>
-                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-[#E7E0D6] shadow-[0_4px_16px_-4px_rgba(28,25,23,0.05)] hover:shadow-[0_14px_30px_-8px_rgba(28,25,23,0.1)] hover:-translate-y-0.5 transition-all duration-300 wow-reveal delay-200">
-                    <div id="cert2IconEl" class="w-10 h-10 rounded-xl bg-[#F5EFE6] text-amber-900 flex items-center justify-center mb-3 border border-[#E7E0D6]">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
-                    </div>
-                    <h3 id="cert2TitleEl" class="font-bold text-xs sm:text-base text-stone-900 mb-1 leading-snug">Độ Đạm Hữu Cơ Tuyển Lựa</h3>
-                    <p id="cert2DescEl" class="text-[11px] sm:text-xs text-stone-600 leading-relaxed">Độ đạm thật từ 35°N đến 43°N hoàn toàn từ cá cơm thủy phân tự nhiên, hậu vị ngọt sâu.</p>
+                <div class="bg-white/85 backdrop-blur-xl p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_10px_28px_-10px_rgba(15,23,42,0.08)] hover:shadow-[0_20px_40px_-12px_rgba(217,119,6,0.15)] hover:-translate-y-1 hover:ring-amber-300/70 transition-all duration-300 wow-reveal delay-200">
+                    <div id="cert2IconEl" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-lg sm:text-xl mb-2.5 sm:mb-3 border border-amber-100">⭐</div>
+                    <h3 id="cert2TitleEl" class="font-bold text-xs sm:text-base text-slate-900 mb-1 leading-snug">Độ Đạm Hữu Cơ Tuyển Lựa</h3>
+                    <p id="cert2DescEl" class="text-[11px] sm:text-xs text-slate-600 leading-relaxed">Độ đạm thật từ 35°N đến 43°N hoàn toàn từ cá cơm thủy phân tự nhiên, hậu vị ngọt sâu.</p>
                 </div>
-                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-[#E7E0D6] shadow-[0_4px_16px_-4px_rgba(28,25,23,0.05)] hover:shadow-[0_14px_30px_-8px_rgba(28,25,23,0.1)] hover:-translate-y-0.5 transition-all duration-300 wow-reveal delay-300">
-                    <div id="cert3IconEl" class="w-10 h-10 rounded-xl bg-[#F5EFE6] text-[#0F3D5E] flex items-center justify-center mb-3 border border-[#E7E0D6]">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z"/></svg>
-                    </div>
-                    <h3 id="cert3TitleEl" class="font-bold text-xs sm:text-base text-stone-900 mb-1 leading-snug">Chuẩn Vệ Sinh ATTP</h3>
-                    <p id="cert3DescEl" class="text-[11px] sm:text-xs text-stone-600 leading-relaxed">Cơ sở đạt chuẩn ATTP Khánh Hòa. Quy trình chiết rót, đóng chai thủy tinh vô trùng khép kín.</p>
+                <div class="bg-white/85 backdrop-blur-xl p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_10px_28px_-10px_rgba(15,23,42,0.08)] hover:shadow-[0_20px_40px_-12px_rgba(5,150,105,0.15)] hover:-translate-y-1 hover:ring-emerald-300/70 transition-all duration-300 wow-reveal delay-300">
+                    <div id="cert3IconEl" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg sm:text-xl mb-2.5 sm:mb-3 border border-emerald-100">📋</div>
+                    <h3 id="cert3TitleEl" class="font-bold text-xs sm:text-base text-slate-900 mb-1 leading-snug">Chuẩn Vệ Sinh ATTP</h3>
+                    <p id="cert3DescEl" class="text-[11px] sm:text-xs text-slate-600 leading-relaxed">Cơ sở đạt chuẩn ATTP Khánh Hòa. Quy trình chiết rót, đóng chai thủy tinh vô trùng khép kín.</p>
                 </div>
-                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-[#E7E0D6] shadow-[0_4px_16px_-4px_rgba(28,25,23,0.05)] hover:shadow-[0_14px_30px_-8px_rgba(28,25,23,0.1)] hover:-translate-y-0.5 transition-all duration-300 wow-reveal delay-400">
-                    <div id="cert4IconEl" class="w-10 h-10 rounded-xl bg-[#F5EFE6] text-amber-900 flex items-center justify-center mb-3 border border-[#E7E0D6]">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
-                    </div>
-                    <h3 id="cert4TitleEl" class="font-bold text-xs sm:text-base text-stone-900 mb-1 leading-snug">Bảo Hành Vỡ Hỏng 1 Đổi 1</h3>
-                    <p id="cert4DescEl" class="text-[11px] sm:text-xs text-stone-600 leading-relaxed">Đóng xốp chống sốc 3 lớp. Kiểm tra hàng trước khi thanh toán. Lỗi vỡ đền mới 100%.</p>
+                <div class="bg-white/85 backdrop-blur-xl p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_10px_28px_-10px_rgba(15,23,42,0.08)] hover:shadow-[0_20px_40px_-12px_rgba(225,29,72,0.14)] hover:-translate-y-1 hover:ring-rose-300/70 transition-all duration-300 wow-reveal delay-400">
+                    <div id="cert4IconEl" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-rose-50 text-rose-700 flex items-center justify-center text-lg sm:text-xl mb-2.5 sm:mb-3 border border-rose-100">🛡️</div>
+                    <h3 id="cert4TitleEl" class="font-bold text-xs sm:text-base text-slate-900 mb-1 leading-snug">Bảo Hành Vỡ Hỏng 1 Đổi 1</h3>
+                    <p id="cert4DescEl" class="text-[11px] sm:text-xs text-slate-600 leading-relaxed">Đóng xốp chống sốc 3 lớp. Kiểm tra hàng trước khi thanh toán. Lỗi vỡ đền mới 100%.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Products Section -->
+    <!-- Products Section (Modern Clean Showcase) -->
     <section id="products" class="relative py-10 sm:py-20 overflow-hidden font-sans">
+        <div class="shape_animate_orb w-96 h-96 bg-sky-200/20 -top-10 -left-20"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <!-- Section Header -->
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8 wow-reveal">
-                <div class="space-y-1.5 text-center md:text-left">
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-amber-800">
+                <div class="space-y-2 text-center md:text-left">
+                    <span class="bg-sky-50 text-sky-700 border border-sky-200/80 px-3.5 py-1 text-[11px] sm:text-xs font-semibold tracking-wider uppercase rounded-full inline-block">
                         Sản Phẩm Đặc Sản Cam Ranh
-                    </p>
-                    <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-stone-900">
+                    </span>
+                    <h2 class="font-sans text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900">
                         Dòng Nước Mắm Thượng Hạng
                     </h2>
-                    <p class="text-stone-600 text-xs sm:text-sm max-w-xl font-normal leading-relaxed">
+                    <p class="text-slate-600 text-xs sm:text-sm max-w-xl font-normal leading-relaxed">
                         Nguyên chất 100% từ cá cơm than và muối biển tinh khiết • Chạm vào từng sản phẩm để xem chi tiết
                     </p>
                 </div>
                 <div class="flex justify-center md:justify-end">
-                    <a href="./products.html" class="inline-flex items-center space-x-2 text-xs sm:text-sm font-semibold text-[#0F3D5E] bg-white hover:bg-[#F5EFE6] border border-[#E7E0D6] px-5 py-2.5 rounded-xl shadow-2xs transition active:scale-95 group">
+                    <a href="./products.html" class="inline-flex items-center space-x-2 text-xs sm:text-sm font-semibold text-sky-700 bg-white hover:bg-sky-50 border border-slate-200 hover:border-sky-300 px-5 py-2.5 rounded-xl shadow-sm transition active:scale-95 group">
                         <span>Xem Toàn Bộ Kho Sản Phẩm</span>
                         <span class="group-hover:translate-x-1 transition-transform">→</span>
                     </a>
@@ -838,21 +855,21 @@
             </div>
 
             <!-- Thanh Lọc Nhanh Theo Dòng Sản Phẩm -->
-            <div class="bg-white/95 p-1.5 rounded-2xl border border-[#E7E0D6] shadow-2xs mb-6 sm:mb-8 wow-reveal delay-100">
+            <div class="bg-white/90 backdrop-blur-sm p-1.5 rounded-2xl border border-slate-200/80 shadow-sm mb-6 sm:mb-8 wow-reveal delay-100">
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="homeCategoryBar">
-                    <button type="button" onclick="filterHomeProducts('all')" data-cat="all" class="home-cat-btn shrink-0 bg-[#0F3D5E] text-white shadow-xs px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
+                    <button type="button" onclick="filterHomeProducts('all')" data-cat="all" class="home-cat-btn shrink-0 bg-slate-900 text-white shadow-sm px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">
                         Tất cả
                     </button>
-                    <button type="button" onclick="filterHomeProducts('Mắm Nhĩ Thượng Hạng')" data-cat="Mắm Nhĩ Thượng Hạng" class="home-cat-btn shrink-0 bg-transparent text-stone-600 hover:text-stone-900 hover:bg-[#F5EFE6] px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition">
+                    <button type="button" onclick="filterHomeProducts('Mắm Nhĩ Thượng Hạng')" data-cat="Mắm Nhĩ Thượng Hạng" class="home-cat-btn shrink-0 bg-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition">
                         Mắm Nhĩ Thượng Hạng
                     </button>
-                    <button type="button" onclick="filterHomeProducts('Mắm Truyền Thống')" data-cat="Mắm Truyền Thống" class="home-cat-btn shrink-0 bg-transparent text-stone-600 hover:text-stone-900 hover:bg-[#F5EFE6] px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition">
+                    <button type="button" onclick="filterHomeProducts('Mắm Truyền Thống')" data-cat="Mắm Truyền Thống" class="home-cat-btn shrink-0 bg-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition">
                         Mắm Truyền Thống
                     </button>
-                    <button type="button" onclick="filterHomeProducts('Quà Biếu VIP')" data-cat="Quà Biếu VIP" class="home-cat-btn shrink-0 bg-transparent text-stone-600 hover:text-stone-900 hover:bg-[#F5EFE6] px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition">
+                    <button type="button" onclick="filterHomeProducts('Quà Biếu VIP')" data-cat="Quà Biếu VIP" class="home-cat-btn shrink-0 bg-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition">
                         Quà Biếu VIP
                     </button>
-                    <button type="button" onclick="filterHomeProducts('Can Lớn Gia Đình')" data-cat="Can Lớn Gia Đình" class="home-cat-btn shrink-0 bg-transparent text-stone-600 hover:text-stone-900 hover:bg-[#F5EFE6] px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition">
+                    <button type="button" onclick="filterHomeProducts('Can Lớn Gia Đình')" data-cat="Can Lớn Gia Đình" class="home-cat-btn shrink-0 bg-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition">
                         Can Lớn Gia Đình
                     </button>
                 </div>
@@ -1176,87 +1193,81 @@
         </div>
     </div>
 
-    <!-- Wholesale Policy Section -->
+    <!-- Wholesale Policy Section (Đại Lý & Khách Sỉ - White & Ocean Blue Theme) -->
     <section id="wholesale" class="relative py-10 sm:py-20 overflow-hidden">
+        <div class="shape_animate_orb w-80 h-80 bg-sky-200/30 bottom-10 right-0"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-7 lg:gap-12 items-center relative z-10">
             <div class="md:col-span-6 lg:col-span-7 space-y-5 sm:space-y-6 wow-reveal wow-fade-left">
-                <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-amber-800">
-                    Hợp Tác • Đại Lý &amp; Khách Sỉ
-                </p>
-                <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold leading-tight text-stone-900">
+                <span class="bg-sky-100 text-sky-800 border border-sky-200 px-4 py-1.5 text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase rounded-full inline-block">
+                    HỢP TÁC • ĐẠI LÝ & KHÁCH SỈ
+                </span>
+                <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold leading-tight text-slate-900">
                     Hợp Tác Phân Phối Bền Vững Toàn Quốc
                 </h2>
-                <p class="text-stone-600 text-sm sm:text-base leading-relaxed font-normal">
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed font-normal">
                     Ba Cô Khánh Hòa hân hạnh đồng hành cùng nhà hàng, chuỗi quán ăn và đại lý đặc sản trên khắp 63 tỉnh thành với chiết khấu vượt trội, hỗ trợ bao bì đóng gói và bảo vệ thị trường độc quyền.
                 </p>
                 
                 <!-- 4 Lợi Ích Khách Sỉ -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
-                    <div class="bg-white p-4 rounded-2xl border border-[#E7E0D6] shadow-[0_4px_16px_-4px_rgba(28,25,23,0.05)] hover:shadow-[0_12px_26px_-8px_rgba(28,25,23,0.1)] transition-all flex items-start space-x-3.5 wow-reveal delay-100">
-                        <div class="w-10 h-10 rounded-xl bg-[#F5EFE6] border border-[#E7E0D6] flex items-center justify-center text-amber-900 shrink-0">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/></svg>
-                        </div>
+                    <div class="bg-white/85 backdrop-blur-xl p-4 rounded-2xl border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_10px_28px_-10px_rgba(15,23,42,0.08)] hover:shadow-[0_18px_36px_-12px_rgba(2,132,199,0.14)] hover:ring-sky-300/70 transition-all flex items-start space-x-3.5 wow-reveal delay-100">
+                        <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700 shrink-0 text-lg font-bold">💰</div>
                         <div>
-                            <h4 class="font-display font-bold text-sm text-stone-900">Chiết Khấu Đến 35%</h4>
-                            <p class="text-xs text-stone-500 mt-0.5">Bảng giá sỉ phân cấp linh hoạt từ đơn số lượng nhỏ.</p>
+                            <h4 class="font-display font-bold text-sm text-slate-900">Chiết Khấu Đến 35%</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Bảng giá sỉ phân cấp linh hoạt từ đơn số lượng nhỏ.</p>
                         </div>
                     </div>
-                    <div class="bg-white p-4 rounded-2xl border border-[#E7E0D6] shadow-[0_4px_16px_-4px_rgba(28,25,23,0.05)] hover:shadow-[0_12px_26px_-8px_rgba(28,25,23,0.1)] transition-all flex items-start space-x-3.5 wow-reveal delay-200">
-                        <div class="w-10 h-10 rounded-xl bg-[#F5EFE6] border border-[#E7E0D6] flex items-center justify-center text-[#0F3D5E] shrink-0">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
-                        </div>
+                    <div class="bg-white/85 backdrop-blur-xl p-4 rounded-2xl border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_10px_28px_-10px_rgba(15,23,42,0.08)] hover:shadow-[0_18px_36px_-12px_rgba(2,132,199,0.14)] hover:ring-sky-300/70 transition-all flex items-start space-x-3.5 wow-reveal delay-200">
+                        <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-700 shrink-0 text-lg font-bold">🚚</div>
                         <div>
-                            <h4 class="font-display font-bold text-sm text-stone-900">Vận Chuyển Toàn Quốc</h4>
-                            <p class="text-xs text-stone-500 mt-0.5">Đóng thùng chống sốc cẩn thận, hỗ trợ cước vận chuyển.</p>
+                            <h4 class="font-display font-bold text-sm text-slate-900">Vận Chuyển Toàn Quốc</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Đóng thùng chống sốc cẩn thận, hỗ trợ cước vận chuyển.</p>
                         </div>
                     </div>
-                    <div class="bg-white p-4 rounded-2xl border border-[#E7E0D6] shadow-[0_4px_16px_-4px_rgba(28,25,23,0.05)] hover:shadow-[0_12px_26px_-8px_rgba(28,25,23,0.1)] transition-all flex items-start space-x-3.5 wow-reveal delay-300">
-                        <div class="w-10 h-10 rounded-xl bg-[#F5EFE6] border border-[#E7E0D6] flex items-center justify-center text-amber-900 shrink-0">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>
-                        </div>
+                    <div class="bg-white/85 backdrop-blur-xl p-4 rounded-2xl border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_10px_28px_-10px_rgba(15,23,42,0.08)] hover:shadow-[0_18px_36px_-12px_rgba(2,132,199,0.14)] hover:ring-sky-300/70 transition-all flex items-start space-x-3.5 wow-reveal delay-300">
+                        <div class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-700 shrink-0 text-lg font-bold">📸</div>
                         <div>
-                            <h4 class="font-display font-bold text-sm text-stone-900">Ấn Phẩm &amp; Trưng Bày</h4>
-                            <p class="text-xs text-stone-500 mt-0.5">Cung cấp bộ media chất lượng cao và tài liệu điểm bán.</p>
+                            <h4 class="font-display font-bold text-sm text-slate-900">Ấn Phẩm & Trưng Bày</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Cung cấp bộ media chất lượng cao và tài liệu điểm bán.</p>
                         </div>
                     </div>
-                    <div class="bg-white p-4 rounded-2xl border border-[#E7E0D6] shadow-[0_4px_16px_-4px_rgba(28,25,23,0.05)] hover:shadow-[0_12px_26px_-8px_rgba(28,25,23,0.1)] transition-all flex items-start space-x-3.5 wow-reveal delay-400">
-                        <div class="w-10 h-10 rounded-xl bg-[#F5EFE6] border border-[#E7E0D6] flex items-center justify-center text-[#0F3D5E] shrink-0">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
-                        </div>
+                    <div class="bg-white/85 backdrop-blur-xl p-4 rounded-2xl border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_10px_28px_-10px_rgba(15,23,42,0.08)] hover:shadow-[0_18px_36px_-12px_rgba(2,132,199,0.14)] hover:ring-sky-300/70 transition-all flex items-start space-x-3.5 wow-reveal delay-400">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 shrink-0 text-lg font-bold">🛡️</div>
                         <div>
-                            <h4 class="font-display font-bold text-sm text-stone-900">Bảo Vệ Thị Trường</h4>
-                            <p class="text-xs text-stone-500 mt-0.5">Chính sách độc quyền khu vực theo cam kết sản lượng.</p>
+                            <h4 class="font-display font-bold text-sm text-slate-900">Bảo Vệ Thị Trường</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Chính sách độc quyền khu vực theo cam kết sản lượng.</p>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- Form đăng ký nhận báo giá sỉ -->
-            <div class="md:col-span-6 lg:col-span-5 bg-white p-5 sm:p-6 lg:p-8 rounded-2xl border border-[#E7E0D6] shadow-[0_18px_42px_-16px_rgba(28,25,23,0.1)] space-y-4 wow-reveal wow-fade-right delay-200">
+            <div class="md:col-span-6 lg:col-span-5 bg-white/90 backdrop-blur-xl p-5 sm:p-6 lg:p-8 rounded-3xl border border-white/95 ring-1 ring-sky-200/70 shadow-[0_20px_50px_-15px_rgba(2,132,199,0.16),0_4px_12px_-2px_rgba(15,23,42,0.05)] space-y-4 wow-reveal wow-fade-right delay-200">
                 <div class="space-y-1">
-                    <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-amber-800">DÀNH CHO ĐỐI TÁC THƯƠNG MẠI</span>
-                    <h3 class="font-display text-xl sm:text-2xl font-bold text-stone-900">Nhận Bảng Giá Chiết Khấu Sỉ</h3>
-                    <p class="text-xs text-stone-500 font-normal">Điền thông tin, bộ phận kinh doanh Ba Cô sẽ gửi bảng giá trong 15 phút.</p>
+                    <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-sky-700">DÀNH CHO ĐỐI TÁC THƯƠNG MẠI</span>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900">Nhận Bảng Giá Chiết Khấu Sỉ</h3>
+                    <p class="text-xs text-slate-500 font-normal">Điền thông tin, bộ phận kinh doanh Ba Cô sẽ gửi bảng giá trong 15 phút.</p>
                 </div>
                 <form onsubmit="handleWholesaleSubmit(event)" class="space-y-3.5">
+                    <!-- Invisible Honeypot Trap for Spam Bots -->
                     <input type="text" id="wholesale_trap_hp" name="website_trap_hp" class="hidden" style="display:none!important;position:absolute!important;left:-9999px!important;opacity:0!important;pointer-events:none!important;" tabindex="-1" autocomplete="off">
                     <div class="space-y-1">
-                        <label class="block text-xs font-semibold text-stone-700">Họ và tên của bạn *</label>
-                        <input type="text" id="wholesaleName" required placeholder="Ví dụ: Anh Tuấn" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#E7E0D6] text-stone-900 placeholder-stone-400 text-sm focus:outline-none focus:ring-2 focus:ring-amber-700">
+                        <label class="block text-xs font-semibold text-slate-700">Họ và tên của bạn *</label>
+                        <input type="text" id="wholesaleName" required placeholder="Ví dụ: Anh Tuấn" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div class="space-y-1">
-                            <label class="block text-xs font-semibold text-stone-700">SĐT / Zalo *</label>
-                            <input type="tel" id="wholesalePhone" required placeholder="0912345678" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#E7E0D6] text-stone-900 placeholder-stone-400 text-sm focus:outline-none focus:ring-2 focus:ring-amber-700">
+                            <label class="block text-xs font-semibold text-slate-700">SĐT / Zalo *</label>
+                            <input type="tel" id="wholesalePhone" required placeholder="0912345678" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
                         </div>
                         <div class="space-y-1">
-                            <label class="block text-xs font-semibold text-stone-700">Khu vực *</label>
-                            <input type="text" id="wholesaleArea" required placeholder="TP.HCM, Hà Nội..." class="w-full px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#E7E0D6] text-stone-900 placeholder-stone-400 text-sm focus:outline-none focus:ring-2 focus:ring-amber-700">
+                            <label class="block text-xs font-semibold text-slate-700">Khu vực *</label>
+                            <input type="text" id="wholesaleArea" required placeholder="TP.HCM, Hà Nội..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
                         </div>
                     </div>
                     <div class="space-y-1">
-                        <label class="block text-xs font-semibold text-stone-700">Mô hình kinh doanh</label>
-                        <select id="wholesaleModel" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#E7E0D6] text-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-amber-700">
+                        <label class="block text-xs font-semibold text-slate-700">Mô hình kinh doanh</label>
+                        <select id="wholesaleModel" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
                             <option value="Quán ăn / Nhà hàng">Quán ăn / Nhà hàng</option>
                             <option value="Cửa hàng tạp hóa / Đặc sản">Cửa hàng tạp hóa / Đặc sản</option>
                             <option value="Đại lý phân phối sỉ">Đại lý phân phối sỉ</option>
@@ -1265,52 +1276,56 @@
                         </select>
                     </div>
                     <div class="space-y-1">
-                        <label class="block text-xs font-semibold text-stone-700">Ghi chú nhu cầu</label>
-                        <input type="text" id="wholesaleNote" placeholder="Cần nhập thử 3 - 5 thùng..." class="w-full px-4 py-2.5 rounded-xl bg-[#FAF7F2] border border-[#E7E0D6] text-stone-900 placeholder-stone-400 text-sm focus:outline-none focus:ring-2 focus:ring-amber-700">
+                        <label class="block text-xs font-semibold text-slate-700">Ghi chú nhu cầu</label>
+                        <input type="text" id="wholesaleNote" placeholder="Cần nhập thử 3 - 5 thùng..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
                     </div>
-                    <button type="submit" id="wholesaleSubmitBtn" class="btn-order-cta w-full text-white font-bold py-3.5 rounded-xl shadow-md transition text-sm sm:text-base flex items-center justify-center space-x-2 mt-2">
+                    <button type="submit" id="wholesaleSubmitBtn" class="btn-order-cta w-full text-white font-bold py-3.5 rounded-2xl shadow-xl transition text-sm sm:text-base flex items-center justify-center space-x-2 mt-2">
+                        <span>🤝</span>
                         <span>Gửi Yêu Cầu Nhận Báo Giá Sỉ</span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
                     </button>
                 </form>
             </div>
         </div>
     </section>
 
-    <!-- Recipes Section -->
+    <!-- Recipes Section (Gian Bếp Gia Đình - Slide Carousel Chuẩn UX Mobile) -->
     <section id="recipes" class="relative py-10 sm:py-20 overflow-hidden">
+        <div class="shape_animate_orb w-96 h-96 bg-amber-200/25 top-0 -left-10"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Header Section với bố cục phân tầng chuẩn UX Mobile -->
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 sm:mb-10 gap-3 sm:gap-4 wow-reveal">
-                <div class="space-y-1.5 max-w-xl">
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-amber-800">
-                        Món Ngon Gia Đình
-                    </p>
-                    <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-stone-900">
+                <div class="space-y-1.5 sm:space-y-2 max-w-xl">
+                    <span class="bg-sky-100 text-sky-800 border border-sky-200 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] rounded-full inline-block">
+                        🍳 MÓN NGON GIA ĐÌNH
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900">
                         Gợi Ý Món Ngon Chuẩn Vị Mắm Ba Cô
                     </h2>
                 </div>
                 <div class="flex items-center justify-between gap-3 max-w-md w-full md:w-auto pt-1 md:pt-0">
-                    <p class="text-stone-600 text-xs sm:text-sm leading-relaxed font-normal flex-1">
+                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed font-normal flex-1">
                         Nước mắm nhĩ ngon làm thăng hoa mọi món ăn gia đình, thơm nức mũi và dậy vị sâu lắng.
                     </p>
+                    <!-- Nút bấm điều hướng Slide (Chỉ cần thiết trên Mobile khi vuốt slide) -->
                     <div class="flex md:hidden items-center gap-1.5 shrink-0">
-                        <button onclick="slideRecipes(-1)" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#E7E0D6] text-stone-700 flex items-center justify-center shadow-2xs active:scale-90 transition hover:bg-[#F5EFE6]" aria-label="Món trước">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        <button onclick="slideRecipes(-1)" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-slate-200 text-slate-700 flex items-center justify-center shadow-sm active:scale-90 transition hover:bg-sky-50 hover:text-sky-700 hover:border-sky-300" aria-label="Món trước">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
                         </button>
-                        <button onclick="slideRecipes(1)" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#E7E0D6] text-stone-700 flex items-center justify-center shadow-2xs active:scale-90 transition hover:bg-[#F5EFE6]" aria-label="Món tiếp theo">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        <button onclick="slideRecipes(1)" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-slate-200 text-slate-700 flex items-center justify-center shadow-sm active:scale-90 transition hover:bg-sky-50 hover:text-sky-700 hover:border-sky-300" aria-label="Món tiếp theo">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
                         </button>
                     </div>
                 </div>
             </div>
 
+            <!-- 3 Thẻ Món Ăn - Slide Carousel Chuẩn UX Mobile (Tỉ lệ đồng nhất với Trụ Cột) -->
             <div id="recipesSlider" onscroll="updateRecipeDots()" class="flex overflow-x-auto snap-x snap-mandatory scroll-pl-4 gap-3.5 sm:gap-6 pb-3 pt-1 -mx-4 px-4 no-scrollbar md:grid md:grid-cols-3 md:mx-0 md:px-0 md:pb-0 scroll-smooth">
                 <!-- Món 1: Thịt Kho Tộ -->
-                <div class="recipe-card w-[76vw] max-w-[300px] md:w-auto shrink-0 md:shrink snap-start group bg-white rounded-2xl overflow-hidden border border-[#E7E0D6] shadow-[0_6px_20px_-6px_rgba(28,25,23,0.06)] hover:shadow-[0_18px_36px_-10px_rgba(28,25,23,0.12)] md:hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-                    <div class="h-36 sm:h-56 overflow-hidden relative bg-stone-100">
-                        <img loading="lazy" decoding="async" id="recipe1Img" src="./pictrure/recipe_thitkho.jpg" alt="Thịt Ba Chỉ Kho Tộ Cánh Gián" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-stone-950/75 via-transparent to-transparent"></div>
-                        <span class="absolute top-3 left-3 bg-[#9A3412] text-white text-[10px] sm:text-xs font-semibold px-2.5 py-0.5 rounded-md shadow">
+                <div class="recipe-card w-[76vw] max-w-[300px] md:w-auto shrink-0 md:shrink snap-start group bg-white/85 backdrop-blur-xl rounded-2xl sm:rounded-3xl overflow-hidden border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_12px_32px_-10px_rgba(15,23,42,0.1)] hover:shadow-[0_24px_48px_-14px_rgba(2,132,199,0.16)] md:hover:-translate-y-1.5 hover:ring-sky-300/70 transition-all duration-300 flex flex-col justify-between">
+                    <div class="h-36 sm:h-56 overflow-hidden relative bg-slate-100">
+                        <img loading="lazy" decoding="async" id="recipe1Img" src="./pictrure/recipe_thitkho.jpg" alt="Thịt Ba Chỉ Kho Tộ Cánh Gián" class="w-full h-full object-cover group-hover:scale-108 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 left-3 bg-amber-500 text-white text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full shadow">
                             Món Kho Đậm Đà
                         </span>
                         <div class="absolute bottom-2.5 left-3 right-3">
@@ -1318,18 +1333,18 @@
                         </div>
                     </div>
                     <div class="p-4 sm:p-6 space-y-2">
-                        <p id="recipe1Desc" class="text-stone-600 text-xs sm:text-sm leading-relaxed font-normal">
+                        <p id="recipe1Desc" class="text-slate-600 text-xs sm:text-sm leading-relaxed font-normal">
                             Mắm nhĩ 40° đạm giúp thịt săn chắc, lên màu cánh gián tự nhiên không cần nước màu, thơm lừng bốc khói ngút ngàn.
                         </p>
                     </div>
                 </div>
 
                 <!-- Món 2: Nước Mắm Tỏi Ớt -->
-                <div class="recipe-card w-[76vw] max-w-[300px] md:w-auto shrink-0 md:shrink snap-start group bg-white rounded-2xl overflow-hidden border border-[#E7E0D6] shadow-[0_6px_20px_-6px_rgba(28,25,23,0.06)] hover:shadow-[0_18px_36px_-10px_rgba(28,25,23,0.12)] md:hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-                    <div class="h-36 sm:h-56 overflow-hidden relative bg-stone-100">
-                        <img loading="lazy" decoding="async" id="recipe2Img" src="./pictrure/recipe_mamtoiot.jpg" alt="Chén Nước Mắm Chua Ngọt Tỏi Ớt Nổi" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-stone-950/75 via-transparent to-transparent"></div>
-                        <span class="absolute top-3 left-3 bg-stone-900 text-white text-[10px] sm:text-xs font-semibold px-2.5 py-0.5 rounded-md shadow">
+                <div class="recipe-card w-[76vw] max-w-[300px] md:w-auto shrink-0 md:shrink snap-start group bg-white/85 backdrop-blur-xl rounded-2xl sm:rounded-3xl overflow-hidden border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_12px_32px_-10px_rgba(15,23,42,0.1)] hover:shadow-[0_24px_48px_-14px_rgba(2,132,199,0.16)] md:hover:-translate-y-1.5 hover:ring-sky-300/70 transition-all duration-300 flex flex-col justify-between">
+                    <div class="h-36 sm:h-56 overflow-hidden relative bg-slate-100">
+                        <img loading="lazy" decoding="async" id="recipe2Img" src="./pictrure/recipe_mamtoiot.jpg" alt="Chén Nước Mắm Chua Ngọt Tỏi Ớt Nổi" class="w-full h-full object-cover group-hover:scale-108 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 left-3 bg-rose-500 text-white text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full shadow">
                             Nước Chấm Tuyệt Đỉnh
                         </span>
                         <div class="absolute bottom-2.5 left-3 right-3">
@@ -1337,18 +1352,18 @@
                         </div>
                     </div>
                     <div class="p-4 sm:p-6 space-y-2">
-                        <p id="recipe2Desc" class="text-stone-600 text-xs sm:text-sm leading-relaxed font-normal">
+                        <p id="recipe2Desc" class="text-slate-600 text-xs sm:text-sm leading-relaxed font-normal">
                             Mắm nhĩ cốt sánh vàng làm tỏi ớt nổi bồng bềnh đẹp mắt, vị chua cay mặn ngọt đằm thắm chấm gỏi cuốn hay bánh xèo đều đỉnh.
                         </p>
                     </div>
                 </div>
 
                 <!-- Món 3: Hải Sản Hấp -->
-                <div class="recipe-card w-[76vw] max-w-[300px] md:w-auto shrink-0 md:shrink snap-start group bg-white rounded-2xl overflow-hidden border border-[#E7E0D6] shadow-[0_6px_20px_-6px_rgba(28,25,23,0.06)] hover:shadow-[0_18px_36px_-10px_rgba(28,25,23,0.12)] md:hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-                    <div class="h-36 sm:h-56 overflow-hidden relative bg-stone-100">
-                        <img loading="lazy" decoding="async" id="recipe3Img" src="./pictrure/recipe_haisan.jpg" alt="Hải Sản Hấp Gừng Chấm Mắm Cốt" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700">
-                        <div class="absolute inset-0 bg-gradient-to-t from-stone-950/75 via-transparent to-transparent"></div>
-                        <span class="absolute top-3 left-3 bg-[#0F3D5E] text-white text-[10px] sm:text-xs font-semibold px-2.5 py-0.5 rounded-md shadow">
+                <div class="recipe-card w-[76vw] max-w-[300px] md:w-auto shrink-0 md:shrink snap-start group bg-white/85 backdrop-blur-xl rounded-2xl sm:rounded-3xl overflow-hidden border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_12px_32px_-10px_rgba(15,23,42,0.1)] hover:shadow-[0_24px_48px_-14px_rgba(2,132,199,0.16)] md:hover:-translate-y-1.5 hover:ring-sky-300/70 transition-all duration-300 flex flex-col justify-between">
+                    <div class="h-36 sm:h-56 overflow-hidden relative bg-slate-100">
+                        <img loading="lazy" decoding="async" id="recipe3Img" src="./pictrure/recipe_haisan.jpg" alt="Hải Sản Hấp Gừng Chấm Mắm Cốt" class="w-full h-full object-cover group-hover:scale-108 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 left-3 bg-sky-600 text-white text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full shadow">
                             Vị Ngon Biển Khơi
                         </span>
                         <div class="absolute bottom-2.5 left-3 right-3">
@@ -1356,107 +1371,118 @@
                         </div>
                     </div>
                     <div class="p-4 sm:p-6 space-y-2">
-                        <p id="recipe3Desc" class="text-stone-600 text-xs sm:text-sm leading-relaxed font-normal">
+                        <p id="recipe3Desc" class="text-slate-600 text-xs sm:text-sm leading-relaxed font-normal">
                             Chấm trực tiếp giọt mắm nhĩ nguyên chất dằm thêm quả ớt xiêm rừng, tôn trọn vẹn vị tươi ngọt tự nhiên của tôm cá mực biển.
                         </p>
                     </div>
                 </div>
             </div>
 
+            <!-- Dots Phân Trang Slide Món Ăn -->
             <div id="recipeDots" class="flex md:hidden items-center justify-center gap-2 pt-2.5">
-                <button onclick="goToRecipeSlide(0)" class="recipe-dot h-2 w-6 rounded-full bg-amber-800 transition-all duration-300" aria-label="Chuyển sang món 1"></button>
-                <button onclick="goToRecipeSlide(1)" class="recipe-dot h-2 w-2 rounded-full bg-stone-300 transition-all duration-300" aria-label="Chuyển sang món 2"></button>
-                <button onclick="goToRecipeSlide(2)" class="recipe-dot h-2 w-2 rounded-full bg-stone-300 transition-all duration-300" aria-label="Chuyển sang món 3"></button>
+                <button onclick="goToRecipeSlide(0)" class="recipe-dot h-2 w-6 rounded-full bg-sky-600 transition-all duration-300" aria-label="Chuyển sang món 1"></button>
+                <button onclick="goToRecipeSlide(1)" class="recipe-dot h-2 w-2 rounded-full bg-slate-300 transition-all duration-300" aria-label="Chuyển sang món 2"></button>
+                <button onclick="goToRecipeSlide(2)" class="recipe-dot h-2 w-2 rounded-full bg-slate-300 transition-all duration-300" aria-label="Chuyển sang món 3"></button>
             </div>
-            <div class="text-center text-[10px] text-stone-400 mt-1 md:hidden">Vuốt ngang để xem gợi ý món ngon</div>
+            <div class="text-center text-[10px] text-slate-400 mt-1 md:hidden">👆 Vuốt ngang để xem gợi ý món ngon</div>
         </div>
     </section>
 
-    <!-- Reviews Section -->
+    <!-- Reviews Section (Đánh Giá & Cảm Nhận Thực Tế - Slide Carousel Chuẩn UX Mobile) -->
     <section id="reviews" class="relative py-10 sm:py-20 overflow-hidden">
+        <div class="shape_animate_orb w-80 h-80 bg-sky-300/20 -bottom-10 right-10"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Header Section: Desktop 2/3 Tiêu đề + 1/3 Khối gộp Đánh giá & Viết đánh giá -->
             <div class="flex flex-col md:grid md:grid-cols-12 md:items-end justify-between mb-5 sm:mb-10 gap-3 sm:gap-4 md:gap-6 wow-reveal">
-                <div class="space-y-1.5 md:col-span-8">
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-amber-800">
-                        Cảm Nhận Thực Tế
-                    </p>
-                    <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-stone-900">
+                <div class="space-y-1.5 sm:space-y-2 md:col-span-8">
+                    <span class="bg-sky-100 text-sky-800 border border-sky-200 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] rounded-full inline-block">
+                        ⭐ CẢM NHẬN THỰC TẾ
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900">
                         Tri Kỷ Ẩm Thực Nói Gì Về Ba Cô
                     </h2>
-                    <p class="text-stone-600 text-xs sm:text-sm font-normal pt-1 md:max-w-2xl">
+                    <p class="text-slate-600 text-xs sm:text-sm font-normal pt-1 md:max-w-2xl">
                         Hàng ngàn gia đình và đầu bếp khắp cả nước đã tin yêu lựa chọn mắm nhĩ Ba Cô cho bữa cơm ấm nồng.
                     </p>
                 </div>
 
                 <div class="flex items-center justify-between gap-2.5 w-full md:col-span-4 pt-1 md:pt-0">
-                    <div class="flex-1 md:w-full bg-white border border-[#E7E0D6] shadow-2xs p-1.5 rounded-xl flex items-center justify-between gap-2">
-                        <div class="flex items-center space-x-1.5 text-xs font-semibold text-stone-700 pl-2.5 sm:pl-3 pr-1 min-w-0">
-                            <span class="text-amber-600 font-bold shrink-0">★ 4.9</span>
-                            <span class="text-stone-300 shrink-0">•</span>
-                            <span id="reviewsTotalCountLabel" class="text-stone-600 truncate">120+ Đánh giá</span>
+                    <!-- Khối gộp chung Điểm đánh giá + Nút Viết Đánh Giá (chiếm 1/3 bên phải trên Desktop) -->
+                    <div class="flex-1 md:w-full bg-white border border-slate-200/90 shadow-sm p-1.5 rounded-full flex items-center justify-between gap-2">
+                        <div class="flex items-center space-x-1.5 text-xs font-semibold text-slate-700 pl-2.5 sm:pl-3.5 pr-1 min-w-0">
+                            <span class="text-amber-500 font-black shrink-0">★ 4.9</span>
+                            <span class="text-slate-300 shrink-0">•</span>
+                            <span id="reviewsTotalCountLabel" class="text-slate-600 truncate">120+ Đánh giá</span>
                         </div>
-                        <button type="button" onclick="openReviewModal()" class="btn-order-cta text-white font-semibold text-xs sm:text-sm px-3.5 sm:px-4 py-2 rounded-lg shadow-xs transition active:scale-95 flex items-center space-x-1.5 shrink-0">
+                        <button type="button" onclick="openReviewModal()" class="btn-order-cta text-white font-bold text-xs sm:text-sm px-3.5 sm:px-4 py-2 rounded-full shadow-xs transition active:scale-95 flex items-center space-x-1.5 shrink-0">
+                            <span>⭐</span>
                             <span>Viết Đánh Giá</span>
                         </button>
                     </div>
+                    <!-- Nút bấm điều hướng Slide (Chỉ cần thiết trên Mobile khi vuốt slide) -->
                     <div class="flex md:hidden items-center gap-1.5 shrink-0">
-                        <button onclick="slideReviews(-1)" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#E7E0D6] text-stone-700 flex items-center justify-center shadow-2xs active:scale-90 transition hover:bg-[#F5EFE6]" aria-label="Đánh giá trước">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        <button onclick="slideReviews(-1)" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-slate-200 text-slate-700 flex items-center justify-center shadow-sm active:scale-90 transition hover:bg-sky-50 hover:text-sky-700 hover:border-sky-300" aria-label="Đánh giá trước">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
                         </button>
-                        <button onclick="slideReviews(1)" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#E7E0D6] text-stone-700 flex items-center justify-center shadow-2xs active:scale-90 transition hover:bg-[#F5EFE6]" aria-label="Đánh giá tiếp theo">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        <button onclick="slideReviews(1)" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-slate-200 text-slate-700 flex items-center justify-center shadow-sm active:scale-90 transition hover:bg-sky-50 hover:text-sky-700 hover:border-sky-300" aria-label="Đánh giá tiếp theo">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
                         </button>
                     </div>
                 </div>
             </div>
 
-            <div id="reviewsListContainer" onscroll="updateReviewDots()" class="wow-reveal delay-150 flex overflow-x-auto snap-x snap-mandatory scroll-pl-4 gap-3.5 sm:gap-6 pb-3 pt-1 -mx-4 px-4 no-scrollbar md:grid md:grid-cols-12 md:gap-3 md:max-w-5xl md:mx-auto md:px-2.5 md:py-2.5 md:bg-white md:rounded-2xl md:border md:border-[#E7E0D6] md:shadow-[0_12px_32px_-12px_rgba(28,25,23,0.08)] md:overflow-visible scroll-smooth">
+            <!-- Danh sách đánh giá nạp động từ JS (Mobile: Slide Carousel; Desktop: Khối gộp gọn 2/3 bên trái + 2 thẻ 1/3 bên phải) -->
+            <div id="reviewsListContainer" onscroll="updateReviewDots()" class="wow-reveal delay-150 flex overflow-x-auto snap-x snap-mandatory scroll-pl-4 gap-3.5 sm:gap-6 pb-3 pt-1 -mx-4 px-4 no-scrollbar md:grid md:grid-cols-12 md:gap-3 md:max-w-5xl md:mx-auto md:px-2.5 md:py-2.5 md:bg-white/85 md:backdrop-blur-xl md:rounded-3xl md:border md:border-white/90 md:ring-1 md:ring-slate-900/[0.05] md:shadow-[0_16px_40px_-14px_rgba(15,23,42,0.11)] md:overflow-visible scroll-smooth">
                 <!-- Nạp qua renderReviews() -->
             </div>
 
+            <!-- Dots Phân Trang Slide Đánh Giá -->
             <div id="reviewDots" class="flex md:hidden items-center justify-center gap-2 pt-2.5"></div>
-            <div class="text-center text-[10px] text-stone-400 mt-1 md:hidden">Vuốt ngang để xem thêm đánh giá</div>
+            <div class="text-center text-[10px] text-slate-400 mt-1 md:hidden">👆 Vuốt ngang để xem thêm đánh giá</div>
         </div>
     </section>
 
-    <!-- FAQ Section -->
+    <!-- FAQ Section (Hỏi Đáp Thường Gặp - White & Sky Blue Accordion) -->
     <section id="faq" class="relative py-10 sm:py-20 overflow-hidden">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="text-center max-w-2xl mx-auto space-y-2 mb-8 sm:mb-12 wow-reveal">
-                <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-amber-800">
-                    Hỏi Đáp &amp; Hỗ Trợ
-                </p>
-                <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-stone-900">
+                <span class="bg-sky-100 text-sky-800 border border-sky-200 px-4 py-1.5 text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase rounded-full inline-block">
+                    HỎI ĐÁP & HỖ TRỢ
+                </span>
+                <h2 class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-slate-900">
                     Câu Hỏi Thường Gặp
                 </h2>
-                <div class="w-14 h-0.5 bg-amber-800/40 mx-auto rounded-full mt-2"></div>
+                <div class="w-16 h-0.5 bg-gradient-to-r from-sky-400 to-amber-400 mx-auto rounded-full mt-2"></div>
             </div>
 
             <div class="space-y-3 sm:space-y-4">
-                <div class="bg-white rounded-2xl overflow-hidden border border-[#E7E0D6] shadow-[0_4px_16px_-4px_rgba(28,25,23,0.05)] hover:border-amber-800/30 transition wow-reveal delay-100">
-                    <button onclick="toggleFaq(this)" class="w-full px-5 sm:px-6 py-4 sm:py-5 text-left font-display font-semibold text-stone-900 flex justify-between items-center focus:outline-none">
+                <!-- FAQ Item 1 -->
+                <div class="bg-white/85 backdrop-blur-xl rounded-2xl overflow-hidden border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_10px_28px_-10px_rgba(15,23,42,0.08)] hover:ring-sky-300/70 transition wow-reveal delay-100">
+                    <button onclick="toggleFaq(this)" class="w-full px-5 sm:px-6 py-4 sm:py-5 text-left font-display font-semibold text-slate-900 flex justify-between items-center focus:outline-none">
                         <span class="text-xs sm:text-base">Nước mắm truyền thống để lâu có bị sậm màu hay đóng cặn không?</span>
-                        <span class="transform transition duration-300 text-amber-800 text-lg sm:text-xl font-bold ml-2">⌄</span>
+                        <span class="transform transition duration-300 text-sky-600 text-lg sm:text-xl font-bold ml-2">⌄</span>
                     </button>
-                    <div class="hidden px-5 sm:px-6 pb-4 sm:pb-5 text-stone-600 text-xs sm:text-sm leading-relaxed border-t border-[#F0EAE1] pt-3 font-normal">
+                    <div class="hidden px-5 sm:px-6 pb-4 sm:pb-5 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-100 pt-3 font-normal">
                         Nước mắm nguyên chất 100% tự nhiên khi tiếp xúc với không khí có thể sậm màu hơn một chút (do quá trình oxy hóa tự nhiên của đạm cá) và đôi khi có lắng hạt muối tinh khiết ở đáy chai. Đây là hiện tượng hoàn toàn tự nhiên, chứng minh nước mắm chuẩn nguyên cốt không hóa chất tẩy màu.
                     </div>
                 </div>
-                <div class="bg-white rounded-2xl overflow-hidden border border-[#E7E0D6] shadow-[0_4px_16px_-4px_rgba(28,25,23,0.05)] hover:border-amber-800/30 transition wow-reveal delay-200">
-                    <button onclick="toggleFaq(this)" class="w-full px-5 sm:px-6 py-4 sm:py-5 text-left font-display font-semibold text-stone-900 flex justify-between items-center focus:outline-none">
+                <!-- FAQ Item 2 -->
+                <div class="bg-white/85 backdrop-blur-xl rounded-2xl overflow-hidden border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_10px_28px_-10px_rgba(15,23,42,0.08)] hover:ring-sky-300/70 transition wow-reveal delay-200">
+                    <button onclick="toggleFaq(this)" class="w-full px-5 sm:px-6 py-4 sm:py-5 text-left font-display font-semibold text-slate-900 flex justify-between items-center focus:outline-none">
                         <span class="text-xs sm:text-base">Bảo quản nước mắm như thế nào là tốt nhất?</span>
-                        <span class="transform transition duration-300 text-amber-800 text-lg sm:text-xl font-bold ml-2">⌄</span>
+                        <span class="transform transition duration-300 text-sky-600 text-lg sm:text-xl font-bold ml-2">⌄</span>
                     </button>
-                    <div class="hidden px-5 sm:px-6 pb-4 sm:pb-5 text-stone-600 text-xs sm:text-sm leading-relaxed border-t border-[#F0EAE1] pt-3 font-normal">
+                    <div class="hidden px-5 sm:px-6 pb-4 sm:pb-5 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-100 pt-3 font-normal">
                         Bạn chỉ cần để chai nước mắm ở nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp. Sau khi mở nắp sử dụng, đậy kín nắp và không cần phải bảo quản trong tủ lạnh để tránh muối bị đông kết lại.
                     </div>
                 </div>
-                <div class="bg-white rounded-2xl overflow-hidden border border-[#E7E0D6] shadow-[0_4px_16px_-4px_rgba(28,25,23,0.05)] hover:border-amber-800/30 transition wow-reveal delay-300">
-                    <button onclick="toggleFaq(this)" class="w-full px-5 sm:px-6 py-4 sm:py-5 text-left font-display font-semibold text-stone-900 flex justify-between items-center focus:outline-none">
+                <!-- FAQ Item 3 -->
+                <div class="bg-white/85 backdrop-blur-xl rounded-2xl overflow-hidden border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_10px_28px_-10px_rgba(15,23,42,0.08)] hover:ring-sky-300/70 transition wow-reveal delay-300">
+                    <button onclick="toggleFaq(this)" class="w-full px-5 sm:px-6 py-4 sm:py-5 text-left font-display font-semibold text-slate-900 flex justify-between items-center focus:outline-none">
                         <span class="text-xs sm:text-base">Shop có giao hàng toàn quốc và kiểm tra hàng trước khi thanh toán không?</span>
-                        <span class="transform transition duration-300 text-amber-800 text-lg sm:text-xl font-bold ml-2">⌄</span>
+                        <span class="transform transition duration-300 text-sky-600 text-lg sm:text-xl font-bold ml-2">⌄</span>
                     </button>
-                    <div class="hidden px-5 sm:px-6 pb-4 sm:pb-5 text-stone-600 text-xs sm:text-sm leading-relaxed border-t border-[#F0EAE1] pt-3 font-normal">
+                    <div class="hidden px-5 sm:px-6 pb-4 sm:pb-5 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-100 pt-3 font-normal">
                         Dạ có! Ba Cô đóng gói chống sốc nhiều lớp cực kỳ cẩn thận và giao tận nhà trên toàn quốc. Quý khách hoàn toàn được quyền mở bưu kiện kiểm tra hàng nguyên vẹn trước khi nhận và thanh toán.
                     </div>
                 </div>
@@ -3219,15 +3245,15 @@
             document.querySelectorAll('.home-cat-btn').forEach(btn => {
                 const isSelected = btn.getAttribute('data-cat') === cat;
                 btn.className = isSelected
-                    ? "home-cat-btn shrink-0 bg-[#0F3D5E] text-white shadow-xs px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition"
-                    : "home-cat-btn shrink-0 bg-transparent text-stone-600 hover:text-stone-900 hover:bg-[#F5EFE6] px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition";
+                    ? "home-cat-btn shrink-0 bg-slate-900 text-white shadow-sm px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition"
+                    : "home-cat-btn shrink-0 bg-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition";
             });
             renderHomeProductsGrid();
         }
 
         const HOME_PRODUCT_TAG_COLORS = {
-            'Combo Quà Biếu': 'bg-[#9A3412] text-white',
-            'Tiết Kiệm': 'bg-[#0F3D5E] text-white'
+            'Combo Quà Biếu': 'bg-rose-600 text-white',
+            'Tiết Kiệm': 'bg-teal-600 text-white'
         };
 
         function renderHomeProductsGrid() {
@@ -3251,49 +3277,49 @@
                 const attrSafeId = escHtml(jsSafeId);
                 const priceNum = Number(p.price) || 0;
                 const unitLabel = p.unit || 'Chai 500ml';
-                const tagColor = HOME_PRODUCT_TAG_COLORS[p.tag] || 'bg-amber-800 text-white';
+                const tagColor = HOME_PRODUCT_TAG_COLORS[p.tag] || 'bg-amber-500 text-slate-950';
 
                 const stockBtn = p.inStock
-                    ? `<button type="button" onclick="addToCart('${attrSafeName}', ${priceNum})" class="bg-[#FAF7F2] hover:bg-[#F5EFE6] text-stone-700 hover:text-amber-900 font-semibold px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl transition active:scale-95 text-xs flex items-center justify-center shrink-0 border border-[#E7E0D6]" title="Thêm vào giỏ">
-                           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/></svg>
+                    ? `<button type="button" onclick="addToCart('${attrSafeName}', ${priceNum})" class="bg-slate-50 hover:bg-sky-50 text-slate-700 hover:text-sky-700 font-semibold px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl transition active:scale-95 text-xs flex items-center justify-center shrink-0 border border-slate-200 hover:border-sky-200" title="Thêm vào giỏ">
+                           <span>🛒</span>
                            <span class="hidden sm:inline ml-1.5">Giỏ hàng</span>
                        </button>
-                       <button type="button" onclick="buyNow('${attrSafeName}', ${priceNum})" class="btn-order-cta flex-1 text-white font-semibold py-2 sm:py-2.5 px-3 rounded-xl transition shadow-xs active:scale-95 text-xs sm:text-sm text-center flex items-center justify-center">
+                       <button type="button" onclick="buyNow('${attrSafeName}', ${priceNum})" class="btn-order-cta flex-1 text-white font-semibold py-2 sm:py-2.5 px-3 rounded-xl transition shadow-sm active:scale-95 text-xs sm:text-sm text-center flex items-center justify-center">
                            Đặt Mua
                        </button>`
-                    : `<button disabled class="w-full bg-stone-100 text-stone-400 font-medium py-2 sm:py-2.5 rounded-xl text-xs cursor-not-allowed">Tạm Hết Hàng</button>`;
+                    : `<button disabled class="w-full bg-slate-100 text-slate-400 font-medium py-2 sm:py-2.5 rounded-xl text-xs cursor-not-allowed">Tạm Hết Hàng</button>`;
 
                 const delayClass = `delay-${Math.min((idx % 6) * 100 + 100, 500)}`;
 
                 return `
-                    <article class="bg-white rounded-2xl border border-[#E7E0D6] shadow-[0_6px_20px_-6px_rgba(28,25,23,0.06)] hover:shadow-[0_18px_36px_-10px_rgba(28,25,23,0.12)] hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-row sm:flex-col justify-between group wow-reveal ${delayClass}">
+                    <article class="bg-white/85 backdrop-blur-xl rounded-2xl border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_12px_32px_-10px_rgba(15,23,42,0.1),0_2px_6px_-1px_rgba(15,23,42,0.04)] hover:shadow-[0_24px_48px_-14px_rgba(2,132,199,0.18)] hover:ring-sky-300/70 hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-row sm:flex-col justify-between group wow-reveal ${delayClass}">
                         <div class="flex flex-row sm:flex-col flex-1 min-w-0">
-                            <div onclick="openProductQuickView('${attrSafeId}')" class="w-[122px] xs:w-[134px] sm:w-full min-h-[136px] sm:min-h-0 sm:aspect-[4/3] relative overflow-hidden bg-stone-100 cursor-pointer shrink-0">
+                            <div onclick="openProductQuickView('${attrSafeId}')" class="w-[122px] xs:w-[134px] sm:w-full min-h-[136px] sm:min-h-0 sm:aspect-[4/3] relative overflow-hidden bg-slate-100 cursor-pointer shrink-0">
                                 <img loading="lazy" decoding="async" src="${escHtml(p.image || './pictrure/hero_bottle_large.jpg')}" alt="${escHtml(rawName)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                                <span class="absolute top-2 left-2 sm:top-3 sm:left-3 ${tagColor} font-semibold text-[9px] sm:text-xs px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md shadow-xs">
+                                <span class="absolute top-2 left-2 sm:top-3 sm:left-3 ${tagColor} font-semibold text-[9px] sm:text-xs px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg shadow-sm">
                                     ${escHtml(p.tag || 'Đặc Biệt')}
                                 </span>
-                                <button type="button" onclick="event.stopPropagation(); openReviewModal('${attrSafeName}')" class="hidden sm:flex absolute top-3 right-3 bg-[#FFFDF9]/95 text-stone-800 font-semibold text-xs px-2 py-1 rounded-md border border-[#E7E0D6] shadow-xs hover:bg-white transition items-center gap-1" title="Xem hoặc viết đánh giá">
-                                    <span class="text-amber-600">★</span><span>4.9</span>
+                                <button type="button" onclick="event.stopPropagation(); openReviewModal('${attrSafeName}')" class="hidden sm:flex absolute top-3 right-3 bg-white/95 backdrop-blur-sm text-slate-800 font-semibold text-xs px-2 py-1 rounded-lg shadow-sm hover:bg-white transition items-center gap-1" title="Xem hoặc viết đánh giá">
+                                    <span class="text-amber-500">★</span><span>4.9</span>
                                 </button>
                             </div>
                             <div class="p-3 sm:p-5 flex-1 min-w-0 flex flex-col justify-between">
                                 <div class="space-y-1 sm:space-y-2">
                                     <div class="flex items-center justify-between gap-1.5">
-                                        <span class="text-[10px] sm:text-[11px] font-medium text-[#0F3D5E] truncate">${escHtml(p.category || 'Mắm Nhĩ')}</span>
-                                        <span class="shrink-0 bg-[#F5EFE6] text-stone-600 text-[10px] sm:text-[11px] font-medium px-1.5 sm:px-2 py-0.5 rounded-md">${escHtml(unitLabel)}</span>
+                                        <span class="text-[10px] sm:text-[11px] font-medium text-sky-700 truncate">${escHtml(p.category || 'Mắm Nhĩ')}</span>
+                                        <span class="shrink-0 bg-slate-100 text-slate-600 text-[10px] sm:text-[11px] font-medium px-1.5 sm:px-2 py-0.5 rounded-md">${escHtml(unitLabel)}</span>
                                     </div>
-                                    <h3 onclick="openProductQuickView('${attrSafeId}')" class="font-sans font-semibold text-[13px] sm:text-base text-stone-900 group-hover:text-amber-900 transition line-clamp-2 sm:min-h-[2.75rem] leading-snug cursor-pointer">
+                                    <h3 onclick="openProductQuickView('${attrSafeId}')" class="font-sans font-semibold text-[13px] sm:text-base text-slate-900 group-hover:text-sky-700 transition line-clamp-2 sm:min-h-[2.75rem] leading-snug cursor-pointer">
                                         ${escHtml(rawName)}
                                     </h3>
-                                    <p class="hidden sm:line-clamp-2 text-xs text-stone-500 leading-relaxed min-h-[2.25rem]">
+                                    <p class="hidden sm:line-clamp-2 text-xs text-slate-500 leading-relaxed min-h-[2.25rem]">
                                         ${escHtml(p.desc || 'Nước mắm nhĩ truyền thống Ba Cô Khánh Hòa ủ chượp tự nhiên từ cá cơm than và muối biển Cam Ranh.')}
                                     </p>
                                 </div>
-                                <div class="pt-2 sm:pt-3 mt-2 sm:mt-3 border-t border-[#F0EAE1] space-y-2 sm:space-y-3">
+                                <div class="pt-2 sm:pt-3 mt-2 sm:mt-3 border-t border-slate-100 space-y-2 sm:space-y-3">
                                     <div class="flex items-baseline justify-between gap-2">
-                                        <span class="text-[15px] sm:text-lg font-bold text-stone-900 tabular-nums">${priceNum.toLocaleString('vi-VN')} đ</span>
-                                        <button type="button" onclick="openProductQuickView('${attrSafeId}')" class="text-[11px] font-semibold text-[#0F3D5E] hover:text-amber-900 hover:underline transition shrink-0">Chi tiết →</button>
+                                        <span class="text-[15px] sm:text-lg font-bold text-slate-900 tabular-nums">${priceNum.toLocaleString('vi-VN')} đ</span>
+                                        <button type="button" onclick="openProductQuickView('${attrSafeId}')" class="text-[11px] font-semibold text-sky-700 hover:text-sky-900 hover:underline transition shrink-0">Chi tiết →</button>
                                     </div>
                                     <div class="flex gap-2">
                                         ${stockBtn}
@@ -4588,44 +4614,44 @@
                 const isFeaturedDesktop = idx === 0;
                 const safeRevKey = escHtml(revKey).replace(/'/g, "\\'");
                 const desktopSpanClass = isFeaturedDesktop
-                    ? `md:col-span-8 md:row-span-2 md:p-5 lg:p-6 md:bg-gradient-to-br md:from-[#FBF8F3] md:via-white md:to-[#F5EFE6]/60 md:border-[#E7E0D6] ${justSwappedFeaturedReview ? 'review-card-swapped' : ''}`
-                    : 'md:col-span-4 md:p-3.5 md:bg-[#FAF7F2]/80 md:border-[#E7E0D6] md:cursor-pointer md:hover:bg-[#F5EFE6]';
+                    ? `md:col-span-8 md:row-span-2 md:p-5 lg:p-6 md:bg-gradient-to-br md:from-sky-50/70 md:via-white md:to-amber-50/40 md:border-sky-200/80 ${justSwappedFeaturedReview ? 'review-card-swapped' : ''}`
+                    : 'md:col-span-4 md:p-3.5 md:bg-slate-50/70 md:border-slate-200/70 md:cursor-pointer md:hover:bg-sky-50/50';
                 const quoteClass = isFeaturedDesktop
-                    ? 'text-stone-700 italic text-xs sm:text-sm md:text-[15px] leading-relaxed md:leading-[1.65] font-normal'
-                    : 'text-stone-600 italic text-xs leading-relaxed font-normal md:line-clamp-2';
+                    ? 'text-slate-600 italic text-xs sm:text-sm md:text-[15px] leading-relaxed md:leading-[1.65] font-normal'
+                    : 'text-slate-600 italic text-xs leading-relaxed font-normal md:line-clamp-2';
                 const tagsHtml = (r.tags && r.tags.length > 0)
                     ? `<div class="flex flex-wrap gap-1 pt-0.5 ${isFeaturedDesktop ? '' : 'md:hidden'}">
-                         ${r.tags.map(t => `<span class="text-[10px] font-mono bg-[#F5EFE6] text-stone-700 border border-[#E7E0D6] px-2 py-0.5 rounded-md">${escHtml(t)}</span>`).join('')}
+                         ${r.tags.map(t => `<span class="text-[10px] font-mono bg-sky-50 text-sky-800 border border-sky-200/80 px-2 py-0.5 rounded-full">${escHtml(t)}</span>`).join('')}
                        </div>`
                     : '';
 
                 return `
-                    <div ${!isFeaturedDesktop ? `onclick="selectFeaturedReview('${safeRevKey}')" title="Bấm để xem chi tiết đánh giá này"` : ''} class="review-card w-[76vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 md:shrink snap-start bg-white p-4 sm:p-5 rounded-2xl border border-[#E7E0D6] hover:border-amber-800/40 space-y-2.5 shadow-2xs md:shadow-none hover:shadow-xs transition-all duration-300 flex flex-col justify-between text-stone-800 ${desktopSpanClass}">
+                    <div ${!isFeaturedDesktop ? `onclick="selectFeaturedReview('${safeRevKey}')" title="Bấm để xem chi tiết đánh giá này"` : ''} class="review-card w-[76vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 md:shrink snap-start bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 hover:border-sky-300 space-y-2.5 shadow-sm md:shadow-none hover:shadow-sm transition-all duration-300 flex flex-col justify-between text-slate-800 ${desktopSpanClass}">
                         <div class="${isFeaturedDesktop ? 'space-y-2.5 md:space-y-3' : 'space-y-1.5'}">
                             <div class="flex items-center justify-between">
-                                <div class="text-amber-600 ${isFeaturedDesktop ? 'text-sm' : 'text-xs'} tracking-wider font-bold">${stars}</div>
-                                <span class="text-[10px] text-stone-400 font-mono">${escHtml(r.date || '')}</span>
+                                <div class="text-amber-500 ${isFeaturedDesktop ? 'text-sm' : 'text-xs'} tracking-wider font-bold">${stars}</div>
+                                <span class="text-[10px] text-slate-400 font-mono">${escHtml(r.date || '')}</span>
                             </div>
-                            <div class="bg-[#F5EFE6] text-amber-900 border border-[#E7E0D6] text-[10px] ${isFeaturedDesktop ? 'md:text-[11px] md:px-3 md:py-0.5' : ''} font-medium px-2.5 py-0.5 rounded-md inline-block truncate max-w-full">
-                                ${escHtml(r.product || 'Nước mắm Ba Cô')}
+                            <div class="bg-sky-50 text-sky-800 border border-sky-200/80 text-[10px] ${isFeaturedDesktop ? 'md:text-[11px] md:px-3 md:py-0.5' : ''} font-medium px-2.5 py-0.5 rounded-full inline-block truncate max-w-full">
+                                🛍️ ${escHtml(r.product || 'Nước mắm Ba Cô')}
                             </div>
                             <p class="${quoteClass}">
                                 "${escHtml(r.comment)}"
                             </p>
                             ${tagsHtml}
                         </div>
-                        <div class="flex items-center space-x-2.5 ${isFeaturedDesktop ? 'pt-3' : 'pt-2.5'} border-t border-[#F0EAE1]">
-                            <div class="${isFeaturedDesktop ? 'w-9 h-9 text-xs' : 'w-8 h-8 text-[11px]'} rounded-full bg-[#0F3D5E] text-white font-bold flex items-center justify-center shadow-2xs shrink-0">
+                        <div class="flex items-center space-x-2.5 ${isFeaturedDesktop ? 'pt-3' : 'pt-2.5'} border-t border-slate-100">
+                            <div class="${isFeaturedDesktop ? 'w-9 h-9 text-xs' : 'w-8 h-8 text-[11px]'} rounded-full bg-gradient-to-tr from-sky-600 to-sky-700 text-white font-bold flex items-center justify-center shadow-xs shrink-0">
                                 ${initial}
                             </div>
                             <div class="min-w-0 flex-1">
-                                <div class="font-display font-bold text-stone-900 text-xs ${isFeaturedDesktop ? 'sm:text-sm' : ''} flex items-center space-x-1">
+                                <div class="font-display font-bold text-slate-900 text-xs ${isFeaturedDesktop ? 'sm:text-sm' : ''} flex items-center space-x-1">
                                     <span class="truncate">${escHtml(r.name)}</span>
-                                    <span class="text-emerald-700 text-xs shrink-0" title="Đã xác thực mua hàng">✓</span>
+                                    <span class="text-emerald-500 text-xs shrink-0" title="Đã xác thực mua hàng">✓</span>
                                 </div>
-                                <span class="text-[10px] text-stone-500 block truncate font-normal">${escHtml(r.location || 'Khách hàng thân thiết')}</span>
+                                <span class="text-[10px] text-slate-500 block truncate font-normal">${escHtml(r.location || 'Khách hàng thân thiết')}</span>
                             </div>
-                            ${!isFeaturedDesktop ? '<span class="hidden md:inline-flex text-[10px] font-semibold text-[#0F3D5E] shrink-0">Xem →</span>' : ''}
+                            ${!isFeaturedDesktop ? '<span class="hidden md:inline-flex text-[10px] font-semibold text-sky-600 shrink-0">Xem →</span>' : ''}
                         </div>
                     </div>
                 `;
