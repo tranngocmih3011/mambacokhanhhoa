@@ -252,7 +252,7 @@
         }
     </style>
     <!-- Precompiled Tailwind CSS (đặt sau <style> để giữ đúng thứ tự ưu tiên) -->
-    <link rel="stylesheet" href="./assets/admin.css?v=20261219a">
+    <link rel="stylesheet" href="./assets/admin.css?v=20261219b">
 </head>
 <body class="bg-[#f5f7fb] text-[#1a1f36] antialiased min-h-screen flex flex-col pb-safe-bottom">
 
@@ -863,7 +863,7 @@
                 </div>
 
                 <!-- Segmented Control chọn mục nội dung -->
-                <div class="ios-segmented grid grid-cols-5 gap-1.5 p-1.5 sticky top-12 sm:top-14 md:top-14 z-20 rounded-2xl">
+                <div class="ios-segmented grid grid-cols-3 sm:grid-cols-6 gap-1.5 p-1.5 sticky top-12 sm:top-14 md:top-14 z-20 rounded-2xl">
                     <button type="button" onclick="switchCmsFolder('hero')" id="cmsFolderBtn-hero" class="cms-folder-btn active py-2.5 px-1.5 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-center ios-press">
                         Banner
                     </button>
@@ -878,6 +878,9 @@
                     </button>
                     <button type="button" onclick="switchCmsFolder('recipes')" id="cmsFolderBtn-recipes" class="cms-folder-btn py-2.5 px-1.5 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-center ios-press">
                         Ẩm thực
+                    </button>
+                    <button type="button" onclick="switchCmsFolder('certs')" id="cmsFolderBtn-certs" class="cms-folder-btn py-2.5 px-1.5 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-center ios-press">
+                        Cam kết
                     </button>
                 </div>
 
@@ -1269,6 +1272,78 @@
                                     <img id="preview_cms_recipe3Img" src="./pictrure/recipe_haisan.jpg" class="w-14 h-14 rounded-xl object-cover border border-black/[0.08] shrink-0 bg-white">
                                     <input type="text" id="cms_recipe3Img" oninput="updateCmsPreviewFromInput('recipe3Img')" placeholder="Dán link ảnh gốc (Drive, URL)..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
                                 </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- THƯ MỤC 6: CHỨNG NHẬN & CAM KẾT CHẤT LƯỢNG -->
+                    <div id="cmsFolderPanel-certs" class="hidden ios-card p-5 sm:p-7 space-y-6">
+                        <div class="border-b border-black/[0.06] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h3 class="text-sm font-bold text-[#1c1c1e] flex items-center space-x-2">
+                                    <span>🛡️</span>
+                                    <span>Chứng Nhận & Cam Kết Chất Lượng</span>
+                                </h3>
+                                <p class="text-xs text-[#8E8E93] mt-1">Chỉnh sửa tiêu đề và 4 thẻ bảo chứng an toàn thực phẩm trên trang chủ.</p>
+                            </div>
+                            <select id="cms_certShow" class="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800 focus:ring-2 focus:ring-[#007AFF] focus:outline-none self-start sm:self-auto">
+                                <option value="true">Đang hiện mục này</option>
+                                <option value="false">Ẩn mục này</option>
+                            </select>
+                        </div>
+
+                        <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="cms_certBadge" class="block text-xs font-semibold text-slate-700 mb-1.5">Nhãn tiêu đề nhỏ</label>
+                                    <input type="text" id="cms_certBadge" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="cms_certTitle" class="block text-xs font-semibold text-slate-700 mb-1.5">Tiêu đề lớn</label>
+                                    <input type="text" id="cms_certTitle" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="cms_certSubtitle" class="block text-xs font-semibold text-slate-700 mb-1.5">Mô tả ngắn</label>
+                                <textarea id="cms_certSubtitle" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm leading-relaxed focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                            <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-3">
+                                <span class="text-xs font-bold text-slate-800 block">Thẻ 1 · Nguyên liệu</span>
+                                <div class="flex gap-2.5">
+                                    <input type="text" id="cms_cert1Icon" class="w-14 text-center px-2 py-2 rounded-xl bg-white border border-slate-200/90 text-base focus:ring-2 focus:ring-[#007AFF] focus:outline-none" title="Icon Emoji">
+                                    <input type="text" id="cms_cert1Title" class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                </div>
+                                <textarea id="cms_cert1Desc" rows="2" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm leading-relaxed focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
+                            </div>
+
+                            <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-3">
+                                <span class="text-xs font-bold text-slate-800 block">Thẻ 2 · Độ đạm</span>
+                                <div class="flex gap-2.5">
+                                    <input type="text" id="cms_cert2Icon" class="w-14 text-center px-2 py-2 rounded-xl bg-white border border-slate-200/90 text-base focus:ring-2 focus:ring-[#007AFF] focus:outline-none" title="Icon Emoji">
+                                    <input type="text" id="cms_cert2Title" class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                </div>
+                                <textarea id="cms_cert2Desc" rows="2" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm leading-relaxed focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
+                            </div>
+
+                            <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-3">
+                                <span class="text-xs font-bold text-slate-800 block">Thẻ 3 · Vệ sinh ATTP</span>
+                                <div class="flex gap-2.5">
+                                    <input type="text" id="cms_cert3Icon" class="w-14 text-center px-2 py-2 rounded-xl bg-white border border-slate-200/90 text-base focus:ring-2 focus:ring-[#007AFF] focus:outline-none" title="Icon Emoji">
+                                    <input type="text" id="cms_cert3Title" class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                </div>
+                                <textarea id="cms_cert3Desc" rows="2" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm leading-relaxed focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
+                            </div>
+
+                            <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-3">
+                                <span class="text-xs font-bold text-slate-800 block">Thẻ 4 · Bảo hành & Giao nhận</span>
+                                <div class="flex gap-2.5">
+                                    <input type="text" id="cms_cert4Icon" class="w-14 text-center px-2 py-2 rounded-xl bg-white border border-slate-200/90 text-base focus:ring-2 focus:ring-[#007AFF] focus:outline-none" title="Icon Emoji">
+                                    <input type="text" id="cms_cert4Title" class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                </div>
+                                <textarea id="cms_cert4Desc" rows="2" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm leading-relaxed focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
                             </div>
                         </div>
                     </div>
@@ -5875,12 +5950,28 @@
             recipe2Img: './pictrure/recipe_mamtoiot.jpg',
             recipe3Title: 'Hải Sản Hấp Chấm Mắm Nhĩ',
             recipe3Desc: 'Chấm trực tiếp giọt mắm nhĩ nguyên chất dằm thêm quả ớt xiêm rừng, tôn trọn vẹn vị tươi ngọt tự nhiên của tôm cá mực biển.',
-            recipe3Img: './pictrure/recipe_haisan.jpg'
+            recipe3Img: './pictrure/recipe_haisan.jpg',
+            certShow: 'true',
+            certBadge: '🛡️ Chứng Nhận & Bảo Chứng Chất Lượng',
+            certTitle: 'An Tâm Tuyệt Đối Cho Bữa Cơm Gia Đình',
+            certSubtitle: 'Tuân thủ nghiêm ngặt quy chuẩn an toàn thực phẩm quốc gia, kiểm định định kỳ từng mẻ mắm trước khi xuất xưởng.',
+            cert1Icon: '🌿',
+            cert1Title: '100% Nguyên Bản Tự Nhiên',
+            cert1Desc: 'Chỉ gồm cá cơm than và muối biển tinh khiết. Không chất bảo quản, không màu tổng hợp.',
+            cert2Icon: '⭐',
+            cert2Title: 'Độ Đạm Hữu Cơ Tuyển Lựa',
+            cert2Desc: 'Độ đạm thật từ 35°N đến 43°N hoàn toàn từ cá cơm thủy phân tự nhiên, hậu vị ngọt sâu.',
+            cert3Icon: '📋',
+            cert3Title: 'Chuẩn Vệ Sinh ATTP',
+            cert3Desc: 'Cơ sở đạt chuẩn ATTP Khánh Hòa. Quy trình chiết rót, đóng chai thủy tinh vô trùng khép kín.',
+            cert4Icon: '🛡️',
+            cert4Title: 'Bảo Hành Vỡ Hỏng 1 Đổi 1',
+            cert4Desc: 'Đóng xốp chống sốc 3 lớp. Kiểm tra hàng trước khi thanh toán. Lỗi vỡ đền mới 100%.'
         };
 
-        // Chuyển đổi giữa 5 thư mục nội dung phía trên (không cần lướt xuống)
+        // Chuyển đổi giữa 6 thư mục nội dung phía trên (không cần lướt xuống)
         function switchCmsFolder(folderKey) {
-            ['header', 'hero', 'brand', 'pillars', 'recipes'].forEach(f => {
+            ['header', 'hero', 'brand', 'pillars', 'recipes', 'certs'].forEach(f => {
                 const panel = document.getElementById(`cmsFolderPanel-${f}`);
                 const btn = document.getElementById(`cmsFolderBtn-${f}`);
                 if (panel) panel.classList.toggle('hidden', f !== folderKey);

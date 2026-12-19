@@ -407,7 +407,23 @@ function doPost(e) {
         recipe2Img: "🍲 4. Góc Ẩm Thực - Hình ảnh món ăn 2",
         recipe3Title: "🍲 4. Góc Ẩm Thực - Tên món ăn 3",
         recipe3Desc: "🍲 4. Góc Ẩm Thực - Mô tả món ăn 3",
-        recipe3Img: "🍲 4. Góc Ẩm Thực - Hình ảnh món ăn 3"
+        recipe3Img: "🍲 4. Góc Ẩm Thực - Hình ảnh món ăn 3",
+        certShow: "🛡️ 5. Cam Kết - Hiển thị mục Chứng nhận",
+        certBadge: "🛡️ 5. Cam Kết - Nhãn tiêu đề nhỏ",
+        certTitle: "🛡️ 5. Cam Kết - Tiêu đề lớn",
+        certSubtitle: "🛡️ 5. Cam Kết - Đoạn mô tả ngắn",
+        cert1Icon: "🛡️ 5. Cam Kết - Icon thẻ 1",
+        cert1Title: "🛡️ 5. Cam Kết - Tiêu đề thẻ 1",
+        cert1Desc: "🛡️ 5. Cam Kết - Nội dung thẻ 1",
+        cert2Icon: "🛡️ 5. Cam Kết - Icon thẻ 2",
+        cert2Title: "🛡️ 5. Cam Kết - Tiêu đề thẻ 2",
+        cert2Desc: "🛡️ 5. Cam Kết - Nội dung thẻ 2",
+        cert3Icon: "🛡️ 5. Cam Kết - Icon thẻ 3",
+        cert3Title: "🛡️ 5. Cam Kết - Tiêu đề thẻ 3",
+        cert3Desc: "🛡️ 5. Cam Kết - Nội dung thẻ 3",
+        cert4Icon: "🛡️ 5. Cam Kết - Icon thẻ 4",
+        cert4Title: "🛡️ 5. Cam Kết - Tiêu đề thẻ 4",
+        cert4Desc: "🛡️ 5. Cam Kết - Nội dung thẻ 4"
       };
 
       var keys = Object.keys(data.content);

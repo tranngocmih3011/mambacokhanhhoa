@@ -897,12 +897,12 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12 wow-reveal">
                 <span class="inline-flex items-center space-x-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200/90 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider">
-                    <span>🛡️ Chứng Nhận & Bảo Chứng Chất Lượng</span>
+                    <span id="certBadgeEl">🛡️ Chứng Nhận & Bảo Chứng Chất Lượng</span>
                 </span>
-                <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 mt-2.5">
+                <h2 id="certTitleEl" class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 mt-2.5">
                     An Tâm Tuyệt Đối Cho Bữa Cơm Gia Đình
                 </h2>
-                <p class="text-slate-600 text-xs sm:text-sm mt-2 font-normal">
+                <p id="certSubtitleEl" class="text-slate-600 text-xs sm:text-sm mt-2 font-normal">
                     Tuân thủ nghiêm ngặt quy chuẩn an toàn thực phẩm quốc gia, kiểm định định kỳ từng mẻ mắm trước khi xuất xưởng.
                 </p>
             </div>
@@ -910,24 +910,24 @@
             <!-- 4 Thẻ Cam Kết Vàng -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">
                 <div class="bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-lg hover:border-sky-300 transition duration-300 wow-reveal delay-100">
-                    <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-sky-50 text-sky-700 flex items-center justify-center text-lg sm:text-xl mb-2.5 sm:mb-3 border border-sky-100">🌿</div>
-                    <h3 class="font-bold text-xs sm:text-base text-slate-900 mb-1 leading-snug">100% Nguyên Bản Tự Nhiên</h3>
-                    <p class="text-[11px] sm:text-xs text-slate-600 leading-relaxed">Chỉ gồm cá cơm than và muối biển tinh khiết. <strong>Không chất bảo quản</strong>, không màu tổng hợp.</p>
+                    <div id="cert1IconEl" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-sky-50 text-sky-700 flex items-center justify-center text-lg sm:text-xl mb-2.5 sm:mb-3 border border-sky-100">🌿</div>
+                    <h3 id="cert1TitleEl" class="font-bold text-xs sm:text-base text-slate-900 mb-1 leading-snug">100% Nguyên Bản Tự Nhiên</h3>
+                    <p id="cert1DescEl" class="text-[11px] sm:text-xs text-slate-600 leading-relaxed">Chỉ gồm cá cơm than và muối biển tinh khiết. Không chất bảo quản, không màu tổng hợp.</p>
                 </div>
                 <div class="bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-lg hover:border-amber-300 transition duration-300 wow-reveal delay-200">
-                    <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-lg sm:text-xl mb-2.5 sm:mb-3 border border-amber-100">⭐</div>
-                    <h3 class="font-bold text-xs sm:text-base text-slate-900 mb-1 leading-snug">Độ Đạm Hữu Cơ Tuyển Lựa</h3>
-                    <p class="text-[11px] sm:text-xs text-slate-600 leading-relaxed">Độ đạm thật từ <strong>35°N đến 43°N</strong> hoàn toàn từ cá cơm thủy phân tự nhiên, hậu vị ngọt sâu.</p>
+                    <div id="cert2IconEl" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-lg sm:text-xl mb-2.5 sm:mb-3 border border-amber-100">⭐</div>
+                    <h3 id="cert2TitleEl" class="font-bold text-xs sm:text-base text-slate-900 mb-1 leading-snug">Độ Đạm Hữu Cơ Tuyển Lựa</h3>
+                    <p id="cert2DescEl" class="text-[11px] sm:text-xs text-slate-600 leading-relaxed">Độ đạm thật từ 35°N đến 43°N hoàn toàn từ cá cơm thủy phân tự nhiên, hậu vị ngọt sâu.</p>
                 </div>
                 <div class="bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-lg hover:border-emerald-300 transition duration-300 wow-reveal delay-300">
-                    <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg sm:text-xl mb-2.5 sm:mb-3 border border-emerald-100">📋</div>
-                    <h3 class="font-bold text-xs sm:text-base text-slate-900 mb-1 leading-snug">Chuẩn Vệ Sinh ATTP</h3>
-                    <p class="text-[11px] sm:text-xs text-slate-600 leading-relaxed">Cơ sở đạt chuẩn ATTP Khánh Hòa. Quy trình chiết rót, đóng chai thủy tinh vô trùng khép kín.</p>
+                    <div id="cert3IconEl" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-lg sm:text-xl mb-2.5 sm:mb-3 border border-emerald-100">📋</div>
+                    <h3 id="cert3TitleEl" class="font-bold text-xs sm:text-base text-slate-900 mb-1 leading-snug">Chuẩn Vệ Sinh ATTP</h3>
+                    <p id="cert3DescEl" class="text-[11px] sm:text-xs text-slate-600 leading-relaxed">Cơ sở đạt chuẩn ATTP Khánh Hòa. Quy trình chiết rót, đóng chai thủy tinh vô trùng khép kín.</p>
                 </div>
                 <div class="bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-sm hover:shadow-lg hover:border-rose-300 transition duration-300 wow-reveal delay-400">
-                    <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-rose-50 text-rose-700 flex items-center justify-center text-lg sm:text-xl mb-2.5 sm:mb-3 border border-rose-100">🛡️</div>
-                    <h3 class="font-bold text-xs sm:text-base text-slate-900 mb-1 leading-snug">Bảo Hành Vỡ Hỏng 1 Đổi 1</h3>
-                    <p class="text-[11px] sm:text-xs text-slate-600 leading-relaxed">Đóng xốp chống sốc 3 lớp. <strong>Kiểm tra hàng trước khi thanh toán</strong>. Lỗi vỡ đền mới 100%.</p>
+                    <div id="cert4IconEl" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-rose-50 text-rose-700 flex items-center justify-center text-lg sm:text-xl mb-2.5 sm:mb-3 border border-rose-100">🛡️</div>
+                    <h3 id="cert4TitleEl" class="font-bold text-xs sm:text-base text-slate-900 mb-1 leading-snug">Bảo Hành Vỡ Hỏng 1 Đổi 1</h3>
+                    <p id="cert4DescEl" class="text-[11px] sm:text-xs text-slate-600 leading-relaxed">Đóng xốp chống sốc 3 lớp. Kiểm tra hàng trước khi thanh toán. Lỗi vỡ đền mới 100%.</p>
                 </div>
             </div>
         </div>
@@ -3667,7 +3667,12 @@
                 'pillar3Title', 'pillar3Desc', 'pillar3Img',
                 'recipe1Title', 'recipe1Desc', 'recipe1Img',
                 'recipe2Title', 'recipe2Desc', 'recipe2Img',
-                'recipe3Title', 'recipe3Desc', 'recipe3Img'
+                'recipe3Title', 'recipe3Desc', 'recipe3Img',
+                'certShow', 'certBadge', 'certTitle', 'certSubtitle',
+                'cert1Icon', 'cert1Title', 'cert1Desc',
+                'cert2Icon', 'cert2Title', 'cert2Desc',
+                'cert3Icon', 'cert3Title', 'cert3Desc',
+                'cert4Icon', 'cert4Title', 'cert4Desc'
             ]);
             const PUBLIC_CATALOG_URL = "https://script.google.com/macros/s/AKfycbwebXDUV66ufVUa9tWkK5ZFP0WkVwejPf0CfWqwE64TjPU8RBMaQOc1pNRNgyAZwClQuQ/exec?action=get_public_catalog&_t=" + Date.now();
             const PUBLIC_VOUCHERS_URL = "https://script.google.com/macros/s/AKfycbwebXDUV66ufVUa9tWkK5ZFP0WkVwejPf0CfWqwE64TjPU8RBMaQOc1pNRNgyAZwClQuQ/exec?action=get_vouchers&_t=" + Date.now();
@@ -4607,6 +4612,18 @@
                 if (c.recipe3Title) { const el = document.getElementById('recipe3Title'); if (el) el.textContent = c.recipe3Title; }
                 if (c.recipe3Desc) { const el = document.getElementById('recipe3Desc'); if (el) el.textContent = c.recipe3Desc; }
                 if (c.recipe3Img) { const el = document.getElementById('recipe3Img'); if (el) el.src = c.recipe3Img; }
+
+                // Chứng nhận & Cam kết chất lượng
+                const certSec = document.getElementById('certifications');
+                if (certSec) certSec.classList.toggle('hidden', c.certShow === 'false');
+                if (c.certBadge) { const el = document.getElementById('certBadgeEl'); if (el) el.textContent = c.certBadge; }
+                if (c.certTitle) { const el = document.getElementById('certTitleEl'); if (el) el.textContent = c.certTitle; }
+                if (c.certSubtitle) { const el = document.getElementById('certSubtitleEl'); if (el) el.textContent = c.certSubtitle; }
+                for (let ci = 1; ci <= 4; ci++) {
+                    if (c[`cert${ci}Icon`]) { const el = document.getElementById(`cert${ci}IconEl`); if (el) el.textContent = c[`cert${ci}Icon`]; }
+                    if (c[`cert${ci}Title`]) { const el = document.getElementById(`cert${ci}TitleEl`); if (el) el.textContent = c[`cert${ci}Title`]; }
+                    if (c[`cert${ci}Desc`]) { const el = document.getElementById(`cert${ci}DescEl`); if (el) el.textContent = c[`cert${ci}Desc`]; }
+                }
             } catch(e) {
                 console.warn('Lỗi load CMS nội dung trang:', e);
             }
