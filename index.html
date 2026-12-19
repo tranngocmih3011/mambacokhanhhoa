@@ -357,7 +357,7 @@
         }
     </style>
     <!-- Precompiled Tailwind CSS (đặt sau <style> để giữ đúng thứ tự ưu tiên như Tailwind CDN) -->
-    <link rel="stylesheet" href="./assets/index.css?v=20261219e">
+    <link rel="stylesheet" href="./assets/index.css?v=20261219f">
 </head>
 <body class="font-sans liquid-canvas text-slate-800 antialiased selection:bg-sky-500 selection:text-white pb-24 lg:pb-0 relative min-h-screen overflow-x-hidden">
 
@@ -583,9 +583,9 @@
             <!-- CỘT NỘI DUNG CHỮ & NÚT ĐẶT HÀNG (CÂN ĐỐI 2 CỘT NGAY TỪ IPAD) -->
             <div class="order-2 md:order-1 md:col-span-7 lg:col-span-6 space-y-2.5 sm:space-y-4 lg:space-y-6 text-center md:text-left">
                 <!-- Tiêu đề chính -->
-                <h1 class="font-display text-[26px] xs:text-[28px] sm:text-4xl md:text-[2.6rem] lg:text-6xl xl:text-[3.8rem] font-black leading-tight tracking-tight text-slate-900" id="heroMainTitle">
+                <h1 class="font-display text-[26px] xs:text-[28px] sm:text-4xl md:text-[2.6rem] lg:text-6xl xl:text-[3.8rem] font-black leading-[1.25] tracking-tight text-slate-900" id="heroMainTitle">
                     Giọt Ngọc Biển Khơi<br>
-                    <span class="bg-gradient-to-r from-amber-600 via-orange-500 to-amber-700 bg-clip-text text-transparent font-serif italic drop-shadow-2xs" id="heroSubTitle">
+                    <span class="inline-block pt-1 pb-2 px-1 -mx-1 leading-[1.25] bg-gradient-to-r from-amber-600 via-orange-500 to-amber-700 bg-clip-text text-transparent font-serif italic drop-shadow-2xs" id="heroSubTitle">
                         Nước Mắm Nhĩ Thượng Hạng
                     </span>
                 </h1>
@@ -4501,7 +4501,7 @@
                 // 1.1 Tiêu đề chính & Tiêu đề phụ ánh vàng hổ phách
                 if (c.heroMainTitle) {
                     const el = document.getElementById('heroMainTitle');
-                    if (el) el.innerHTML = `${c.heroMainTitle} <br><span class="bg-gradient-to-r from-amber-600 via-orange-500 to-amber-700 bg-clip-text text-transparent font-serif italic drop-shadow-2xs" id="heroSubTitle">${c.heroSubTitle || ''}</span>`;
+                    if (el) el.innerHTML = `${c.heroMainTitle} <br><span class="inline-block pt-1 pb-2 px-1 -mx-1 leading-[1.25] bg-gradient-to-r from-amber-600 via-orange-500 to-amber-700 bg-clip-text text-transparent font-serif italic drop-shadow-2xs" id="heroSubTitle">${c.heroSubTitle || ''}</span>`;
                 }
                 // 1.2 Mô tả ngắn
                 if (c.heroDesc) {
