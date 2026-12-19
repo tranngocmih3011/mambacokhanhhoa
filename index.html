@@ -338,7 +338,7 @@
         }
     </style>
     <!-- Precompiled Tailwind CSS (đặt sau <style> để giữ đúng thứ tự ưu tiên như Tailwind CDN) -->
-    <link rel="stylesheet" href="./assets/index.css?v=20261204a">
+    <link rel="stylesheet" href="./assets/index.css?v=20261219a">
 </head>
 <body class="font-sans liquid-canvas text-slate-800 antialiased selection:bg-sky-500 selection:text-white pb-24 lg:pb-0 relative min-h-screen overflow-x-hidden">
 
@@ -646,7 +646,7 @@
         <div class="shape_animate_orb w-80 h-80 bg-sky-200/30 top-1/4 -left-20"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <!-- Header Section với bố cục phân tầng chuẩn UX Mobile -->
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 sm:mb-10 gap-3 sm:gap-4 wow-reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 sm:mb-10 md:mb-12 gap-3 sm:gap-4 wow-reveal">
                 <div class="space-y-1.5 sm:space-y-2 max-w-xl">
                     <div class="inline-flex items-center space-x-2 bg-sky-50 text-sky-800 border border-sky-200/90 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-[0.2em]">
                         <span>✨ Tinh Hoa Nghề Biển Cam Ranh</span>
@@ -656,7 +656,7 @@
                     </h2>
                 </div>
                 <div class="flex items-center justify-between gap-3 max-w-md w-full md:w-auto pt-1 md:pt-0">
-                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed font-normal flex-1">
+                    <p class="text-slate-600 text-xs sm:text-sm md:text-[15px] leading-relaxed font-normal flex-1 md:border-l-2 md:border-amber-400/70 md:pl-4">
                         Không phụ gia hóa chất, Ba Cô kết tinh từ 3 tinh hoa tự nhiên của đất trời Cam Ranh.
                     </p>
                     <!-- Nút bấm điều hướng Slide (Chỉ cần thiết trên Mobile khi vuốt slide) -->
@@ -671,13 +671,13 @@
                 </div>
             </div>
 
-            <!-- 3 Trụ Cột Dạng Slide (Snap-Start mượt mà, căn lề chuẩn 100% không lệch lề) -->
-            <div id="pillarsSlider" onscroll="updatePillarDots()" class="flex overflow-x-auto snap-x snap-mandatory scroll-pl-4 gap-3.5 sm:gap-6 pb-3 pt-1 -mx-4 px-4 no-scrollbar md:grid md:grid-cols-3 md:mx-0 md:px-0 md:pb-0 scroll-smooth">
+            <!-- 3 Trụ Cột Dạng Slide (Mobile giữ nguyên carousel; Desktop dạng editorial full-bleed mềm mại) -->
+            <div id="pillarsSlider" onscroll="updatePillarDots()" class="flex overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-pl-4 gap-3.5 sm:gap-6 md:gap-7 lg:gap-8 pb-3 pt-1 -mx-4 px-4 no-scrollbar md:grid md:grid-cols-3 md:mx-0 md:px-0 md:pb-0 md:pt-0 scroll-smooth">
                 <!-- Slide 1: Cá Cơm Than -->
-                <div class="pillar-card w-[76vw] max-w-[300px] md:w-auto shrink-0 md:shrink snap-start group bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-col justify-between border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-sky-300 transition duration-300">
+                <div class="pillar-card w-[76vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 md:shrink snap-start group bg-white rounded-2xl sm:rounded-3xl md:rounded-[28px] p-4 sm:p-6 md:p-0 md:overflow-hidden flex flex-col justify-between border border-slate-200/90 md:border-slate-200/75 shadow-sm md:shadow-[0_12px_36px_-14px_rgba(15,23,42,0.08)] hover:shadow-xl md:hover:shadow-[0_28px_56px_-16px_rgba(14,116,144,0.16)] md:hover:-translate-y-2 hover:border-sky-300 md:hover:border-sky-200 transition-all duration-500">
                     <div>
-                        <!-- Header badge -->
-                        <div class="flex items-center justify-between mb-3">
+                        <!-- Header badge (Mobile only; Desktop tích hợp tinh gọn trên ảnh) -->
+                        <div class="flex md:hidden items-center justify-between mb-3">
                             <span class="inline-flex items-center space-x-1.5 bg-sky-50 text-sky-800 text-[10px] sm:text-[11px] font-bold px-3 py-1 rounded-full border border-sky-200">
                                 <span>01</span>
                                 <span>•</span>
@@ -685,24 +685,33 @@
                             </span>
                             <span class="w-8 h-8 rounded-full bg-sky-100 text-sky-800 flex items-center justify-center text-xs font-display font-bold border border-sky-200">Ⅰ</span>
                         </div>
-                        <!-- Ảnh chuẩn tỉ lệ đồng nhất -->
-                        <div class="h-36 sm:h-52 w-full rounded-xl sm:rounded-2xl overflow-hidden mb-3.5 relative bg-slate-100 border border-slate-200/60">
+                        <!-- Ảnh chuẩn tỉ lệ đồng nhất (Full-bleed trên Desktop) -->
+                        <div class="h-36 sm:h-52 md:h-60 lg:h-[260px] w-full rounded-xl sm:rounded-2xl md:rounded-none overflow-hidden mb-3.5 md:mb-0 relative bg-slate-100 border border-slate-200/60 md:border-0">
                             <img loading="lazy" decoding="async" id="pillar1Img" src="./pictrure/1.jpg" alt="Cá Cơm Than Cam Ranh" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700 ease-out">
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/30 to-transparent"></div>
-                            <span class="absolute bottom-2.5 left-2.5 bg-white/95 backdrop-blur-md text-sky-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-sky-200/80 shadow-sm">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/30 md:from-slate-950/60 md:via-slate-900/10 to-transparent"></div>
+                            <span class="md:hidden absolute bottom-2.5 left-2.5 bg-white/95 backdrop-blur-md text-sky-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-sky-200/80 shadow-sm">
                                 🐟 Đánh bắt rạng đông
+                            </span>
+                            <span class="hidden md:inline-flex items-center gap-1.5 absolute bottom-4 left-6 bg-white/90 backdrop-blur-md text-slate-900 text-[11px] font-semibold tracking-wide px-3.5 py-1 rounded-full shadow-sm border border-white/60">
+                                <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+                                <span>Biển Cam Ranh</span>
+                            </span>
+                            <span class="hidden md:flex absolute top-4 right-5 w-9 h-9 rounded-full bg-slate-950/35 backdrop-blur-md text-white/95 border border-white/25 items-center justify-center text-xs font-display font-semibold tracking-wider">
+                                01
                             </span>
                         </div>
                         <!-- Tiêu đề và mô tả -->
-                        <h3 id="pillar1Title" class="font-display font-bold text-lg sm:text-xl text-slate-900 group-hover:text-sky-700 transition">
-                            Cá Cơm Than Tươi
-                        </h3>
-                        <p id="pillar1Desc" class="text-slate-600 text-xs sm:text-sm leading-relaxed mt-1.5 font-normal">
-                            Đánh bắt rạng đông, chọn lọc từng mẻ cá cơm than béo múp, óng ánh tươi xanh và ướp muối ngay trên tàu để bảo toàn độ đạm nguyên bản.
-                        </p>
+                        <div class="md:px-7 md:pt-6 md:pb-5">
+                            <h3 id="pillar1Title" class="font-display font-bold text-lg sm:text-xl md:text-[22px] md:leading-snug text-slate-900 group-hover:text-sky-700 transition">
+                                Cá Cơm Than Tươi
+                            </h3>
+                            <p id="pillar1Desc" class="text-slate-600 text-xs sm:text-sm md:text-[14.5px] leading-relaxed md:leading-[1.7] mt-1.5 md:mt-2.5 font-normal">
+                                Đánh bắt rạng đông, chọn lọc từng mẻ cá cơm than béo múp, óng ánh tươi xanh và ướp muối ngay trên tàu để bảo toàn độ đạm nguyên bản.
+                            </p>
+                        </div>
                     </div>
                     <!-- Chip đặc quyền phong cách Hero Ribbon -->
-                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-sky-700 font-semibold">
+                    <div class="mt-4 pt-3 md:mt-0 md:px-7 md:pt-4 md:pb-6 border-t border-slate-100 flex items-center justify-between text-[11px] md:text-xs text-sky-700 font-semibold">
                         <span class="flex items-center space-x-1.5">
                             <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
                             <span>Ướp muối boong tàu</span>
@@ -712,10 +721,10 @@
                 </div>
 
                 <!-- Slide 2: Muối Hạt Tinh Khiết -->
-                <div class="pillar-card w-[76vw] max-w-[300px] md:w-auto shrink-0 md:shrink snap-start group bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-col justify-between border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-amber-300 transition duration-300">
+                <div class="pillar-card w-[76vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 md:shrink snap-start group bg-white rounded-2xl sm:rounded-3xl md:rounded-[28px] p-4 sm:p-6 md:p-0 md:overflow-hidden flex flex-col justify-between border border-slate-200/90 md:border-slate-200/75 shadow-sm md:shadow-[0_12px_36px_-14px_rgba(15,23,42,0.08)] hover:shadow-xl md:hover:shadow-[0_28px_56px_-16px_rgba(217,119,6,0.16)] md:hover:-translate-y-2 hover:border-amber-300 md:hover:border-amber-200 transition-all duration-500">
                     <div>
-                        <!-- Header badge -->
-                        <div class="flex items-center justify-between mb-3">
+                        <!-- Header badge (Mobile only) -->
+                        <div class="flex md:hidden items-center justify-between mb-3">
                             <span class="inline-flex items-center space-x-1.5 bg-amber-50 text-amber-800 text-[10px] sm:text-[11px] font-bold px-3 py-1 rounded-full border border-amber-200">
                                 <span>02</span>
                                 <span>•</span>
@@ -723,24 +732,33 @@
                             </span>
                             <span class="w-8 h-8 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-display font-bold border border-amber-200">Ⅱ</span>
                         </div>
-                        <!-- Ảnh chuẩn tỉ lệ đồng nhất -->
-                        <div class="h-36 sm:h-52 w-full rounded-xl sm:rounded-2xl overflow-hidden mb-3.5 relative bg-slate-100 border border-slate-200/60">
+                        <!-- Ảnh chuẩn tỉ lệ đồng nhất (Full-bleed trên Desktop) -->
+                        <div class="h-36 sm:h-52 md:h-60 lg:h-[260px] w-full rounded-xl sm:rounded-2xl md:rounded-none overflow-hidden mb-3.5 md:mb-0 relative bg-slate-100 border border-slate-200/60 md:border-0">
                             <img loading="lazy" decoding="async" id="pillar2Img" src="./pictrure/pillar_salt.jpg" alt="Muối Biển Tinh Khiết" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700 ease-out">
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/30 to-transparent"></div>
-                            <span class="absolute bottom-2.5 left-2.5 bg-white/95 backdrop-blur-md text-amber-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-amber-200/80 shadow-sm">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/30 md:from-slate-950/60 md:via-slate-900/10 to-transparent"></div>
+                            <span class="md:hidden absolute bottom-2.5 left-2.5 bg-white/95 backdrop-blur-md text-amber-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-amber-200/80 shadow-sm">
                                 🧂 Muối tinh xả chát
+                            </span>
+                            <span class="hidden md:inline-flex items-center gap-1.5 absolute bottom-4 left-6 bg-white/90 backdrop-blur-md text-slate-900 text-[11px] font-semibold tracking-wide px-3.5 py-1 rounded-full shadow-sm border border-white/60">
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                <span>Tỉ Lệ Vàng 3:1</span>
+                            </span>
+                            <span class="hidden md:flex absolute top-4 right-5 w-9 h-9 rounded-full bg-slate-950/35 backdrop-blur-md text-white/95 border border-white/25 items-center justify-center text-xs font-display font-semibold tracking-wider">
+                                02
                             </span>
                         </div>
                         <!-- Tiêu đề và mô tả -->
-                        <h3 id="pillar2Title" class="font-display font-bold text-lg sm:text-xl text-slate-900 group-hover:text-amber-700 transition">
-                            Muối Hạt Trắng Tinh
-                        </h3>
-                        <p id="pillar2Desc" class="text-slate-600 text-xs sm:text-sm leading-relaxed mt-1.5 font-normal">
-                            Hạt muối tinh kết tinh từ nắng gắt miền Trung, lưu kho 12 tháng để xả hết vị chát gắt, giúp nước mắm có vị mặn đằm thắm dịu êm.
-                        </p>
+                        <div class="md:px-7 md:pt-6 md:pb-5">
+                            <h3 id="pillar2Title" class="font-display font-bold text-lg sm:text-xl md:text-[22px] md:leading-snug text-slate-900 group-hover:text-amber-700 transition">
+                                Muối Hạt Trắng Tinh
+                            </h3>
+                            <p id="pillar2Desc" class="text-slate-600 text-xs sm:text-sm md:text-[14.5px] leading-relaxed md:leading-[1.7] mt-1.5 md:mt-2.5 font-normal">
+                                Hạt muối tinh kết tinh từ nắng gắt miền Trung, lưu kho 12 tháng để xả hết vị chát gắt, giúp nước mắm có vị mặn đằm thắm dịu êm.
+                            </p>
+                        </div>
                     </div>
                     <!-- Chip đặc quyền phong cách Hero Ribbon -->
-                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-amber-700 font-semibold">
+                    <div class="mt-4 pt-3 md:mt-0 md:px-7 md:pt-4 md:pb-6 border-t border-slate-100 flex items-center justify-between text-[11px] md:text-xs text-amber-700 font-semibold">
                         <span class="flex items-center space-x-1.5">
                             <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
                             <span>3 Cá : 1 Muối biển</span>
@@ -750,10 +768,10 @@
                 </div>
 
                 <!-- Slide 3: Thùng Gỗ Bời Lời -->
-                <div class="pillar-card w-[76vw] max-w-[300px] md:w-auto shrink-0 md:shrink snap-start group bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 flex flex-col justify-between border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-emerald-300 transition duration-300">
+                <div class="pillar-card w-[76vw] max-w-[300px] md:w-auto md:max-w-none shrink-0 md:shrink snap-start group bg-white rounded-2xl sm:rounded-3xl md:rounded-[28px] p-4 sm:p-6 md:p-0 md:overflow-hidden flex flex-col justify-between border border-slate-200/90 md:border-slate-200/75 shadow-sm md:shadow-[0_12px_36px_-14px_rgba(15,23,42,0.08)] hover:shadow-xl md:hover:shadow-[0_28px_56px_-16px_rgba(5,150,105,0.16)] md:hover:-translate-y-2 hover:border-emerald-300 md:hover:border-emerald-200 transition-all duration-500">
                     <div>
-                        <!-- Header badge -->
-                        <div class="flex items-center justify-between mb-3">
+                        <!-- Header badge (Mobile only) -->
+                        <div class="flex md:hidden items-center justify-between mb-3">
                             <span class="inline-flex items-center space-x-1.5 bg-emerald-50 text-emerald-800 text-[10px] sm:text-[11px] font-bold px-3 py-1 rounded-full border border-emerald-200">
                                 <span>03</span>
                                 <span>•</span>
@@ -761,24 +779,33 @@
                             </span>
                             <span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-display font-bold border border-emerald-200">Ⅲ</span>
                         </div>
-                        <!-- Ảnh chuẩn tỉ lệ đồng nhất -->
-                        <div class="h-36 sm:h-52 w-full rounded-xl sm:rounded-2xl overflow-hidden mb-3.5 relative bg-slate-100 border border-slate-200/60">
+                        <!-- Ảnh chuẩn tỉ lệ đồng nhất (Full-bleed trên Desktop) -->
+                        <div class="h-36 sm:h-52 md:h-60 lg:h-[260px] w-full rounded-xl sm:rounded-2xl md:rounded-none overflow-hidden mb-3.5 md:mb-0 relative bg-slate-100 border border-slate-200/60 md:border-0">
                             <img loading="lazy" decoding="async" id="pillar3Img" src="./pictrure/pillar_barrel.jpg" alt="Ủ Thùng Gỗ Bời Lời" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700 ease-out">
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/30 to-transparent"></div>
-                            <span class="absolute bottom-2.5 left-2.5 bg-white/95 backdrop-blur-md text-emerald-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-emerald-200/80 shadow-sm">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/30 md:from-slate-950/60 md:via-slate-900/10 to-transparent"></div>
+                            <span class="md:hidden absolute bottom-2.5 left-2.5 bg-white/95 backdrop-blur-md text-emerald-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-emerald-200/80 shadow-sm">
                                 🪵 Gỗ bời lời phơi nắng
+                            </span>
+                            <span class="hidden md:inline-flex items-center gap-1.5 absolute bottom-4 left-6 bg-white/90 backdrop-blur-md text-slate-900 text-[11px] font-semibold tracking-wide px-3.5 py-1 rounded-full shadow-sm border border-white/60">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                <span>Gia Truyền Lâu Đời</span>
+                            </span>
+                            <span class="hidden md:flex absolute top-4 right-5 w-9 h-9 rounded-full bg-slate-950/35 backdrop-blur-md text-white/95 border border-white/25 items-center justify-center text-xs font-display font-semibold tracking-wider">
+                                03
                             </span>
                         </div>
                         <!-- Tiêu đề và mô tả -->
-                        <h3 id="pillar3Title" class="font-display font-bold text-lg sm:text-xl text-slate-900 group-hover:text-emerald-700 transition">
-                            Ủ Nắng 12 Tháng
-                        </h3>
-                        <p id="pillar3Desc" class="text-slate-600 text-xs sm:text-sm leading-relaxed mt-1.5 font-normal">
-                            Gỗ bời lời giữ nhiệt hoàn hảo, kích thích men vi sinh tự nhiên hoạt động suốt 365 ngày dưới nắng ấm để chắt ra những giọt mắm nhĩ vàng óng.
-                        </p>
+                        <div class="md:px-7 md:pt-6 md:pb-5">
+                            <h3 id="pillar3Title" class="font-display font-bold text-lg sm:text-xl md:text-[22px] md:leading-snug text-slate-900 group-hover:text-emerald-700 transition">
+                                Ủ Nắng 12 Tháng
+                            </h3>
+                            <p id="pillar3Desc" class="text-slate-600 text-xs sm:text-sm md:text-[14.5px] leading-relaxed md:leading-[1.7] mt-1.5 md:mt-2.5 font-normal">
+                                Gỗ bời lời giữ nhiệt hoàn hảo, kích thích men vi sinh tự nhiên hoạt động suốt 365 ngày dưới nắng ấm để chắt ra những giọt mắm nhĩ vàng óng.
+                            </p>
+                        </div>
                     </div>
                     <!-- Chip đặc quyền phong cách Hero Ribbon -->
-                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-emerald-700 font-semibold">
+                    <div class="mt-4 pt-3 md:mt-0 md:px-7 md:pt-4 md:pb-6 border-t border-slate-100 flex items-center justify-between text-[11px] md:text-xs text-emerald-700 font-semibold">
                         <span class="flex items-center space-x-1.5">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                             <span>Men vi sinh tự nhiên</span>
