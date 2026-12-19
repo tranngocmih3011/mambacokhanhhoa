@@ -589,11 +589,11 @@
                 </div>
 
                 <!-- Đánh giá thực tế từ khách hàng -->
-                <div class="pt-0.5 flex items-center justify-center md:justify-start space-x-2 text-[10px] xs:text-[11px] sm:text-xs text-slate-600">
-                    <div class="flex text-amber-500 text-xs sm:text-sm tracking-tight">★★★★★</div>
-                    <span class="font-bold text-slate-900">4.9/5</span>
+                <div id="heroTrustBar" class="pt-0.5 flex items-center justify-center md:justify-start space-x-2 text-[10px] xs:text-[11px] sm:text-xs text-slate-600">
+                    <div id="heroStarsEl" class="flex text-amber-500 text-xs sm:text-sm tracking-tight">★★★★★</div>
+                    <span id="heroRatingScoreEl" class="font-bold text-slate-900">4.9/5</span>
                     <span class="text-slate-300">•</span>
-                    <span>1.200+ gia đình tin dùng</span>
+                    <span id="heroTrustTextEl">1.200+ gia đình tin dùng</span>
                 </div>
             </div>
         </div>
@@ -3681,6 +3681,7 @@
                 // Banner Đầu Trang
                 'heroMainTitle', 'heroSubTitle', 'heroDesc', 'heroBgImg', 'heroProductImg',
                 'heroCta1', 'heroCta2',
+                'heroShowTrustBar', 'heroStars', 'heroRatingScore', 'heroTrustText',
 
                 // Brand & Liên hệ
                 'brandName', 'brandSlogan', 'brandPhone', 'brandAddress', 'brandEmail',
@@ -4551,6 +4552,23 @@
                 if (c.heroCta2) {
                     const el = document.getElementById('heroCtaText2');
                     if (el) el.textContent = String(c.heroCta2).replace(/\s*↓$/, '');
+                }
+                // 1.6 Thanh đánh giá sao & số gia đình tin dùng
+                const trustBarEl = document.getElementById('heroTrustBar');
+                if (trustBarEl) {
+                    trustBarEl.classList.toggle('hidden', c.heroShowTrustBar === 'false');
+                }
+                if (c.heroStars) {
+                    const el = document.getElementById('heroStarsEl');
+                    if (el) el.textContent = c.heroStars;
+                }
+                if (c.heroRatingScore) {
+                    const el = document.getElementById('heroRatingScoreEl');
+                    if (el) el.textContent = c.heroRatingScore;
+                }
+                if (c.heroTrustText) {
+                    const el = document.getElementById('heroTrustTextEl');
+                    if (el) el.textContent = c.heroTrustText;
                 }
 
                 // ================= 2. THƯƠNG HIỆU & LIÊN HỆ (FOOTER) =================

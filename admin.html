@@ -252,7 +252,7 @@
         }
     </style>
     <!-- Precompiled Tailwind CSS (đặt sau <style> để giữ đúng thứ tự ưu tiên) -->
-    <link rel="stylesheet" href="./assets/admin.css?v=20261205b">
+    <link rel="stylesheet" href="./assets/admin.css?v=20261219a">
 </head>
 <body class="bg-[#f5f7fb] text-[#1a1f36] antialiased min-h-screen flex flex-col pb-safe-bottom">
 
@@ -849,337 +849,436 @@
             </section>
 
             <!-- ================= TAB 4: QUẢN LÝ NỘI DUNG WEBSITE ================= -->
-            <section id="tab-content" class="hidden space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center space-x-2.5">
-                        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1c1c1e]">Nội Dung Web</h1>
+            <section id="tab-content" class="hidden space-y-6 max-w-5xl mx-auto pb-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1c1c1e]">Nội Dung Website</h1>
+                        <p class="text-xs sm:text-sm text-[#8E8E93] mt-0.5">Chỉnh sửa chữ, hình ảnh và thông tin hiển thị trên trang chủ.</p>
                     </div>
-                    <div class="flex items-center space-x-1.5">
-                        <button type="button" onclick="saveSiteContentFromAdmin()" class="bg-[#007AFF] hover:bg-[#0066D6] text-white font-semibold text-xs px-3.5 py-1.5 rounded-lg transition ios-press">
-                            Lưu thay đổi
+                    <div class="flex items-center space-x-2 shrink-0">
+                        <button type="button" onclick="saveSiteContentFromAdmin()" class="bg-[#007AFF] hover:bg-[#0066D6] text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xs transition ios-press">
+                            💾 Lưu thay đổi
                         </button>
                     </div>
                 </div>
 
-                <!-- Segmented Control chọn mục nội dung (Ưu tiên Banner và Header lên đầu) -->
-                <div class="ios-segmented grid grid-cols-5 gap-1 sticky top-12 sm:top-14 md:top-14 z-20">
-                    <button type="button" onclick="switchCmsFolder('hero')" id="cmsFolderBtn-hero" class="cms-folder-btn active py-2 px-1 sm:px-2 rounded-lg text-xs font-semibold transition text-center ios-press">
+                <!-- Segmented Control chọn mục nội dung -->
+                <div class="ios-segmented grid grid-cols-5 gap-1.5 p-1.5 sticky top-12 sm:top-14 md:top-14 z-20 rounded-2xl">
+                    <button type="button" onclick="switchCmsFolder('hero')" id="cmsFolderBtn-hero" class="cms-folder-btn active py-2.5 px-1.5 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-center ios-press">
                         Banner
                     </button>
-                    <button type="button" onclick="switchCmsFolder('header')" id="cmsFolderBtn-header" class="cms-folder-btn py-2 px-1 sm:px-2 rounded-lg text-xs font-semibold transition text-center ios-press">
+                    <button type="button" onclick="switchCmsFolder('header')" id="cmsFolderBtn-header" class="cms-folder-btn py-2.5 px-1.5 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-center ios-press">
                         Header
                     </button>
-                    <button type="button" onclick="switchCmsFolder('brand')" id="cmsFolderBtn-brand" class="cms-folder-btn py-2 px-1 sm:px-2 rounded-lg text-xs font-semibold transition text-center ios-press">
+                    <button type="button" onclick="switchCmsFolder('brand')" id="cmsFolderBtn-brand" class="cms-folder-btn py-2.5 px-1.5 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-center ios-press">
                         Liên hệ
                     </button>
-                    <button type="button" onclick="switchCmsFolder('pillars')" id="cmsFolderBtn-pillars" class="cms-folder-btn py-2 px-1 sm:px-2 rounded-lg text-xs font-semibold transition text-center ios-press">
+                    <button type="button" onclick="switchCmsFolder('pillars')" id="cmsFolderBtn-pillars" class="cms-folder-btn py-2.5 px-1.5 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-center ios-press">
                         Trụ cột
                     </button>
-                    <button type="button" onclick="switchCmsFolder('recipes')" id="cmsFolderBtn-recipes" class="cms-folder-btn py-2 px-1 sm:px-2 rounded-lg text-xs font-semibold transition text-center ios-press">
+                    <button type="button" onclick="switchCmsFolder('recipes')" id="cmsFolderBtn-recipes" class="cms-folder-btn py-2.5 px-1.5 sm:px-3 rounded-xl text-xs sm:text-sm font-semibold transition text-center ios-press">
                         Ẩm thực
                     </button>
                 </div>
 
-                <form id="cmsForm" onsubmit="event.preventDefault(); saveSiteContentFromAdmin();" class="space-y-3">
-                    <!-- THƯ MỤC 1: HERO BANNER ĐẦU TRANG (ĐẦY ĐỦ TÙY CHỈNH THEO YÊU CẦU) -->
-                    <div id="cmsFolderPanel-hero" class="ios-card p-4 space-y-4">
-                        <div class="border-b border-black/[0.06] pb-3">
-                            <h3 class="text-xs font-bold text-[#1c1c1e] uppercase tracking-wider flex items-center space-x-1.5">
+                <form id="cmsForm" onsubmit="event.preventDefault(); saveSiteContentFromAdmin();" class="space-y-6">
+                    <!-- THƯ MỤC 1: HERO BANNER ĐẦU TRANG -->
+                    <div id="cmsFolderPanel-hero" class="ios-card p-5 sm:p-7 space-y-6">
+                        <div class="border-b border-black/[0.06] pb-4">
+                            <h3 class="text-sm font-bold text-[#1c1c1e] flex items-center space-x-2">
                                 <span>🌊</span>
                                 <span>Banner Đầu Trang (Hero Banner)</span>
                             </h3>
-                            <p class="text-[11px] text-[#8E8E93] mt-0.5">Tùy biến toàn bộ nội dung, ảnh chai nước mắm, cam kết và thông số nổi bật trên banner.</p>
+                            <p class="text-xs text-[#8E8E93] mt-1">Tùy biến tiêu đề, mô tả, ảnh nổi bật, nút bấm và dòng đánh giá sao trên đầu trang.</p>
                         </div>
 
-                        <!-- Tiêu đề Hero -->
-                        <div class="space-y-3">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Nhóm 1: Tiêu đề & Mô tả -->
+                        <div class="bg-slate-50/75 border border-slate-200/70 rounded-2xl p-4 sm:p-5 space-y-4">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Nội dung chữ Banner</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label class="block text-xs font-medium text-[#8E8E93] mb-1">Tiêu đề chính dòng 1</label>
-                                    <input type="text" id="cms_heroMainTitle" placeholder="Giọt Ngọc Biển Khơi" class="w-full px-3 py-2 rounded-xl bg-[#767680]/[0.08] border-0 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none font-bold">
+                                    <label for="cms_heroMainTitle" class="block text-xs font-semibold text-slate-700 mb-1.5">Tiêu đề chính (Dòng 1)</label>
+                                    <input type="text" id="cms_heroMainTitle" placeholder="Giọt Ngọc Biển Khơi" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm focus:ring-2 focus:ring-[#007AFF] focus:border-transparent focus:outline-none font-bold">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-medium text-[#8E8E93] mb-1">Tiêu đề phụ ánh vàng dòng 2</label>
-                                    <input type="text" id="cms_heroSubTitle" placeholder="Nước Mắm Nhĩ Thượng Hạng" class="w-full px-3 py-2 rounded-xl bg-[#767680]/[0.08] border-0 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none font-bold text-amber-600">
+                                    <label for="cms_heroSubTitle" class="block text-xs font-semibold text-slate-700 mb-1.5">Tiêu đề phụ ánh vàng (Dòng 2)</label>
+                                    <input type="text" id="cms_heroSubTitle" placeholder="Nước Mắm Nhĩ Thượng Hạng" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm focus:ring-2 focus:ring-[#007AFF] focus:border-transparent focus:outline-none font-bold text-amber-600">
                                 </div>
                             </div>
 
                             <div>
-                                <label class="block text-xs font-medium text-[#8E8E93] mb-1">Đoạn mô tả ngắn banner</label>
-                                <textarea id="cms_heroDesc" rows="2" class="w-full px-3 py-2 rounded-xl bg-[#767680]/[0.08] border-0 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
+                                <label for="cms_heroDesc" class="block text-xs font-semibold text-slate-700 mb-1.5">Đoạn mô tả ngắn</label>
+                                <textarea id="cms_heroDesc" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm leading-relaxed focus:ring-2 focus:ring-[#007AFF] focus:border-transparent focus:outline-none"></textarea>
                             </div>
                         </div>
 
-                        <!-- Khối hình ảnh Banner: Ảnh nền & Ảnh chai mắm packshot -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                            <div class="bg-[#F2F2F7]/70 p-3 rounded-xl space-y-2">
+                        <!-- Nhóm 2: Hình ảnh Banner -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                            <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-3">
                                 <div class="flex items-center justify-between gap-2">
-                                    <label for="cms_heroBgImg" class="block text-xs font-semibold text-[#1c1c1e]">Ảnh nền biển đảo Cam Ranh</label>
-                                    <button type="button" onclick="setPresetCmsImage('heroBgImg', './pictrure/banner_khanhhoa.webp')" class="bg-white border border-black/[0.1] text-[#8E8E93] hover:text-[#1c1c1e] text-[11px] font-medium px-2 py-0.5 rounded-lg transition ios-press shrink-0" title="Khôi phục ảnh gốc">
+                                    <label for="cms_heroBgImg" class="block text-xs font-semibold text-slate-800">Ảnh nền biển đảo Cam Ranh</label>
+                                    <button type="button" onclick="setPresetCmsImage('heroBgImg', './pictrure/banner_khanhhoa.webp')" class="bg-white border border-slate-200 text-slate-600 hover:text-[#1c1c1e] text-xs font-medium px-2.5 py-1 rounded-lg transition ios-press shrink-0">
                                         Ảnh gốc
                                     </button>
                                 </div>
-                                <div class="flex items-center space-x-3">
-                                    <img id="preview_cms_heroBgImg" src="./pictrure/banner_khanhhoa.webp" alt="Preview" class="w-16 h-14 rounded-lg object-cover border border-black/[0.08] shrink-0">
-                                    <div class="flex-1 space-y-1">
-                                        <input type="text" id="cms_heroBgImg" oninput="updateCmsPreviewFromInput('heroBgImg')" placeholder="Dán link ảnh gốc (Google Drive, URL trực tiếp)..." class="w-full px-2.5 py-2 rounded-lg bg-white border border-black/[0.08] text-[11px] text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
-                                        <p class="text-[10px] text-[#8E8E93]">Hỗ trợ link Google Drive công khai, giữ nguyên độ nét gốc.</p>
+                                <div class="flex items-center space-x-3.5">
+                                    <img id="preview_cms_heroBgImg" src="./pictrure/banner_khanhhoa.webp" alt="Preview" class="w-16 h-16 rounded-xl object-cover border border-black/[0.08] shrink-0 bg-white">
+                                    <div class="flex-1 space-y-1.5">
+                                        <input type="text" id="cms_heroBgImg" oninput="updateCmsPreviewFromInput('heroBgImg')" placeholder="Dán link ảnh gốc (Google Drive, URL)..." class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
+                                        <p class="text-[11px] text-[#8E8E93]">Hỗ trợ link Google Drive công khai, giữ nguyên độ nét gốc.</p>
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="bg-[#F2F2F7]/70 p-3 rounded-xl space-y-2">
+                            <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-3">
                                 <div class="flex items-center justify-between gap-2">
-                                    <label for="cms_heroProductImg" class="block text-xs font-semibold text-[#1c1c1e]">Ảnh chai mắm & chén mắm tách nền</label>
-                                    <button type="button" onclick="setPresetCmsImage('heroProductImg', './pictrure/hero_bottle_dish.webp')" class="bg-white border border-black/[0.1] text-[#8E8E93] hover:text-[#1c1c1e] text-[11px] font-medium px-2 py-0.5 rounded-lg transition ios-press shrink-0" title="Khôi phục ảnh gốc">
+                                    <label for="cms_heroProductImg" class="block text-xs font-semibold text-slate-800">Ảnh chai mắm & chén mắm tách nền</label>
+                                    <button type="button" onclick="setPresetCmsImage('heroProductImg', './pictrure/hero_bottle_dish.webp')" class="bg-white border border-slate-200 text-slate-600 hover:text-[#1c1c1e] text-xs font-medium px-2.5 py-1 rounded-lg transition ios-press shrink-0">
                                         Ảnh gốc
                                     </button>
                                 </div>
-                                <div class="flex items-center space-x-3">
-                                    <img id="preview_cms_heroProductImg" src="./pictrure/hero_bottle_dish.webp" alt="Preview" class="w-16 h-14 rounded-lg object-contain bg-slate-900/10 p-1 border border-black/[0.08] shrink-0">
-                                    <div class="flex-1 space-y-1">
-                                        <input type="text" id="cms_heroProductImg" oninput="updateCmsPreviewFromInput('heroProductImg')" placeholder="Dán link ảnh tách nền (Google Drive, URL trực tiếp)..." class="w-full px-2.5 py-2 rounded-lg bg-white border border-black/[0.08] text-[11px] text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
-                                        <p class="text-[10px] text-[#8E8E93]">Hỗ trợ link Google Drive công khai, giữ nguyên nền trong suốt.</p>
+                                <div class="flex items-center space-x-3.5">
+                                    <img id="preview_cms_heroProductImg" src="./pictrure/hero_bottle_dish.webp" alt="Preview" class="w-16 h-16 rounded-xl object-contain bg-slate-900/10 p-1 border border-black/[0.08] shrink-0">
+                                    <div class="flex-1 space-y-1.5">
+                                        <input type="text" id="cms_heroProductImg" oninput="updateCmsPreviewFromInput('heroProductImg')" placeholder="Dán link ảnh tách nền (Google Drive, URL)..." class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
+                                        <p class="text-[11px] text-[#8E8E93]">Hỗ trợ link Google Drive công khai, giữ nguyên nền trong suốt.</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- 3. Nút bấm CTA Banner -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                            <div>
-                                <label class="block text-xs font-medium text-[#8E8E93] mb-1">Chữ nút mua hàng chính</label>
-                                <input type="text" id="cms_heroCta1" placeholder="Đặt Mua Ngay" class="w-full px-3 py-2 rounded-xl bg-[#767680]/[0.08] border-0 text-xs sm:text-sm font-semibold">
+                        <!-- Nhóm 3: Nút bấm CTA & Dòng Đánh Giá Sao -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+                            <div class="bg-slate-50/75 border border-slate-200/70 rounded-2xl p-4 sm:p-5 space-y-4">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Nút kêu gọi hành động</h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                    <div>
+                                        <label for="cms_heroCta1" class="block text-xs font-semibold text-slate-700 mb-1.5">Nút mua hàng chính</label>
+                                        <input type="text" id="cms_heroCta1" placeholder="Đặt Mua Ngay" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label for="cms_heroCta2" class="block text-xs font-semibold text-slate-700 mb-1.5">Nút khám phá phụ</label>
+                                        <input type="text" id="cms_heroCta2" placeholder="Khám Phá" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                    </div>
+                                </div>
                             </div>
-                            <div>
-                                <label class="block text-xs font-medium text-[#8E8E93] mb-1">Chữ nút khám phá phụ</label>
-                                <input type="text" id="cms_heroCta2" placeholder="Khám Phá" class="w-full px-3 py-2 rounded-xl bg-[#767680]/[0.08] border-0 text-xs sm:text-sm font-semibold">
+
+                            <div class="bg-amber-50/60 border border-amber-200/80 rounded-2xl p-4 sm:p-5 space-y-4">
+                                <div class="flex items-center justify-between gap-2">
+                                    <h4 class="text-xs font-bold uppercase tracking-wider text-amber-800">⭐ Đánh giá sao & Gia đình tin dùng</h4>
+                                    <select id="cms_heroShowTrustBar" class="px-2.5 py-1 rounded-lg bg-white border border-amber-200 text-xs font-semibold text-slate-700 focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                        <option value="true">Đang hiện</option>
+                                        <option value="false">Ẩn đi</option>
+                                    </select>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <div>
+                                        <label for="cms_heroStars" class="block text-xs font-semibold text-slate-700 mb-1.5">Số sao</label>
+                                        <select id="cms_heroStars" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold text-amber-500 focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                            <option value="★★★★★">★★★★★ (5 sao)</option>
+                                            <option value="★★★★☆">★★★★☆ (4 sao)</option>
+                                            <option value="★★★☆☆">★★★☆☆ (3 sao)</option>
+                                            <option value="★★☆☆☆">★★☆☆☆ (2 sao)</option>
+                                            <option value="★☆☆☆☆">★☆☆☆☆ (1 sao)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="cms_heroRatingScore" class="block text-xs font-semibold text-slate-700 mb-1.5">Điểm đánh giá</label>
+                                        <input type="text" id="cms_heroRatingScore" placeholder="4.9/5" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm font-bold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                    </div>
+                                    <div>
+                                        <label for="cms_heroTrustText" class="block text-xs font-semibold text-slate-700 mb-1.5">Dòng tin dùng</label>
+                                        <input type="text" id="cms_heroTrustText" placeholder="1.200+ gia đình tin dùng" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- THƯ MỤC 2: HEADER & THANH ĐIỀU HƯỚNG (GỌN GÀNG, KHÔNG TRÙNG LẶP) -->
-                    <div id="cmsFolderPanel-header" class="hidden ios-card p-4 space-y-4">
-                        <div class="border-b border-black/[0.06] pb-3">
-                            <h3 class="text-xs font-bold text-[#1c1c1e] uppercase tracking-wider flex items-center space-x-1.5">
+                    <!-- THƯ MỤC 2: HEADER & THANH ĐIỀU HƯỚNG -->
+                    <div id="cmsFolderPanel-header" class="hidden ios-card p-5 sm:p-7 space-y-6">
+                        <div class="border-b border-black/[0.06] pb-4">
+                            <h3 class="text-sm font-bold text-[#1c1c1e] flex items-center space-x-2">
                                 <span>🏷️</span>
                                 <span>Logo & Menu Header</span>
                             </h3>
-                            <p class="text-[11px] text-[#8E8E93] mt-0.5">Tùy biến logo thương hiệu, tên hiển thị và 8 nút menu trên thanh điều hướng đầu trang.</p>
+                            <p class="text-xs text-[#8E8E93] mt-1">Tùy biến logo thương hiệu, tên hiển thị và 8 nút menu trên thanh điều hướng đầu trang.</p>
                         </div>
 
                         <!-- Khối ảnh Logo -->
-                        <div class="bg-[#F2F2F7]/70 p-3 rounded-xl space-y-2.5">
+                        <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-3">
                             <div class="flex items-center justify-between gap-2">
-                                <label for="cms_headerLogo" class="block text-xs font-semibold text-[#1c1c1e]">Ảnh Logo thương hiệu</label>
-                                <button type="button" onclick="setPresetCmsImage('headerLogo', './pictrure/logo.JPG')" class="bg-white border border-black/[0.1] text-[#8E8E93] hover:text-[#1c1c1e] text-[11px] font-medium py-0.5 px-2.5 rounded-lg transition ios-press shrink-0" title="Dùng logo gốc">
+                                <label for="cms_headerLogo" class="block text-xs font-semibold text-slate-800">Ảnh Logo thương hiệu</label>
+                                <button type="button" onclick="setPresetCmsImage('headerLogo', './pictrure/logo.JPG')" class="bg-white border border-slate-200 text-slate-600 hover:text-[#1c1c1e] text-xs font-medium py-1 px-2.5 rounded-lg transition ios-press shrink-0">
                                     Logo gốc
                                 </button>
                             </div>
-                            <div class="flex items-center space-x-3">
-                                <img id="preview_cms_headerLogo" src="./pictrure/logo.JPG" alt="Logo Preview" class="w-14 h-14 rounded-full object-cover border-2 border-sky-500/80 shadow-xs bg-white shrink-0">
-                                <div class="flex-1 space-y-1">
-                                    <input type="text" id="cms_headerLogo" oninput="updateCmsPreviewFromInput('headerLogo')" placeholder="Dán link ảnh logo gốc (Google Drive, URL trực tiếp)..." class="w-full px-2.5 py-2 rounded-lg bg-white border border-black/[0.08] text-[11px] text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
-                                    <p class="text-[10px] text-[#8E8E93]">Tự động đồng bộ toàn website, giữ nguyên chất lượng ảnh gốc.</p>
+                            <div class="flex items-center space-x-4">
+                                <img id="preview_cms_headerLogo" src="./pictrure/logo.JPG" alt="Logo Preview" class="w-16 h-16 rounded-full object-cover border-2 border-sky-500/80 shadow-xs bg-white shrink-0">
+                                <div class="flex-1 space-y-1.5">
+                                    <input type="text" id="cms_headerLogo" oninput="updateCmsPreviewFromInput('headerLogo')" placeholder="Dán link ảnh logo gốc (Google Drive, URL)..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
+                                    <p class="text-[11px] text-[#8E8E93]">Tự động đồng bộ toàn website, giữ nguyên chất lượng ảnh gốc.</p>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Tên thương hiệu & Slogan Header & Chữ nút Giỏ Hàng -->
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <div>
-                                <label class="block text-xs font-medium text-[#8E8E93] mb-1">Tên thương hiệu Header</label>
-                                <input type="text" id="cms_headerBrandName" placeholder="Ba Cô Khánh Hòa" class="w-full px-3 py-2 rounded-xl bg-[#767680]/[0.08] border-0 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none font-semibold">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium text-[#8E8E93] mb-1">Dòng chữ phụ / Slogan</label>
-                                <input type="text" id="cms_headerBrandSlogan" placeholder="Mắm Nhĩ Truyền Thống" class="w-full px-3 py-2 rounded-xl bg-[#767680]/[0.08] border-0 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium text-[#8E8E93] mb-1">Chữ nút Giỏ Hàng</label>
-                                <input type="text" id="cms_headerCartText" placeholder="Giỏ hàng" class="w-full px-3 py-2 rounded-xl bg-[#767680]/[0.08] border-0 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none font-semibold">
-                            </div>
-                        </div>
-
-                        <!-- 8 Mục Menu Điều Hướng (Desktop & Mobile) -->
-                        <div class="border-t border-black/[0.06] pt-3 space-y-2">
-                            <label class="block text-xs font-bold text-[#1c1c1e] flex items-center space-x-1.5">
-                                <span>🧭</span>
-                                <span>Tùy chỉnh tên 8 mục Menu điều hướng (Desktop & Mobile)</span>
-                            </label>
-                            <p class="text-[11px] text-[#8E8E93]">Thay đổi tên hiển thị các nút điều hướng trên thanh menu:</p>
-
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
-                                <div class="bg-[#F2F2F7]/70 p-2.5 rounded-xl space-y-1">
-                                    <span class="text-[10px] text-[#8E8E93] font-bold block">1. Mục #about</span>
-                                    <input type="text" id="cms_headerNav1" placeholder="Câu chuyện" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs font-medium">
+                        <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-4">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Thông tin thanh đầu trang</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label for="cms_headerBrandName" class="block text-xs font-semibold text-slate-700 mb-1.5">Tên thương hiệu Header</label>
+                                    <input type="text" id="cms_headerBrandName" placeholder="Ba Cô Khánh Hòa" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm focus:ring-2 focus:ring-[#007AFF] focus:outline-none font-semibold">
                                 </div>
-                                <div class="bg-[#F2F2F7]/70 p-2.5 rounded-xl space-y-1">
-                                    <span class="text-[10px] text-[#8E8E93] font-bold block">2. Mục #process</span>
-                                    <input type="text" id="cms_headerNav2" placeholder="Quy trình" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs font-medium">
+                                <div>
+                                    <label for="cms_headerBrandSlogan" class="block text-xs font-semibold text-slate-700 mb-1.5">Dòng chữ phụ / Slogan</label>
+                                    <input type="text" id="cms_headerBrandSlogan" placeholder="Mắm Nhĩ Truyền Thống" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
                                 </div>
-                                <div class="bg-[#F2F2F7]/70 p-2.5 rounded-xl space-y-1">
-                                    <span class="text-[10px] text-[#8E8E93] font-bold block">3. Mục #gallery</span>
-                                    <input type="text" id="cms_headerNav3" placeholder="Bộ sưu tập" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs font-medium">
-                                </div>
-                                <div class="bg-[#F2F2F7]/70 p-2.5 rounded-xl space-y-1">
-                                    <span class="text-[10px] text-[#8E8E93] font-bold block">4. Mục #products</span>
-                                    <input type="text" id="cms_headerNav4" placeholder="Sản phẩm" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs font-medium">
-                                </div>
-                                <div class="bg-[#F2F2F7]/70 p-2.5 rounded-xl space-y-1">
-                                    <span class="text-[10px] text-[#8E8E93] font-bold block">5. Mục #wholesale</span>
-                                    <input type="text" id="cms_headerNav5" placeholder="Mua sỉ & Đại lý" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs font-medium">
-                                </div>
-                                <div class="bg-[#F2F2F7]/70 p-2.5 rounded-xl space-y-1">
-                                    <span class="text-[10px] text-[#8E8E93] font-bold block">6. Mục #recipes</span>
-                                    <input type="text" id="cms_headerNav6" placeholder="Ẩm thực" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs font-medium">
-                                </div>
-                                <div class="bg-[#F2F2F7]/70 p-2.5 rounded-xl space-y-1">
-                                    <span class="text-[10px] text-[#8E8E93] font-bold block">7. Mục #reviews</span>
-                                    <input type="text" id="cms_headerNav7" placeholder="Đánh giá" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs font-medium">
-                                </div>
-                                <div class="bg-[#F2F2F7]/70 p-2.5 rounded-xl space-y-1">
-                                    <span class="text-[10px] text-[#8E8E93] font-bold block">8. Mục #faq</span>
-                                    <input type="text" id="cms_headerNav8" placeholder="Hỏi đáp" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs font-medium">
+                                <div>
+                                    <label for="cms_headerCartText" class="block text-xs font-semibold text-slate-700 mb-1.5">Chữ nút Giỏ Hàng</label>
+                                    <input type="text" id="cms_headerCartText" placeholder="Giỏ hàng" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm focus:ring-2 focus:ring-[#007AFF] focus:outline-none font-semibold">
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- THƯ MỤC 2: THƯƠNG HIỆU & LIÊN HỆ -->
-                    <div id="cmsFolderPanel-brand" class="hidden ios-card p-4 space-y-3.5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- 8 Mục Menu Điều Hướng -->
+                        <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-4">
                             <div>
-                                <label class="block text-xs font-medium text-[#8E8E93] mb-1">Tên thương hiệu (Footer)</label>
-                                <input type="text" id="cms_brandName" class="w-full px-3 py-2 rounded-xl bg-[#767680]/[0.08] border-0 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium text-[#8E8E93] mb-1">Mô tả ngắn / Slogan (Footer)</label>
-                                <input type="text" id="cms_brandSlogan" class="w-full px-3 py-2 rounded-xl bg-[#767680]/[0.08] border-0 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <div>
-                                <label class="block text-xs font-medium text-[#8E8E93] mb-1">Số Hotline / Zalo</label>
-                                <input type="tel" id="cms_brandPhone" class="w-full px-3 py-2 rounded-xl bg-[#767680]/[0.08] border-0 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none font-semibold">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium text-[#8E8E93] mb-1">Địa chỉ</label>
-                                <input type="text" id="cms_brandAddress" class="w-full px-3 py-2 rounded-xl bg-[#767680]/[0.08] border-0 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium text-[#8E8E93] mb-1">Email</label>
-                                <input type="email" id="cms_brandEmail" class="w-full px-3 py-2 rounded-xl bg-[#767680]/[0.08] border-0 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs font-medium text-[#8E8E93] mb-1">Link Fanpage Facebook</label>
-                                <input type="url" id="cms_brandFacebook" placeholder="https://www.facebook.com/..." class="w-full px-3 py-2 rounded-xl bg-[#767680]/[0.08] border-0 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium text-[#8E8E93] mb-1">Giờ phục vụ (Footer)</label>
-                                <input type="text" id="cms_brandHours" placeholder="Phục vụ: 08:00 – 21:00 hằng ngày" class="w-full px-3 py-2 rounded-xl bg-[#767680]/[0.08] border-0 text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- THƯ MỤC 3: 3 TRỤ CỘT TINH HOA -->
-                    <div id="cmsFolderPanel-pillars" class="hidden ios-card p-4 space-y-3">
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                            <div class="bg-[#F2F2F7]/70 p-3 rounded-xl space-y-2">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="text-xs font-semibold text-[#1c1c1e]">Trụ cột 1 (Cá Cơm Than)</span>
-                                    <button type="button" onclick="setPresetCmsImage('pillar1Img', './pictrure/1.jpg')" class="bg-white border border-black/[0.1] text-[#8E8E93] hover:text-[#1c1c1e] text-[11px] font-medium px-2 py-0.5 rounded-lg ios-press shrink-0" title="Ảnh gốc">Ảnh gốc</button>
-                                </div>
-                                <input type="text" id="cms_pillar1Title" placeholder="Tiêu đề" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs font-medium">
-                                <textarea id="cms_pillar1Desc" rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs"></textarea>
-                                <div class="flex items-center space-x-2">
-                                    <img id="preview_cms_pillar1Img" src="./pictrure/1.jpg" class="w-12 h-12 rounded-lg object-cover border border-black/[0.08] shrink-0">
-                                    <input type="text" id="cms_pillar1Img" oninput="updateCmsPreviewFromInput('pillar1Img')" placeholder="Dán link ảnh gốc (Drive, URL)..." class="flex-1 px-2.5 py-2 rounded-lg bg-white border border-black/[0.08] text-[11px] text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
-                                </div>
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">🧭 8 mục Menu điều hướng (Desktop & Mobile)</h4>
+                                <p class="text-xs text-[#8E8E93] mt-1">Thay đổi tên hiển thị các nút điều hướng trên thanh menu.</p>
                             </div>
 
-                            <div class="bg-[#F2F2F7]/70 p-3 rounded-xl space-y-2">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="text-xs font-semibold text-[#1c1c1e]">Trụ cột 2 (Muối Biển)</span>
-                                    <button type="button" onclick="setPresetCmsImage('pillar2Img', './pictrure/pillar_salt.jpg')" class="bg-white border border-black/[0.1] text-[#8E8E93] hover:text-[#1c1c1e] text-[11px] font-medium px-2 py-0.5 rounded-lg ios-press shrink-0" title="Ảnh gốc">Ảnh gốc</button>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                                <div class="space-y-1.5">
+                                    <span class="text-[11px] text-slate-500 font-semibold block">1. Mục #about</span>
+                                    <input type="text" id="cms_headerNav1" placeholder="Câu chuyện" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
                                 </div>
-                                <input type="text" id="cms_pillar2Title" placeholder="Tiêu đề" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs font-medium">
-                                <textarea id="cms_pillar2Desc" rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs"></textarea>
-                                <div class="flex items-center space-x-2">
-                                    <img id="preview_cms_pillar2Img" src="./pictrure/pillar_salt.jpg" class="w-12 h-12 rounded-lg object-cover border border-black/[0.08] shrink-0">
-                                    <input type="text" id="cms_pillar2Img" oninput="updateCmsPreviewFromInput('pillar2Img')" placeholder="Dán link ảnh gốc (Drive, URL)..." class="flex-1 px-2.5 py-2 rounded-lg bg-white border border-black/[0.08] text-[11px] text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
+                                <div class="space-y-1.5">
+                                    <span class="text-[11px] text-slate-500 font-semibold block">2. Mục #process</span>
+                                    <input type="text" id="cms_headerNav2" placeholder="Quy trình" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
                                 </div>
-                            </div>
-
-                            <div class="bg-[#F2F2F7]/70 p-3 rounded-xl space-y-2">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="text-xs font-semibold text-[#1c1c1e]">Trụ cột 3 (Thùng Gỗ Bời Lời)</span>
-                                    <button type="button" onclick="setPresetCmsImage('pillar3Img', './pictrure/pillar_barrel.jpg')" class="bg-white border border-black/[0.1] text-[#8E8E93] hover:text-[#1c1c1e] text-[11px] font-medium px-2 py-0.5 rounded-lg ios-press shrink-0" title="Ảnh gốc">Ảnh gốc</button>
+                                <div class="space-y-1.5">
+                                    <span class="text-[11px] text-slate-500 font-semibold block">3. Mục #gallery</span>
+                                    <input type="text" id="cms_headerNav3" placeholder="Bộ sưu tập" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
                                 </div>
-                                <input type="text" id="cms_pillar3Title" placeholder="Tiêu đề" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs font-medium">
-                                <textarea id="cms_pillar3Desc" rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs"></textarea>
-                                <div class="flex items-center space-x-2">
-                                    <img id="preview_cms_pillar3Img" src="./pictrure/pillar_barrel.jpg" class="w-12 h-12 rounded-lg object-cover border border-black/[0.08] shrink-0">
-                                    <input type="text" id="cms_pillar3Img" oninput="updateCmsPreviewFromInput('pillar3Img')" placeholder="Dán link ảnh gốc (Drive, URL)..." class="flex-1 px-2.5 py-2 rounded-lg bg-white border border-black/[0.08] text-[11px] text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
+                                <div class="space-y-1.5">
+                                    <span class="text-[11px] text-slate-500 font-semibold block">4. Mục #products</span>
+                                    <input type="text" id="cms_headerNav4" placeholder="Sản phẩm" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                </div>
+                                <div class="space-y-1.5">
+                                    <span class="text-[11px] text-slate-500 font-semibold block">5. Mục #wholesale</span>
+                                    <input type="text" id="cms_headerNav5" placeholder="Mua sỉ & Đại lý" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                </div>
+                                <div class="space-y-1.5">
+                                    <span class="text-[11px] text-slate-500 font-semibold block">6. Mục #recipes</span>
+                                    <input type="text" id="cms_headerNav6" placeholder="Ẩm thực" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                </div>
+                                <div class="space-y-1.5">
+                                    <span class="text-[11px] text-slate-500 font-semibold block">7. Mục #reviews</span>
+                                    <input type="text" id="cms_headerNav7" placeholder="Đánh giá" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                </div>
+                                <div class="space-y-1.5">
+                                    <span class="text-[11px] text-slate-500 font-semibold block">8. Mục #faq</span>
+                                    <input type="text" id="cms_headerNav8" placeholder="Hỏi đáp" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm font-medium focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- THƯ MỤC 4: GÓC ẨM THỰC -->
-                    <div id="cmsFolderPanel-recipes" class="hidden ios-card p-4 space-y-3">
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                            <div class="bg-[#F2F2F7]/70 p-3 rounded-xl space-y-2">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="text-xs font-semibold text-[#1c1c1e]">Món ăn 1 (Thịt Kho Tộ)</span>
-                                    <button type="button" onclick="setPresetCmsImage('recipe1Img', './pictrure/recipe_thitkho.jpg')" class="bg-white border border-black/[0.1] text-[#8E8E93] hover:text-[#1c1c1e] text-[11px] font-medium px-2 py-0.5 rounded-lg ios-press shrink-0" title="Ảnh gốc">Ảnh gốc</button>
+                    <!-- THƯ MỤC 3: THƯƠNG HIỆU & LIÊN HỆ -->
+                    <div id="cmsFolderPanel-brand" class="hidden ios-card p-5 sm:p-7 space-y-6">
+                        <div class="border-b border-black/[0.06] pb-4">
+                            <h3 class="text-sm font-bold text-[#1c1c1e] flex items-center space-x-2">
+                                <span>📞</span>
+                                <span>Thương Hiệu & Thông Tin Liên Hệ (Footer)</span>
+                            </h3>
+                            <p class="text-xs text-[#8E8E93] mt-1">Thông tin hiển thị ở chân trang, nút gọi nhanh và liên kết Zalo / Facebook.</p>
+                        </div>
+
+                        <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="cms_brandName" class="block text-xs font-semibold text-slate-700 mb-1.5">Tên thương hiệu (Footer)</label>
+                                    <input type="text" id="cms_brandName" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm focus:ring-2 focus:ring-[#007AFF] focus:outline-none font-semibold">
                                 </div>
-                                <input type="text" id="cms_recipe1Title" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs font-medium">
-                                <textarea id="cms_recipe1Desc" rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs"></textarea>
-                                <div class="flex items-center space-x-2">
-                                    <img id="preview_cms_recipe1Img" src="./pictrure/recipe_thitkho.jpg" class="w-12 h-12 rounded-lg object-cover border border-black/[0.08] shrink-0">
-                                    <input type="text" id="cms_recipe1Img" oninput="updateCmsPreviewFromInput('recipe1Img')" placeholder="Dán link ảnh gốc (Drive, URL)..." class="flex-1 px-2.5 py-2 rounded-lg bg-white border border-black/[0.08] text-[11px] text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
+                                <div>
+                                    <label for="cms_brandSlogan" class="block text-xs font-semibold text-slate-700 mb-1.5">Mô tả ngắn / Slogan (Footer)</label>
+                                    <input type="text" id="cms_brandSlogan" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
                                 </div>
                             </div>
-
-                            <div class="bg-[#F2F2F7]/70 p-3 rounded-xl space-y-2">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="text-xs font-semibold text-[#1c1c1e]">Món ăn 2 (Mắm Tỏi Ớt)</span>
-                                    <button type="button" onclick="setPresetCmsImage('recipe2Img', './pictrure/recipe_mamtoiot.jpg')" class="bg-white border border-black/[0.1] text-[#8E8E93] hover:text-[#1c1c1e] text-[11px] font-medium px-2 py-0.5 rounded-lg ios-press shrink-0" title="Ảnh gốc">Ảnh gốc</button>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label for="cms_brandPhone" class="block text-xs font-semibold text-slate-700 mb-1.5">Số Hotline / Zalo</label>
+                                    <input type="tel" id="cms_brandPhone" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm focus:ring-2 focus:ring-[#007AFF] focus:outline-none font-semibold">
                                 </div>
-                                <input type="text" id="cms_recipe2Title" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs font-medium">
-                                <textarea id="cms_recipe2Desc" rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs"></textarea>
-                                <div class="flex items-center space-x-2">
-                                    <img id="preview_cms_recipe2Img" src="./pictrure/recipe_mamtoiot.jpg" class="w-12 h-12 rounded-lg object-cover border border-black/[0.08] shrink-0">
-                                    <input type="text" id="cms_recipe2Img" oninput="updateCmsPreviewFromInput('recipe2Img')" placeholder="Dán link ảnh gốc (Drive, URL)..." class="flex-1 px-2.5 py-2 rounded-lg bg-white border border-black/[0.08] text-[11px] text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
+                                <div>
+                                    <label for="cms_brandAddress" class="block text-xs font-semibold text-slate-700 mb-1.5">Địa chỉ</label>
+                                    <input type="text" id="cms_brandAddress" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="cms_brandEmail" class="block text-xs font-semibold text-slate-700 mb-1.5">Email</label>
+                                    <input type="email" id="cms_brandEmail" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
                                 </div>
                             </div>
-
-                            <div class="bg-[#F2F2F7]/70 p-3 rounded-xl space-y-2">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="text-xs font-semibold text-[#1c1c1e]">Món ăn 3 (Hải Sản Hấp)</span>
-                                    <button type="button" onclick="setPresetCmsImage('recipe3Img', './pictrure/recipe_haisan.jpg')" class="bg-white border border-black/[0.1] text-[#8E8E93] hover:text-[#1c1c1e] text-[11px] font-medium px-2 py-0.5 rounded-lg ios-press shrink-0" title="Ảnh gốc">Ảnh gốc</button>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="cms_brandFacebook" class="block text-xs font-semibold text-slate-700 mb-1.5">Link Fanpage Facebook</label>
+                                    <input type="url" id="cms_brandFacebook" placeholder="https://www.facebook.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
                                 </div>
-                                <input type="text" id="cms_recipe3Title" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs font-medium">
-                                <textarea id="cms_recipe3Desc" rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-black/[0.06] text-xs"></textarea>
-                                <div class="flex items-center space-x-2">
-                                    <img id="preview_cms_recipe3Img" src="./pictrure/recipe_haisan.jpg" class="w-12 h-12 rounded-lg object-cover border border-black/[0.08] shrink-0">
-                                    <input type="text" id="cms_recipe3Img" oninput="updateCmsPreviewFromInput('recipe3Img')" placeholder="Dán link ảnh gốc (Drive, URL)..." class="flex-1 px-2.5 py-2 rounded-lg bg-white border border-black/[0.08] text-[11px] text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
+                                <div>
+                                    <label for="cms_brandHours" class="block text-xs font-semibold text-slate-700 mb-1.5">Giờ phục vụ (Footer)</label>
+                                    <input type="text" id="cms_brandHours" placeholder="Phục vụ: 08:00 – 21:00 hằng ngày" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="flex gap-2">
-                        <button type="button" onclick="saveSiteContentFromAdmin()" id="cmsSaveBtnMain" class="flex-1 bg-[#007AFF] hover:bg-[#0066D6] text-white font-semibold py-3 rounded-xl transition text-xs sm:text-sm ios-press">
-                            Lưu & Đồng Bộ Nội Dung
-                        </button>
+                    <!-- THƯ MỤC 4: 3 TRỤ CỘT TINH HOA -->
+                    <div id="cmsFolderPanel-pillars" class="hidden ios-card p-5 sm:p-7 space-y-6">
+                        <div class="border-b border-black/[0.06] pb-4">
+                            <h3 class="text-sm font-bold text-[#1c1c1e] flex items-center space-x-2">
+                                <span>🪵</span>
+                                <span>3 Trụ Cột Tạo Nên Giọt Ngọc</span>
+                            </h3>
+                            <p class="text-xs text-[#8E8E93] mt-1">Chỉnh sửa tiêu đề, mô tả và link ảnh cho 3 thẻ trụ cột trên trang chủ.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                            <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-3.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-bold text-slate-800">01 · Cá Cơm Than</span>
+                                    <button type="button" onclick="setPresetCmsImage('pillar1Img', './pictrure/1.jpg')" class="bg-white border border-slate-200 text-slate-600 hover:text-[#1c1c1e] text-xs font-medium px-2.5 py-1 rounded-lg ios-press shrink-0">Ảnh gốc</button>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Tiêu đề</label>
+                                    <input type="text" id="cms_pillar1Title" placeholder="Tiêu đề" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Mô tả</label>
+                                    <textarea id="cms_pillar1Desc" rows="3" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm leading-relaxed focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
+                                </div>
+                                <div class="flex items-center space-x-3 pt-1">
+                                    <img id="preview_cms_pillar1Img" src="./pictrure/1.jpg" class="w-14 h-14 rounded-xl object-cover border border-black/[0.08] shrink-0 bg-white">
+                                    <input type="text" id="cms_pillar1Img" oninput="updateCmsPreviewFromInput('pillar1Img')" placeholder="Dán link ảnh gốc (Drive, URL)..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-3.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-bold text-slate-800">02 · Muối Biển</span>
+                                    <button type="button" onclick="setPresetCmsImage('pillar2Img', './pictrure/pillar_salt.jpg')" class="bg-white border border-slate-200 text-slate-600 hover:text-[#1c1c1e] text-xs font-medium px-2.5 py-1 rounded-lg ios-press shrink-0">Ảnh gốc</button>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Tiêu đề</label>
+                                    <input type="text" id="cms_pillar2Title" placeholder="Tiêu đề" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Mô tả</label>
+                                    <textarea id="cms_pillar2Desc" rows="3" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm leading-relaxed focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
+                                </div>
+                                <div class="flex items-center space-x-3 pt-1">
+                                    <img id="preview_cms_pillar2Img" src="./pictrure/pillar_salt.jpg" class="w-14 h-14 rounded-xl object-cover border border-black/[0.08] shrink-0 bg-white">
+                                    <input type="text" id="cms_pillar2Img" oninput="updateCmsPreviewFromInput('pillar2Img')" placeholder="Dán link ảnh gốc (Drive, URL)..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-3.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-bold text-slate-800">03 · Thùng Gỗ Bời Lời</span>
+                                    <button type="button" onclick="setPresetCmsImage('pillar3Img', './pictrure/pillar_barrel.jpg')" class="bg-white border border-slate-200 text-slate-600 hover:text-[#1c1c1e] text-xs font-medium px-2.5 py-1 rounded-lg ios-press shrink-0">Ảnh gốc</button>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Tiêu đề</label>
+                                    <input type="text" id="cms_pillar3Title" placeholder="Tiêu đề" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Mô tả</label>
+                                    <textarea id="cms_pillar3Desc" rows="3" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm leading-relaxed focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
+                                </div>
+                                <div class="flex items-center space-x-3 pt-1">
+                                    <img id="preview_cms_pillar3Img" src="./pictrure/pillar_barrel.jpg" class="w-14 h-14 rounded-xl object-cover border border-black/[0.08] shrink-0 bg-white">
+                                    <input type="text" id="cms_pillar3Img" oninput="updateCmsPreviewFromInput('pillar3Img')" placeholder="Dán link ảnh gốc (Drive, URL)..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="pt-1 flex justify-end">
-                        <button type="button" onclick="resetSiteContentDefault()" class="text-[11px] font-medium text-[#8E8E93] hover:text-[#FF3B30] hover:bg-rose-50 px-3 py-1.5 rounded-lg transition">
+
+                    <!-- THƯ MỤC 5: GÓC ẨM THỰC -->
+                    <div id="cmsFolderPanel-recipes" class="hidden ios-card p-5 sm:p-7 space-y-6">
+                        <div class="border-b border-black/[0.06] pb-4">
+                            <h3 class="text-sm font-bold text-[#1c1c1e] flex items-center space-x-2">
+                                <span>🍲</span>
+                                <span>Góc Ẩm Thực & Món Ngon</span>
+                            </h3>
+                            <p class="text-xs text-[#8E8E93] mt-1">Chỉnh sửa tên món, công thức gợi ý và hình ảnh hiển thị trong mục Ẩm thực.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                            <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-3.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-bold text-slate-800">Món ăn 1 · Thịt Kho Tộ</span>
+                                    <button type="button" onclick="setPresetCmsImage('recipe1Img', './pictrure/recipe_thitkho.jpg')" class="bg-white border border-slate-200 text-slate-600 hover:text-[#1c1c1e] text-xs font-medium px-2.5 py-1 rounded-lg ios-press shrink-0">Ảnh gốc</button>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Tên món</label>
+                                    <input type="text" id="cms_recipe1Title" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Mô tả</label>
+                                    <textarea id="cms_recipe1Desc" rows="3" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm leading-relaxed focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
+                                </div>
+                                <div class="flex items-center space-x-3 pt-1">
+                                    <img id="preview_cms_recipe1Img" src="./pictrure/recipe_thitkho.jpg" class="w-14 h-14 rounded-xl object-cover border border-black/[0.08] shrink-0 bg-white">
+                                    <input type="text" id="cms_recipe1Img" oninput="updateCmsPreviewFromInput('recipe1Img')" placeholder="Dán link ảnh gốc (Drive, URL)..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-3.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-bold text-slate-800">Món ăn 2 · Mắm Tỏi Ớt</span>
+                                    <button type="button" onclick="setPresetCmsImage('recipe2Img', './pictrure/recipe_mamtoiot.jpg')" class="bg-white border border-slate-200 text-slate-600 hover:text-[#1c1c1e] text-xs font-medium px-2.5 py-1 rounded-lg ios-press shrink-0">Ảnh gốc</button>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Tên món</label>
+                                    <input type="text" id="cms_recipe2Title" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Mô tả</label>
+                                    <textarea id="cms_recipe2Desc" rows="3" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm leading-relaxed focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
+                                </div>
+                                <div class="flex items-center space-x-3 pt-1">
+                                    <img id="preview_cms_recipe2Img" src="./pictrure/recipe_mamtoiot.jpg" class="w-14 h-14 rounded-xl object-cover border border-black/[0.08] shrink-0 bg-white">
+                                    <input type="text" id="cms_recipe2Img" oninput="updateCmsPreviewFromInput('recipe2Img')" placeholder="Dán link ảnh gốc (Drive, URL)..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-3.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-bold text-slate-800">Món ăn 3 · Hải Sản Hấp</span>
+                                    <button type="button" onclick="setPresetCmsImage('recipe3Img', './pictrure/recipe_haisan.jpg')" class="bg-white border border-slate-200 text-slate-600 hover:text-[#1c1c1e] text-xs font-medium px-2.5 py-1 rounded-lg ios-press shrink-0">Ảnh gốc</button>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Tên món</label>
+                                    <input type="text" id="cms_recipe3Title" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-500 mb-1">Mô tả</label>
+                                    <textarea id="cms_recipe3Desc" rows="3" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm leading-relaxed focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
+                                </div>
+                                <div class="flex items-center space-x-3 pt-1">
+                                    <img id="preview_cms_recipe3Img" src="./pictrure/recipe_haisan.jpg" class="w-14 h-14 rounded-xl object-cover border border-black/[0.08] shrink-0 bg-white">
+                                    <input type="text" id="cms_recipe3Img" oninput="updateCmsPreviewFromInput('recipe3Img')" placeholder="Dán link ảnh gốc (Drive, URL)..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+                        <button type="button" onclick="resetSiteContentDefault()" class="text-xs font-medium text-[#8E8E93] hover:text-[#FF3B30] hover:bg-rose-50 px-3.5 py-2.5 rounded-xl transition self-start sm:self-auto">
                             ↺ Khôi phục nội dung mặc định...
+                        </button>
+                        <button type="button" onclick="saveSiteContentFromAdmin()" id="cmsSaveBtnMain" class="w-full sm:w-auto sm:min-w-[280px] bg-[#007AFF] hover:bg-[#0066D6] text-white font-semibold py-3.5 px-6 rounded-2xl shadow-sm transition text-sm ios-press">
+                            💾 Lưu Nội Dung & Đồng Bộ Cơ Sở Dữ Liệu
                         </button>
                     </div>
                 </form>
@@ -2621,7 +2720,12 @@
         let lastLocalAdminSaveAt = 0;
 
         document.addEventListener('input', (ev) => {
-            if (ev.target && ev.target.closest && ev.target.closest('#tab-cms')) {
+            if (ev.target && ev.target.closest && ev.target.closest('#tab-content')) {
+                isCmsDirty = true;
+            }
+        });
+        document.addEventListener('change', (ev) => {
+            if (ev.target && ev.target.closest && ev.target.closest('#tab-content')) {
                 isCmsDirty = true;
             }
         });
@@ -5741,6 +5845,10 @@
             heroProductImg: './pictrure/hero_bottle_dish.webp',
             heroCta1: 'Đặt Mua Ngay',
             heroCta2: 'Khám Phá',
+            heroShowTrustBar: 'true',
+            heroStars: '★★★★★',
+            heroRatingScore: '4.9/5',
+            heroTrustText: '1.200+ gia đình tin dùng',
 
             // 📞 BRAND & LIÊN HỆ
             brandName: 'Nước Mắm Ba Cô Khánh Hòa',
