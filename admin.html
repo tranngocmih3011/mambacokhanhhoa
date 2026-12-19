@@ -2514,7 +2514,11 @@
                         role: data.role || 'Quản trị viên',
                         expiresAt: data.expiresAt || (Date.now() + 4 * 3600 * 1000)
                     };
-                    showAdminDashboard();
+                    try {
+                        showAdminDashboard();
+                    } catch (uiErr) {
+                        console.error('Lỗi hiển thị giao diện quản trị:', uiErr);
+                    }
                     showAdminToast('Đăng nhập thành công (' + (data.username || username) + ')', 'success');
                     return;
                 }
@@ -4734,8 +4738,8 @@
                     const cls = isSelected
                         ? 'prod-cat-pill shrink-0 px-3 py-1.5 rounded-xl font-bold bg-slate-900 text-white transition ios-press shadow-xs'
                         : 'prod-cat-pill shrink-0 px-3 py-1.5 rounded-xl font-medium bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition ios-press';
-                    const safeCat = escapeHTML(cat).replace(/'/g, "\\'");
-                    return `<button type="button" onclick="setProductCategoryFilter('${safeCat}')" class="${cls}">${escapeHTML(cat)} (<span>${count}</span>)</button>`;
+                    const safeCat = escHtml(cat).replace(/'/g, "\\'");
+                    return `<button type="button" onclick="setProductCategoryFilter('${safeCat}')" class="${cls}">${escHtml(cat)} (<span>${count}</span>)</button>`;
                 }).join('');
                 bar.innerHTML = `<button type="button" onclick="setProductCategoryFilter('all')" class="${allBtnClass}">Tất cả (<span>${products.length}</span>)</button>${catButtons}`;
             }
@@ -4744,7 +4748,7 @@
             const selectEl = document.getElementById('prodCategory');
             if (selectEl) {
                 const prevVal = selectEl.value;
-                selectEl.innerHTML = cats.map(cat => `<option value="${escapeHTML(cat)}">${escapeHTML(cat)}</option>`).join('');
+                selectEl.innerHTML = cats.map(cat => `<option value="${escHtml(cat)}">${escHtml(cat)}</option>`).join('');
                 if (prevVal && cats.includes(prevVal)) {
                     selectEl.value = prevVal;
                 }
@@ -4755,11 +4759,10 @@
             if (listEl) {
                 listEl.innerHTML = cats.map((cat, idx) => {
                     const count = products.filter(p => (p.category || cats[0]) === cat).length;
-                    const safeCatAttr = escapeHTML(cat).replace(/'/g, "\\'");
                     return `
                         <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 bg-white">
                             <div class="min-w-0 flex-1">
-                                <div class="text-xs sm:text-sm font-semibold text-slate-900 truncate">${escapeHTML(cat)}</div>
+                                <div class="text-xs sm:text-sm font-semibold text-slate-900 truncate">${escHtml(cat)}</div>
                                 <div class="text-[11px] text-slate-400">${count} sản phẩm</div>
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
