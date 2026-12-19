@@ -2969,6 +2969,9 @@
         document.addEventListener('change', (ev) => {
             if (ev.target && ev.target.closest && ev.target.closest('#tab-content')) {
                 isCmsDirty = true;
+                if (ev.target.tagName === 'SELECT' && /(Show|show)$/.test(ev.target.id || '')) {
+                    saveSiteContentFromAdmin();
+                }
             }
         });
 
@@ -6279,7 +6282,8 @@
             for (const key in data) {
                 const input = document.getElementById(`cms_${key}`);
                 if (input) {
-                    input.value = data[key];
+                    const rawVal = data[key];
+                    input.value = (typeof rawVal === 'boolean') ? (rawVal ? 'true' : 'false') : String(rawVal === undefined || rawVal === null ? '' : rawVal);
                 }
                 const preview = document.getElementById(`preview_cms_${key}`);
                 if (preview && data[key]) {

@@ -2592,6 +2592,8 @@
                 renderCheckoutVoucherChips();
                 updateSingleProductPricePreview();
                 updateCartUI();
+            } else if (e.key === 'baco_site_content') {
+                applySiteContent();
             }
         });
 
@@ -4609,7 +4611,7 @@
 
                 // Tự động ẩn/hiện đồng bộ cả Khối nội dung lẫn Mục trên thanh Menu Navbar (Desktop & Mobile)
                 const syncSectionVisibility = (sectionId, showFlagVal) => {
-                    const isVisible = showFlagVal !== 'false';
+                    const isVisible = String(showFlagVal === undefined || showFlagVal === null ? 'true' : showFlagVal).trim().toLowerCase() !== 'false';
                     const secEl = document.getElementById(sectionId);
                     if (secEl) secEl.classList.toggle('hidden', !isVisible);
                     document.querySelectorAll(`header a[href="#${sectionId}"], #mobileMenu a[href="#${sectionId}"]`).forEach(linkEl => {

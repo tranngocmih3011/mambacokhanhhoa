@@ -2187,7 +2187,10 @@ function getAdminDashboardData_(ss) {
       var rowsCfg = cfgSheet.getRange("A3:B" + cfgSheet.getLastRow()).getValues();
       for (var k = 0; k < rowsCfg.length; k++) {
         var key = String(rowsCfg[k][0] || "").trim();
-        if (key) siteContent[key] = String(rowsCfg[k][1] || "");
+        var rawCfgVal = rowsCfg[k][1];
+        if (key) {
+          siteContent[key] = (rawCfgVal === false) ? "false" : (rawCfgVal === true ? "true" : (rawCfgVal === null || rawCfgVal === undefined ? "" : String(rawCfgVal)));
+        }
       }
     }
   } catch (e5) {}
@@ -2926,7 +2929,10 @@ function getPublicCatalogData_() {
       var rowsCfg = cfgSheet.getRange("A3:B" + cfgSheet.getLastRow()).getValues();
       for (var k = 0; k < rowsCfg.length; k++) {
         var key = String(rowsCfg[k][0] || "").trim();
-        if (key) siteContent[key] = String(rowsCfg[k][1] || "");
+        var rawCfgVal = rowsCfg[k][1];
+        if (key) {
+          siteContent[key] = (rawCfgVal === false) ? "false" : (rawCfgVal === true ? "true" : (rawCfgVal === null || rawCfgVal === undefined ? "" : String(rawCfgVal)));
+        }
       }
     }
   } catch (e2) {}
