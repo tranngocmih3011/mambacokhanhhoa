@@ -612,19 +612,19 @@
     <section id="about" class="py-10 sm:py-12 lg:py-14 relative z-10 overflow-hidden">
         <div class="shape_animate_orb w-80 h-80 bg-sky-200/30 top-1/4 -left-20"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <!-- Header Section với bố cục phân tầng chuẩn UX Mobile -->
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 sm:mb-8 gap-3 sm:gap-4 md:max-w-5xl md:mx-auto wow-reveal">
-                <div class="space-y-1.5 sm:space-y-2 max-w-xl">
+            <!-- Header Section: Mobile căn giữa, Desktop giữ nguyên -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 sm:mb-8 gap-3 sm:gap-4 md:max-w-5xl md:mx-auto text-center md:text-left wow-reveal">
+                <div class="space-y-1.5 sm:space-y-2 max-w-xl mx-auto md:mx-0">
                     <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight">
                         3 Trụ Cột Tạo Nên Giọt Ngọc
                     </h2>
                 </div>
-                <div class="flex items-center justify-between gap-3 max-w-md w-full md:w-auto pt-1 md:pt-0">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-2.5 sm:gap-3 max-w-md w-full md:w-auto mx-auto md:mx-0 pt-0.5 md:pt-0">
                     <p class="text-slate-600 text-xs sm:text-sm leading-relaxed font-normal flex-1 md:border-l-2 md:border-amber-400/70 md:pl-3.5">
                         Không phụ gia hóa chất, Ba Cô kết tinh từ 3 tinh hoa tự nhiên của đất trời Cam Ranh.
                     </p>
                     <!-- Nút bấm điều hướng Slide (Chỉ cần thiết trên Mobile khi vuốt slide) -->
-                    <div class="flex md:hidden items-center gap-1.5 shrink-0">
+                    <div class="flex md:hidden items-center justify-center gap-1.5 shrink-0">
                         <button onclick="slidePillars(-1)" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-slate-200 text-slate-700 flex items-center justify-center shadow-sm active:scale-90 transition hover:bg-sky-50 hover:text-sky-700 hover:border-sky-300" aria-label="Slide trước">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
                         </button>
@@ -1142,15 +1142,17 @@
         <div class="shape_animate_orb w-80 h-80 bg-sky-200/30 bottom-10 right-0"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-7 lg:gap-12 items-center relative z-10">
             <div class="md:col-span-6 lg:col-span-7 space-y-5 sm:space-y-6 wow-reveal wow-fade-left">
-                <span class="bg-sky-100 text-sky-800 border border-sky-200 px-4 py-1.5 text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase rounded-full inline-block">
-                    HỢP TÁC • ĐẠI LÝ & KHÁCH SỈ
-                </span>
-                <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold leading-tight text-slate-900">
-                    Hợp Tác Phân Phối Bền Vững Toàn Quốc
-                </h2>
-                <p class="text-slate-600 text-sm sm:text-base leading-relaxed font-normal">
-                    Ba Cô Khánh Hòa hân hạnh đồng hành cùng nhà hàng, chuỗi quán ăn và đại lý đặc sản trên khắp 63 tỉnh thành với chiết khấu vượt trội, hỗ trợ bao bì đóng gói và bảo vệ thị trường độc quyền.
-                </p>
+                <div class="space-y-3 sm:space-y-4 text-center md:text-left">
+                    <span class="bg-sky-100 text-sky-800 border border-sky-200 px-4 py-1.5 text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase rounded-full inline-block">
+                        HỢP TÁC • ĐẠI LÝ & KHÁCH SỈ
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold leading-tight text-slate-900">
+                        Hợp Tác Phân Phối Bền Vững Toàn Quốc
+                    </h2>
+                    <p class="text-slate-600 text-xs sm:text-base leading-relaxed font-normal max-w-xl mx-auto md:mx-0">
+                        Ba Cô Khánh Hòa hân hạnh đồng hành cùng nhà hàng, chuỗi quán ăn và đại lý đặc sản trên khắp 63 tỉnh thành với chiết khấu vượt trội, hỗ trợ bao bì đóng gói và bảo vệ thị trường độc quyền.
+                    </p>
+                </div>
                 
                 <!-- 4 Lợi Ích Khách Sỉ -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
@@ -1236,9 +1238,9 @@
     <section id="recipes" class="relative py-10 sm:py-20 overflow-hidden">
         <div class="shape_animate_orb w-96 h-96 bg-amber-200/25 top-0 -left-10"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <!-- Header Section với bố cục phân tầng chuẩn UX Mobile -->
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 sm:mb-10 gap-3 sm:gap-4 wow-reveal">
-                <div class="space-y-1.5 sm:space-y-2 max-w-xl">
+            <!-- Header Section: Mobile căn giữa, Desktop giữ nguyên -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 sm:mb-10 gap-3 sm:gap-4 text-center md:text-left wow-reveal">
+                <div class="space-y-1.5 sm:space-y-2 max-w-xl mx-auto md:mx-0">
                     <span class="bg-sky-100 text-sky-800 border border-sky-200 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] rounded-full inline-block">
                         🍳 MÓN NGON GIA ĐÌNH
                     </span>
@@ -1246,12 +1248,12 @@
                         Gợi Ý Món Ngon Chuẩn Vị Mắm Ba Cô
                     </h2>
                 </div>
-                <div class="flex items-center justify-between gap-3 max-w-md w-full md:w-auto pt-1 md:pt-0">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-2.5 sm:gap-3 max-w-md w-full md:w-auto mx-auto md:mx-0 pt-0.5 md:pt-0">
                     <p class="text-slate-600 text-xs sm:text-sm leading-relaxed font-normal flex-1">
                         Nước mắm nhĩ ngon làm thăng hoa mọi món ăn gia đình, thơm nức mũi và dậy vị sâu lắng.
                     </p>
                     <!-- Nút bấm điều hướng Slide (Chỉ cần thiết trên Mobile khi vuốt slide) -->
-                    <div class="flex md:hidden items-center gap-1.5 shrink-0">
+                    <div class="flex md:hidden items-center justify-center gap-1.5 shrink-0">
                         <button onclick="slideRecipes(-1)" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-slate-200 text-slate-700 flex items-center justify-center shadow-sm active:scale-90 transition hover:bg-sky-50 hover:text-sky-700 hover:border-sky-300" aria-label="Món trước">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
                         </button>
@@ -1335,8 +1337,8 @@
     <section id="reviews" class="relative py-10 sm:py-20 overflow-hidden">
         <div class="shape_animate_orb w-80 h-80 bg-sky-300/20 -bottom-10 right-10"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <!-- Header Section: Desktop 2/3 Tiêu đề + 1/3 Khối gộp Đánh giá & Viết đánh giá -->
-            <div class="flex flex-col md:grid md:grid-cols-12 md:items-end justify-between mb-5 sm:mb-10 gap-3 sm:gap-4 md:gap-6 wow-reveal">
+            <!-- Header Section: Mobile căn giữa, Desktop giữ nguyên -->
+            <div class="flex flex-col md:grid md:grid-cols-12 md:items-end justify-between mb-5 sm:mb-10 gap-3 sm:gap-4 md:gap-6 text-center md:text-left wow-reveal">
                 <div class="space-y-1.5 sm:space-y-2 md:col-span-8">
                     <span class="bg-sky-100 text-sky-800 border border-sky-200 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] rounded-full inline-block">
                         ⭐ CẢM NHẬN THỰC TẾ
@@ -1344,7 +1346,7 @@
                     <h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900">
                         Tri Kỷ Ẩm Thực Nói Gì Về Ba Cô
                     </h2>
-                    <p class="text-slate-600 text-xs sm:text-sm font-normal pt-1 md:max-w-2xl">
+                    <p class="text-slate-600 text-xs sm:text-sm font-normal pt-1 max-w-xl mx-auto md:mx-0 md:max-w-2xl">
                         Hàng ngàn gia đình và đầu bếp khắp cả nước đã tin yêu lựa chọn mắm nhĩ Ba Cô cho bữa cơm ấm nồng.
                     </p>
                 </div>
