@@ -84,6 +84,11 @@
             input, select, textarea {
                 font-size: 16px !important;
             }
+            input::placeholder, textarea::placeholder {
+                font-size: 12.5px !important;
+                font-weight: 400 !important;
+                color: #94a3b8 !important;
+            }
         }
 
         @keyframes float {
@@ -1181,32 +1186,32 @@
             </div>
 
             <!-- Form đăng ký nhận báo giá sỉ -->
-            <div class="md:col-span-6 lg:col-span-5 bg-white/90 backdrop-blur-xl p-5 sm:p-6 lg:p-8 rounded-3xl border border-white/95 ring-1 ring-sky-200/70 shadow-[0_20px_50px_-15px_rgba(2,132,199,0.16),0_4px_12px_-2px_rgba(15,23,42,0.05)] space-y-4 wow-reveal wow-fade-right delay-200">
+            <div class="md:col-span-6 lg:col-span-5 bg-white/90 backdrop-blur-xl p-4 sm:p-6 lg:p-8 rounded-2xl sm:rounded-3xl border border-white/95 ring-1 ring-sky-200/70 shadow-[0_20px_50px_-15px_rgba(2,132,199,0.16),0_4px_12px_-2px_rgba(15,23,42,0.05)] space-y-3.5 sm:space-y-4 wow-reveal wow-fade-right delay-200">
                 <div class="space-y-1">
-                    <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-sky-700">DÀNH CHO ĐỐI TÁC THƯƠNG MẠI</span>
-                    <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900">Nhận Bảng Giá Chiết Khấu Sỉ</h3>
-                    <p class="text-xs text-slate-500 font-normal">Điền thông tin, bộ phận kinh doanh Ba Cô sẽ gửi bảng giá trong 15 phút.</p>
+                    <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-sky-700">Dành cho đối tác thương mại</span>
+                    <h3 class="font-display text-lg sm:text-2xl font-bold text-slate-900">Nhận Bảng Giá Chiết Khấu Sỉ</h3>
+                    <p class="text-[11px] sm:text-xs text-slate-500 font-normal leading-relaxed">Điền thông tin, bộ phận kinh doanh Ba Cô sẽ gửi bảng giá trong 15 phút.</p>
                 </div>
-                <form onsubmit="handleWholesaleSubmit(event)" class="space-y-3.5">
+                <form onsubmit="handleWholesaleSubmit(event)" class="space-y-3">
                     <!-- Invisible Honeypot Trap for Spam Bots -->
                     <input type="text" id="wholesale_trap_hp" name="website_trap_hp" class="hidden" style="display:none!important;position:absolute!important;left:-9999px!important;opacity:0!important;pointer-events:none!important;" tabindex="-1" autocomplete="off">
                     <div class="space-y-1">
-                        <label class="block text-xs font-semibold text-slate-700">Họ và tên của bạn *</label>
-                        <input type="text" id="wholesaleName" required placeholder="Ví dụ: Anh Tuấn" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        <label class="block text-[11px] sm:text-xs font-semibold text-slate-700">Họ và tên của bạn *</label>
+                        <input type="text" id="wholesaleName" required placeholder="Ví dụ: Anh Tuấn" class="w-full px-3.5 py-2 sm:py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
                         <div class="space-y-1">
-                            <label class="block text-xs font-semibold text-slate-700">SĐT / Zalo *</label>
-                            <input type="tel" id="wholesalePhone" required placeholder="0912345678" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            <label class="block text-[11px] sm:text-xs font-semibold text-slate-700">SĐT / Zalo *</label>
+                            <input type="tel" id="wholesalePhone" required placeholder="0912345678" class="w-full px-3.5 py-2 sm:py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
                         </div>
                         <div class="space-y-1">
-                            <label class="block text-xs font-semibold text-slate-700">Khu vực *</label>
-                            <input type="text" id="wholesaleArea" required placeholder="TP.HCM, Hà Nội..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            <label class="block text-[11px] sm:text-xs font-semibold text-slate-700">Khu vực *</label>
+                            <input type="text" id="wholesaleArea" required placeholder="TP.HCM, Hà Nội..." class="w-full px-3.5 py-2 sm:py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
                         </div>
                     </div>
                     <div class="space-y-1">
-                        <label class="block text-xs font-semibold text-slate-700">Mô hình kinh doanh</label>
-                        <select id="wholesaleModel" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        <label class="block text-[11px] sm:text-xs font-semibold text-slate-700">Mô hình kinh doanh</label>
+                        <select id="wholesaleModel" class="w-full px-3.5 py-2 sm:py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
                             <option value="Quán ăn / Nhà hàng">Quán ăn / Nhà hàng</option>
                             <option value="Cửa hàng tạp hóa / Đặc sản">Cửa hàng tạp hóa / Đặc sản</option>
                             <option value="Đại lý phân phối sỉ">Đại lý phân phối sỉ</option>
@@ -1215,10 +1220,10 @@
                         </select>
                     </div>
                     <div class="space-y-1">
-                        <label class="block text-xs font-semibold text-slate-700">Ghi chú nhu cầu</label>
-                        <input type="text" id="wholesaleNote" placeholder="Cần nhập thử 3 - 5 thùng..." class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        <label class="block text-[11px] sm:text-xs font-semibold text-slate-700">Ghi chú nhu cầu</label>
+                        <input type="text" id="wholesaleNote" placeholder="Cần nhập thử 3 - 5 thùng..." class="w-full px-3.5 py-2 sm:py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
                     </div>
-                    <button type="submit" id="wholesaleSubmitBtn" class="btn-order-cta w-full text-white font-bold py-3.5 rounded-2xl shadow-xl transition text-sm sm:text-base flex items-center justify-center space-x-2 mt-2">
+                    <button type="submit" id="wholesaleSubmitBtn" class="btn-order-cta w-full text-white font-bold py-3 sm:py-3.5 rounded-xl sm:rounded-2xl shadow-lg transition text-xs sm:text-base flex items-center justify-center space-x-2 mt-1">
                         <span>🤝</span>
                         <span>Gửi Yêu Cầu Nhận Báo Giá Sỉ</span>
                     </button>
