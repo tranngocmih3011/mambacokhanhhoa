@@ -492,7 +492,6 @@
             <!-- Menu Desktop & iPad ngang: Hiện từ màn hình LG (1024px+) gọn gàng không chồng chéo -->
             <nav class="hidden lg:flex items-center justify-center flex-nowrap whitespace-nowrap gap-0.5 xl:gap-1 2xl:gap-1.5 font-medium text-slate-600 text-[11px] xl:text-xs 2xl:text-[13px] shrink min-w-0">
                 <a href="#about" id="headerNav1" class="px-1.5 xl:px-2 2xl:px-2.5 py-1.5 rounded-full hover:bg-sky-50 hover:text-sky-700 transition">Câu chuyện</a>
-                <a href="#process" id="headerNav2" class="px-1.5 xl:px-2 2xl:px-2.5 py-1.5 rounded-full hover:bg-sky-50 hover:text-sky-700 transition">Quy trình</a>
                 <a href="#products" id="headerNav4" class="px-2 xl:px-2.5 2xl:px-3 py-1.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200/80 font-bold transition">Sản phẩm</a>
                 <a href="#wholesale" id="headerNav5" class="px-1.5 xl:px-2 2xl:px-2.5 py-1.5 rounded-full hover:bg-sky-50 hover:text-sky-700 transition">Mua sỉ<span class="hidden 2xl:inline"> &amp; Đại lý</span></a>
                 <a href="#recipes" id="headerNav6" class="px-1.5 xl:px-2 2xl:px-2.5 py-1.5 rounded-full hover:bg-sky-50 hover:text-sky-700 transition">Ẩm thực</a>
@@ -520,7 +519,6 @@
         <div id="mobileMenu" class="hidden lg:hidden bg-white/98 backdrop-blur-xl border-b border-sky-100 shadow-xl px-4 md:px-6 py-3 font-medium text-slate-700 text-xs sm:text-sm max-h-[80vh] overflow-y-auto">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5 md:gap-2">
                 <a href="#about" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-sky-50 hover:text-sky-700 transition"><span id="mobileNav1">1. Câu chuyện thương hiệu</span></a>
-                <a href="#process" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-sky-50 hover:text-sky-700 transition"><span id="mobileNav2">2. Quy trình 365 ngày</span></a>
                 <a href="#products" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl bg-sky-50 text-sky-800 font-bold flex items-center justify-between border border-sky-200/80">
                     <span id="mobileNav4">🛍️ 4. Sản phẩm đặc sản</span>
                     <span class="text-[10px] bg-sky-600 text-white font-bold px-2 py-0.5 rounded-full">Trực tuyến</span>
@@ -782,98 +780,6 @@
                 <button onclick="goToPillarSlide(2)" class="pillar-dot h-2 w-2 rounded-full bg-slate-300 transition-all duration-300" aria-label="Chuyển sang Trụ cột 3"></button>
             </div>
             <div class="text-center text-[10px] text-slate-400 mt-1 md:hidden">👆 Vuốt ngang để xem đủ 3 trụ cột</div>
-        </div>
-    </section>
-
-    <!-- Process Section (Quy Trình 4 Bước Đúc Kết Giọt Ngọc - Giao Diện Sáng Tinh Tế & Liền Mạch) -->
-    <section id="process" class="py-10 sm:py-20 relative z-10 bg-gradient-to-b from-sky-50/40 via-white to-sky-50/30 overflow-hidden">
-        <div class="shape_animate_orb w-96 h-96 bg-amber-200/20 bottom-10 -right-20"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center max-w-2xl mx-auto space-y-2.5 mb-8 sm:mb-14 wow-reveal">
-                <span id="processBadgeEl" class="bg-sky-100 text-sky-800 font-bold tracking-[0.2em] uppercase text-[10px] sm:text-xs px-4 py-1.5 rounded-full inline-block border border-sky-200">
-                    Hành Trình Tinh Lọc 365 Ngày
-                </span>
-                <h2 id="processTitleEl" class="font-display text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-                    Quy Trình 4 Bước Đúc Kết Giọt Ngọc
-                </h2>
-                <p id="processSubtitleEl" class="text-slate-600 text-xs sm:text-sm font-normal">
-                    Mỗi mẻ mắm là sự hòa quyện giữa nắng, gió và sự kiên định bền bỉ của nghệ nhân làm mắm
-                </p>
-            </div>
-
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6 relative z-10">
-                <!-- Bước 1 -->
-                <div class="group bg-white rounded-2xl sm:rounded-[24px] overflow-hidden flex flex-col border border-slate-200/80 shadow-[0_10px_30px_-12px_rgba(15,23,42,0.08)] hover:shadow-[0_22px_44px_-14px_rgba(2,132,199,0.18)] hover:border-sky-200 hover:-translate-y-1.5 transition-all duration-500 wow-reveal delay-100">
-                    <div class="h-32 sm:h-44 lg:h-48 w-full overflow-hidden relative bg-slate-100 shrink-0">
-                        <img loading="lazy" decoding="async" id="process1ImgEl" src="./pictrure/1.jpg" alt="Đánh Bắt Cá Sớm" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-900/15 to-transparent"></div>
-                        <span class="absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-sky-600/95 backdrop-blur-md text-white font-black text-[11px] sm:text-xs flex items-center justify-center shadow-sm border border-white/20">01</span>
-                        <span id="process1TagEl" class="absolute bottom-2.5 left-2.5 sm:bottom-3 sm:left-3.5 text-[10px] sm:text-[11px] font-bold text-white/95 uppercase tracking-wider drop-shadow-xs">Rạng đông</span>
-                    </div>
-                    <div class="p-3.5 sm:p-5 lg:p-6 flex-1 flex flex-col">
-                        <h3 id="process1TitleEl" class="font-display font-bold text-xs sm:text-base lg:text-lg text-slate-900 leading-snug mb-1.5 group-hover:text-sky-700 transition">
-                            Đánh Bắt Cá Sớm
-                        </h3>
-                        <p id="process1DescEl" class="text-slate-600 text-[11px] sm:text-xs lg:text-[13px] leading-relaxed font-normal">
-                            Cá cơm than vừa cập bến Cam Ranh lúc sáng sớm, tuyển lựa từng con tươi roi rói.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Bước 2 -->
-                <div class="group bg-white rounded-2xl sm:rounded-[24px] overflow-hidden flex flex-col border border-slate-200/80 shadow-[0_10px_30px_-12px_rgba(15,23,42,0.08)] hover:shadow-[0_22px_44px_-14px_rgba(2,132,199,0.18)] hover:border-sky-200 hover:-translate-y-1.5 transition-all duration-500 wow-reveal delay-200">
-                    <div class="h-32 sm:h-44 lg:h-48 w-full overflow-hidden relative bg-slate-100 shrink-0">
-                        <img loading="lazy" decoding="async" id="process2ImgEl" src="./pictrure/pillar_salt.jpg" alt="Ướp Muối Boong Tàu" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-900/15 to-transparent"></div>
-                        <span class="absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-sky-600/95 backdrop-blur-md text-white font-black text-[11px] sm:text-xs flex items-center justify-center shadow-sm border border-white/20">02</span>
-                        <span id="process2TagEl" class="absolute bottom-2.5 left-2.5 sm:bottom-3 sm:left-3.5 text-[10px] sm:text-[11px] font-bold text-white/95 uppercase tracking-wider drop-shadow-xs">Tỉ lệ 3:1</span>
-                    </div>
-                    <div class="p-3.5 sm:p-5 lg:p-6 flex-1 flex flex-col">
-                        <h3 id="process2TitleEl" class="font-display font-bold text-xs sm:text-base lg:text-lg text-slate-900 leading-snug mb-1.5 group-hover:text-sky-700 transition">
-                            Ướp Muối Boong Tàu
-                        </h3>
-                        <p id="process2DescEl" class="text-slate-600 text-[11px] sm:text-xs lg:text-[13px] leading-relaxed font-normal">
-                            Trộn muối hạt lưu kho 12 tháng ngay trên boong tàu để giữ trọn vẹn đạm tự nhiên.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Bước 3 -->
-                <div class="group bg-white rounded-2xl sm:rounded-[24px] overflow-hidden flex flex-col border border-slate-200/80 shadow-[0_10px_30px_-12px_rgba(15,23,42,0.08)] hover:shadow-[0_22px_44px_-14px_rgba(2,132,199,0.18)] hover:border-sky-200 hover:-translate-y-1.5 transition-all duration-500 wow-reveal delay-300">
-                    <div class="h-32 sm:h-44 lg:h-48 w-full overflow-hidden relative bg-slate-100 shrink-0">
-                        <img loading="lazy" decoding="async" id="process3ImgEl" src="./pictrure/pillar_barrel.jpg" alt="Ủ Gỗ Tự Nhiên" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-900/15 to-transparent"></div>
-                        <span class="absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-sky-600/95 backdrop-blur-md text-white font-black text-[11px] sm:text-xs flex items-center justify-center shadow-sm border border-white/20">03</span>
-                        <span id="process3TagEl" class="absolute bottom-2.5 left-2.5 sm:bottom-3 sm:left-3.5 text-[10px] sm:text-[11px] font-bold text-white/95 uppercase tracking-wider drop-shadow-xs">365 ngày</span>
-                    </div>
-                    <div class="p-3.5 sm:p-5 lg:p-6 flex-1 flex flex-col">
-                        <h3 id="process3TitleEl" class="font-display font-bold text-xs sm:text-base lg:text-lg text-slate-900 leading-snug mb-1.5 group-hover:text-sky-700 transition">
-                            Ủ Gỗ Tự Nhiên
-                        </h3>
-                        <p id="process3DescEl" class="text-slate-600 text-[11px] sm:text-xs lg:text-[13px] leading-relaxed font-normal">
-                            Ủ ròng rã 12-15 tháng trong thùng gỗ bời lời, hấp thụ tinh hoa nắng ấm biển đảo.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Bước 4 -->
-                <div class="group bg-white rounded-2xl sm:rounded-[24px] overflow-hidden flex flex-col border border-slate-200/80 shadow-[0_10px_30px_-12px_rgba(15,23,42,0.08)] hover:shadow-[0_22px_44px_-14px_rgba(2,132,199,0.18)] hover:border-sky-200 hover:-translate-y-1.5 transition-all duration-500 wow-reveal delay-400">
-                    <div class="h-32 sm:h-44 lg:h-48 w-full overflow-hidden relative bg-slate-100 shrink-0">
-                        <img loading="lazy" decoding="async" id="process4ImgEl" src="./pictrure/prod_mamnhi43.jpg" alt="Chắt Lọc Đóng Chai" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-900/15 to-transparent"></div>
-                        <span class="absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-sky-600/95 backdrop-blur-md text-white font-black text-[11px] sm:text-xs flex items-center justify-center shadow-sm border border-white/20">04</span>
-                        <span id="process4TagEl" class="absolute bottom-2.5 left-2.5 sm:bottom-3 sm:left-3.5 text-[10px] sm:text-[11px] font-bold text-white/95 uppercase tracking-wider drop-shadow-xs">Giọt nhĩ đầu</span>
-                    </div>
-                    <div class="p-3.5 sm:p-5 lg:p-6 flex-1 flex flex-col">
-                        <h3 id="process4TitleEl" class="font-display font-bold text-xs sm:text-base lg:text-lg text-slate-900 leading-snug mb-1.5 group-hover:text-sky-700 transition">
-                            Chắt Lọc Đóng Chai
-                        </h3>
-                        <p id="process4DescEl" class="text-slate-600 text-[11px] sm:text-xs lg:text-[13px] leading-relaxed font-normal">
-                            Kéo rút dòng nhĩ đầu tiên sánh đặc màu cánh gián, kiểm nghiệm và đóng chai thủy tinh.
-                        </p>
-                    </div>
-                </div>
-            </div>
         </div>
     </section>
 
@@ -3602,11 +3508,6 @@
                 'cert2Icon', 'cert2Title', 'cert2Desc',
                 'cert3Icon', 'cert3Title', 'cert3Desc',
                 'cert4Icon', 'cert4Title', 'cert4Desc',
-                'processShow', 'processBadge', 'processTitle', 'processSubtitle',
-                'process1Tag', 'process1Img', 'process1Title', 'process1Desc',
-                'process2Tag', 'process2Img', 'process2Title', 'process2Desc',
-                'process3Tag', 'process3Img', 'process3Title', 'process3Desc',
-                'process4Tag', 'process4Img', 'process4Title', 'process4Desc',
                 'pillarsShow', 'recipesShow', 'productsShow', 'wholesaleShow', 'reviewsShow', 'faqShow'
             ]);
             const PUBLIC_CATALOG_URL = "https://script.google.com/macros/s/AKfycbwebXDUV66ufVUa9tWkK5ZFP0WkVwejPf0CfWqwE64TjPU8RBMaQOc1pNRNgyAZwClQuQ/exec?action=get_public_catalog&_t=" + Date.now();
@@ -4567,18 +4468,6 @@
                     if (c[`cert${ci}Icon`]) { const el = document.getElementById(`cert${ci}IconEl`); if (el) el.textContent = c[`cert${ci}Icon`]; }
                     if (c[`cert${ci}Title`]) { const el = document.getElementById(`cert${ci}TitleEl`); if (el) el.textContent = c[`cert${ci}Title`]; }
                     if (c[`cert${ci}Desc`]) { const el = document.getElementById(`cert${ci}DescEl`); if (el) el.textContent = c[`cert${ci}Desc`]; }
-                }
-
-                // Quy trình 4 bước
-                syncSectionVisibility('process', c.processShow);
-                if (c.processBadge) { const el = document.getElementById('processBadgeEl'); if (el) el.textContent = c.processBadge; }
-                if (c.processTitle) { const el = document.getElementById('processTitleEl'); if (el) el.textContent = c.processTitle; }
-                if (c.processSubtitle) { const el = document.getElementById('processSubtitleEl'); if (el) el.textContent = c.processSubtitle; }
-                for (let pi = 1; pi <= 4; pi++) {
-                    if (c[`process${pi}Tag`]) { const el = document.getElementById(`process${pi}TagEl`); if (el) el.textContent = c[`process${pi}Tag`]; }
-                    if (c[`process${pi}Img`]) { const el = document.getElementById(`process${pi}ImgEl`); if (el) el.src = c[`process${pi}Img`]; }
-                    if (c[`process${pi}Title`]) { const el = document.getElementById(`process${pi}TitleEl`); if (el) el.textContent = c[`process${pi}Title`]; }
-                    if (c[`process${pi}Desc`]) { const el = document.getElementById(`process${pi}DescEl`); if (el) el.textContent = c[`process${pi}Desc`]; }
                 }
 
                 // Các mục khác trên thanh Menu Navbar (Ẩn mục nào -> tự ẩn trên Menu)
