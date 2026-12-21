@@ -429,22 +429,23 @@
                     <div class="space-y-0.5">
                         <div class="sidebar-group-title px-3 pb-1.5 text-[11px] font-medium text-[#8792a2]">Website</div>
 
-                        <button onclick="openCmsSection('hero')" id="desktopTabBtn-content" title="Nội dung Web"
+                        <button type="button" onclick="toggleCmsSubnav()" id="desktopTabBtn-content" title="Nội dung Web"
                                 class="sidebar-nav-btn w-full flex items-center justify-between px-3 py-2 rounded-md border-l-2 border-transparent text-[#697386] hover:bg-[#f1f5f9]/70 hover:text-[#1a1f36] text-[13px] font-medium transition">
                             <span class="flex items-center gap-2.5 min-w-0">
                                 <svg width="16" height="16" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                 <span class="sidebar-label truncate">Nội dung Web</span>
                             </span>
+                            <svg id="cmsSubnavChevron" width="14" height="14" class="sidebar-label w-3.5 h-3.5 shrink-0 text-[#8792a2] transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                         </button>
 
-                        <!-- Mục con của Nội dung Web -->
-                        <div id="cmsSidebarSubnav" class="pl-5 ml-4 border-l border-slate-200/90 space-y-0.5 pt-0.5">
-                            <button type="button" onclick="openCmsSection('hero')" id="sidebarCmsBtn-hero" class="cms-sidebar-subbtn w-full text-left px-2.5 py-1.5 rounded-md text-xs font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Banner đầu trang</button>
-                            <button type="button" onclick="openCmsSection('header')" id="sidebarCmsBtn-header" class="cms-sidebar-subbtn w-full text-left px-2.5 py-1.5 rounded-md text-xs font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Header & Menu</button>
-                            <button type="button" onclick="openCmsSection('pillars')" id="sidebarCmsBtn-pillars" class="cms-sidebar-subbtn w-full text-left px-2.5 py-1.5 rounded-md text-xs font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">3 Trụ cột</button>
-                            <button type="button" onclick="openCmsSection('certs')" id="sidebarCmsBtn-certs" class="cms-sidebar-subbtn w-full text-left px-2.5 py-1.5 rounded-md text-xs font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Cam kết chất lượng</button>
-                            <button type="button" onclick="openCmsSection('recipes')" id="sidebarCmsBtn-recipes" class="cms-sidebar-subbtn w-full text-left px-2.5 py-1.5 rounded-md text-xs font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Góc ẩm thực</button>
-                            <button type="button" onclick="openCmsSection('brand')" id="sidebarCmsBtn-brand" class="cms-sidebar-subbtn w-full text-left px-2.5 py-1.5 rounded-md text-xs font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Liên hệ & Footer</button>
+                        <!-- Mục con của Nội dung Web (thu gọn mặc định, mở khi bấm) -->
+                        <div id="cmsSidebarSubnav" class="hidden pl-3.5 ml-3.5 border-l border-slate-200/80 space-y-0.5 py-0.5">
+                            <button type="button" onclick="openCmsSection('hero')" id="sidebarCmsBtn-hero" class="cms-sidebar-subbtn w-full text-left px-2 py-1 rounded-md text-[11.5px] font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Banner đầu trang</button>
+                            <button type="button" onclick="openCmsSection('header')" id="sidebarCmsBtn-header" class="cms-sidebar-subbtn w-full text-left px-2 py-1 rounded-md text-[11.5px] font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Header &amp; Menu</button>
+                            <button type="button" onclick="openCmsSection('pillars')" id="sidebarCmsBtn-pillars" class="cms-sidebar-subbtn w-full text-left px-2 py-1 rounded-md text-[11.5px] font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">3 Trụ cột</button>
+                            <button type="button" onclick="openCmsSection('certs')" id="sidebarCmsBtn-certs" class="cms-sidebar-subbtn w-full text-left px-2 py-1 rounded-md text-[11.5px] font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Cam kết chất lượng</button>
+                            <button type="button" onclick="openCmsSection('recipes')" id="sidebarCmsBtn-recipes" class="cms-sidebar-subbtn w-full text-left px-2 py-1 rounded-md text-[11.5px] font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Góc ẩm thực</button>
+                            <button type="button" onclick="openCmsSection('brand')" id="sidebarCmsBtn-brand" class="cms-sidebar-subbtn w-full text-left px-2 py-1 rounded-md text-[11.5px] font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Liên hệ &amp; Footer</button>
                         </div>
                     </div>
                 </div>
@@ -3207,6 +3208,12 @@
         function switchTab(tabName) {
             const moreMenu = document.getElementById('mobileMoreMenu');
             if (moreMenu) moreMenu.classList.add('hidden');
+            if (tabName !== 'content') {
+                const subnav = document.getElementById('cmsSidebarSubnav');
+                const chev = document.getElementById('cmsSubnavChevron');
+                if (subnav) subnav.classList.add('hidden');
+                if (chev) chev.classList.remove('rotate-180');
+            }
 
             ['analytics', 'orders', 'customers', 'products', 'content', 'vouchers', 'reviews', 'notifications'].forEach(tab => {
                 const sec = document.getElementById(`tab-${tab}`);
@@ -6309,10 +6316,30 @@
 
         let currentCmsFolder = 'hero';
 
+        function toggleCmsSubnav() {
+            const subnav = document.getElementById('cmsSidebarSubnav');
+            const chev = document.getElementById('cmsSubnavChevron');
+            const contentSec = document.getElementById('tab-content');
+            const isOnContentTab = contentSec && !contentSec.classList.contains('hidden');
+            if (!isOnContentTab) {
+                openCmsSection(currentCmsFolder || 'hero');
+                return;
+            }
+            if (subnav) {
+                const willShow = subnav.classList.contains('hidden');
+                subnav.classList.toggle('hidden', !willShow);
+                if (chev) chev.classList.toggle('rotate-180', willShow);
+            }
+        }
+
         function openCmsSection(folderKey) {
             if (typeof switchTab === 'function') {
                 switchTab('content');
             }
+            const subnav = document.getElementById('cmsSidebarSubnav');
+            const chev = document.getElementById('cmsSubnavChevron');
+            if (subnav) subnav.classList.remove('hidden');
+            if (chev) chev.classList.add('rotate-180');
             switchCmsFolder(folderKey || 'hero');
         }
 
