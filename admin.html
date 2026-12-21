@@ -252,7 +252,7 @@
         }
     </style>
     <!-- Precompiled Tailwind CSS (đặt sau <style> để giữ đúng thứ tự ưu tiên) -->
-    <link rel="stylesheet" href="./assets/admin.css?v=20261219d">
+    <link rel="stylesheet" href="./assets/admin.css?v=20261221a">
 </head>
 <body class="bg-[#f5f7fb] text-[#1a1f36] antialiased min-h-screen flex flex-col pb-safe-bottom">
 
@@ -438,14 +438,14 @@
                             <svg id="cmsSubnavChevron" width="14" height="14" class="sidebar-label w-3.5 h-3.5 shrink-0 text-[#8792a2] transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                         </button>
 
-                        <!-- Mục con của Nội dung Web (thu gọn mặc định, mở khi bấm) -->
-                        <div id="cmsSidebarSubnav" class="hidden pl-3.5 ml-3.5 border-l border-slate-200/80 space-y-0.5 py-0.5">
-                            <button type="button" onclick="openCmsSection('hero')" id="sidebarCmsBtn-hero" class="cms-sidebar-subbtn w-full text-left px-2 py-1 rounded-md text-[11.5px] font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Banner đầu trang</button>
-                            <button type="button" onclick="openCmsSection('header')" id="sidebarCmsBtn-header" class="cms-sidebar-subbtn w-full text-left px-2 py-1 rounded-md text-[11.5px] font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Header &amp; Menu</button>
-                            <button type="button" onclick="openCmsSection('pillars')" id="sidebarCmsBtn-pillars" class="cms-sidebar-subbtn w-full text-left px-2 py-1 rounded-md text-[11.5px] font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">3 Trụ cột</button>
-                            <button type="button" onclick="openCmsSection('certs')" id="sidebarCmsBtn-certs" class="cms-sidebar-subbtn w-full text-left px-2 py-1 rounded-md text-[11.5px] font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Cam kết chất lượng</button>
-                            <button type="button" onclick="openCmsSection('recipes')" id="sidebarCmsBtn-recipes" class="cms-sidebar-subbtn w-full text-left px-2 py-1 rounded-md text-[11.5px] font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Góc ẩm thực</button>
-                            <button type="button" onclick="openCmsSection('brand')" id="sidebarCmsBtn-brand" class="cms-sidebar-subbtn w-full text-left px-2 py-1 rounded-md text-[11.5px] font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Liên hệ &amp; Footer</button>
+                        <!-- Mục con của Nội dung Web (thu gọn mặc định, nhỏ hơn mục mẹ rõ rệt) -->
+                        <div id="cmsSidebarSubnav" class="hidden pl-3 ml-5 border-l border-slate-200/80 space-y-0.5 py-0.5">
+                            <button type="button" onclick="openCmsSection('hero')" id="sidebarCmsBtn-hero" style="font-size:11.5px;line-height:1.35;" class="cms-sidebar-subbtn w-full text-left px-2 py-1 rounded-md font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Banner đầu trang</button>
+                            <button type="button" onclick="openCmsSection('header')" id="sidebarCmsBtn-header" style="font-size:11.5px;line-height:1.35;" class="cms-sidebar-subbtn w-full text-left px-2 py-1 rounded-md font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Header &amp; Menu</button>
+                            <button type="button" onclick="openCmsSection('pillars')" id="sidebarCmsBtn-pillars" style="font-size:11.5px;line-height:1.35;" class="cms-sidebar-subbtn w-full text-left px-2 py-1 rounded-md font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">3 Trụ cột</button>
+                            <button type="button" onclick="openCmsSection('certs')" id="sidebarCmsBtn-certs" style="font-size:11.5px;line-height:1.35;" class="cms-sidebar-subbtn w-full text-left px-2 py-1 rounded-md font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Cam kết chất lượng</button>
+                            <button type="button" onclick="openCmsSection('recipes')" id="sidebarCmsBtn-recipes" style="font-size:11.5px;line-height:1.35;" class="cms-sidebar-subbtn w-full text-left px-2 py-1 rounded-md font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Góc ẩm thực</button>
+                            <button type="button" onclick="openCmsSection('brand')" id="sidebarCmsBtn-brand" style="font-size:11.5px;line-height:1.35;" class="cms-sidebar-subbtn w-full text-left px-2 py-1 rounded-md font-medium text-[#697386] hover:bg-[#f1f5f9]/80 hover:text-[#1a1f36] transition truncate">Liên hệ &amp; Footer</button>
                         </div>
                     </div>
                 </div>
