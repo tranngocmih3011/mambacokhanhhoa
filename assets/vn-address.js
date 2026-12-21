@@ -80,9 +80,7 @@
             const wName = wardEl.options[wardEl.selectedIndex]?.dataset?.name || '';
             const street = (streetEl.value || '').trim();
             const parts = [street, wName, dName, pName].filter(Boolean);
-            if (parts.length > 0) {
-                targetInput.value = parts.join(', ');
-            }
+            targetInput.value = parts.join(', ');
         }
 
         // Ẩn ô nhập tay gốc nếu đã có bộ chọn 3 cấp (vẫn giữ value để submit)
@@ -291,9 +289,37 @@
         }
     }
 
+    function validateVnAddressSelector(containerId) {
+        const container = document.getElementById(containerId);
+        if (!container || container.classList.contains('hidden')) {
+            return { ok: true };
+        }
+        const provEl = document.getElementById(containerId + '_prov');
+        const distEl = document.getElementById(containerId + '_dist');
+        const wardEl = document.getElementById(containerId + '_ward');
+        const streetEl = document.getElementById(containerId + '_street');
+        if (!provEl || !distEl || !wardEl || !streetEl) {
+            return { ok: true };
+        }
+        if (!provEl.value) {
+            return { ok: false, message: 'Vui lòng chọn Tỉnh / Thành phố nhận hàng!', focusEl: provEl };
+        }
+        if (!distEl.value) {
+            return { ok: false, message: 'Vui lòng chọn Quận / Huyện nhận hàng!', focusEl: distEl };
+        }
+        if (!wardEl.disabled && wardEl.options.length > 1 && !wardEl.value) {
+            return { ok: false, message: 'Vui lòng chọn Phường / Xã nhận hàng!', focusEl: wardEl };
+        }
+        if ((streetEl.value || '').trim().length < 3) {
+            return { ok: false, message: 'Vui lòng nhập số nhà, tên đường / thôn xóm!', focusEl: streetEl };
+        }
+        return { ok: true };
+    }
+
     global.BaCoStoreUtils = {
         DEFAULT_VOUCHERS,
         initVnAddressSelector,
+        validateVnAddressSelector,
         evaluateVoucherLocally,
         verifyVoucherWithSheet,
         flushPendingSyncQueue,

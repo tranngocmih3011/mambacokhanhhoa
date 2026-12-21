@@ -2918,17 +2918,28 @@
                 }
                 if (!res || res.status !== 'success') return;
 
-                // 1. Đơn hàng bán lẻ
+                // 1. Đơn hàng bán lẻ (chuẩn hóa mã đơn để tuyệt đối không trùng giữa máy và Google Sheet)
+                const normCode = c => String(c || '').replace(/#/g, '').trim().toUpperCase();
                 const sheetOrders = Array.isArray(res.orders) ? res.orders : [];
+                const sheetCodeSet = new Set(sheetOrders.map(so => normCode(so.orderCode)).filter(Boolean));
                 let localOrders = [];
                 try { localOrders = JSON.parse(localStorage.getItem('baco_orders') || '[]'); } catch (e) {}
                 const tenMinsAgo = Date.now() - 10 * 60 * 1000;
                 const pendingLocalOrders = localOrders.filter(lo => {
                     const isFresh = (lo.createdAt && lo.createdAt > tenMinsAgo);
-                    const notOnSheet = !sheetOrders.some(so => so.orderCode === lo.orderCode);
+                    const codeKey = normCode(lo.orderCode);
+                    const notOnSheet = codeKey ? !sheetCodeSet.has(codeKey) : true;
                     return isFresh && notOnSheet;
                 });
-                orders = [...pendingLocalOrders, ...sheetOrders];
+                const mergedOrders = [...pendingLocalOrders, ...sheetOrders];
+                const seenOrderCodes = new Set();
+                orders = mergedOrders.filter(o => {
+                    const k = normCode(o.orderCode);
+                    if (!k) return true;
+                    if (seenOrderCodes.has(k)) return false;
+                    seenOrderCodes.add(k);
+                    return true;
+                });
                 localStorage.setItem('baco_orders', JSON.stringify(orders));
                 renderOrders();
                 renderAnalytics();
@@ -6486,9 +6497,10 @@
                         return; // Chưa chuyển tiền -> Tuyệt đối không tạo thông báo
                     }
 
-                    const stableKey = o.orderCode || o.phone || (String(o.timestamp || '') + '_' + idx);
+                    const rawCode = String(o.orderCode || '').replace(/#/g, '').trim().toUpperCase();
+                    const stableKey = rawCode || o.phone || (String(o.timestamp || '') + '_' + idx);
                     const id = 'notif_order_' + String(stableKey).replace(/[^a-zA-Z0-9_]/g, '_');
-                    if (deletedIds.has(id)) return;
+                    if (deletedIds.has(id) || items.some(it => it.id === id)) return;
                     const isRead = readIds.has(id);
                     const orderTotal = Number(o.totalAmount || 0).toLocaleString('vi-VN');
                     const isQrPaid = isQrOrder && isPaid;

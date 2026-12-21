@@ -57,7 +57,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Hệ thống bảo mật & Chống xem mã nguồn F12 -->
     <script src="./security.js" defer></script>
-    <script src="./assets/vn-address.js" defer></script>
+    <script src="./assets/vn-address.js?v=20261221a" defer></script>
     <!-- Google Fonts: 100% Thuần Việt (Be Vietnam Pro & Playfair Display Vietnamese Subset) -->
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
     <!-- Custom CSS Styles: Tone Tươi Sáng Trắng & Xanh Dương Đại Dương -->
@@ -4138,8 +4138,11 @@
             }
         }
 
+        let isSubmittingOrder = false;
+
         function submitOrder(e) {
             e.preventDefault();
+            if (isSubmittingOrder) return;
             const btn = document.getElementById('submitBtn');
             const successBox = document.getElementById('successMessage');
 
@@ -4152,10 +4155,10 @@
                 return;
             }
 
-            // 2. Chống Spam gửi đơn liên tục (Rate-limiting cooldown 2 giây)
+            // 2. Chống Spam gửi đơn liên tục (Rate-limiting cooldown 3 giây)
             const nowTime = Date.now();
             const lastOrderTime = parseInt(localStorage.getItem('baco_last_order_submit') || '0', 10);
-            const cooldownMs = 2000;
+            const cooldownMs = 3000;
             if (nowTime - lastOrderTime < cooldownMs) {
                 const remainSec = Math.ceil((cooldownMs - (nowTime - lastOrderTime)) / 1000);
                 showToast(`Bạn thao tác quá nhanh! Vui lòng đợi ${remainSec}s trước khi gửi tiếp.`, 'warning');
@@ -4164,13 +4167,21 @@
 
             const rawName = (document.getElementById('name').value || '').trim();
             const rawPhone = (document.getElementById('phone').value || '').trim();
-            const rawAddress = (document.getElementById('address').value || '').trim();
 
-            // 3. Kiểm tra tính hợp lệ của Tên & Địa chỉ
+            // 3. Kiểm tra tính hợp lệ của Tên & Địa chỉ (bắt buộc chọn đủ Tỉnh/Huyện/Xã + Số nhà)
             if (rawName.length < 2) {
                 showToast('Vui lòng nhập họ và tên hợp lệ (tối thiểu 2 ký tự)!', 'error');
                 return;
             }
+            if (window.BaCoStoreUtils && typeof window.BaCoStoreUtils.validateVnAddressSelector === 'function') {
+                const addrCheck = window.BaCoStoreUtils.validateVnAddressSelector('vnAddressContainer');
+                if (!addrCheck.ok) {
+                    showToast(addrCheck.message, 'error');
+                    if (addrCheck.focusEl) addrCheck.focusEl.focus();
+                    return;
+                }
+            }
+            const rawAddress = (document.getElementById('address').value || '').trim();
             if (rawAddress.length < 5) {
                 showToast('Vui lòng nhập địa chỉ nhận hàng chi tiết (tối thiểu 5 ký tự)!', 'error');
                 return;
@@ -4243,6 +4254,11 @@
             }
 
             // NẾU CHỌN THANH TOÁN COD:
+            // Khóa nút ngay lập tức chống bấm đúp gửi 2 đơn
+            isSubmittingOrder = true;
+            btn.disabled = true;
+            btn.innerHTML = `<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg> Đang gửi đơn hàng...`;
+
             // 1. Lưu đơn hàng COD vào baco_orders trong localStorage
             try {
                 const existingOrders = JSON.parse(localStorage.getItem('baco_orders') || '[]');
@@ -4268,7 +4284,7 @@
 
             const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwebXDUV66ufVUa9tWkK5ZFP0WkVwejPf0CfWqwE64TjPU8RBMaQOc1pNRNgyAZwClQuQ/exec";
 
-            // 2. Ghi đơn hàng COD lên Google Sheet Tab 1 qua hàng đợi chống nghẽn (Resilient Sync)
+            // 2. Ghi đơn hàng COD lên Google Sheet Tab 1 qua hàng đợi chống nghẽn (Server tự gửi Push Notification 1 lần)
             const orderPayload = {
                 ...formData,
                 status: 'Chờ xác nhận'
@@ -4284,24 +4300,8 @@
                 }).catch(e => console.warn('Lỗi fetch Google Sheet:', e));
             }
 
-            // NẾU CHỌN THANH TOÁN COD:
-            btn.disabled = true;
-            btn.innerHTML = `<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg> Đang gửi đơn hàng...`;
-
-            // Bắn Web Push Notification đánh thức điện thoại Admin
-            fetch('/api/send-push', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    title: `🛒 Đơn Hàng COD Mới #${orderCode} - ${Number(totalAmount).toLocaleString('vi-VN')}đ`,
-                    body: `${rawName} (${cleanPhone}) vừa đặt COD: ${productSummary} - ${rawAddress}`,
-                    url: './admin.html',
-                    code: orderCode,
-                    type: 'orders'
-                })
-            }).catch(err => console.warn('Push error:', err));
-
             const handleSuccess = () => {
+                isSubmittingOrder = false;
                 btn.disabled = false;
                 btn.innerHTML = `<span id="submitBtnIcon">⚡</span><span id="submitBtnText">Xác Nhận Đặt Hàng (COD)</span>`;
 
