@@ -272,7 +272,9 @@
                     body: JSON.stringify(payload),
                     redirect: 'follow'
                 });
-                if (res.ok) return true;
+                if (res.ok) {
+                    return await res.json().catch(() => true);
+                }
             } catch (e) {}
         }
         try {

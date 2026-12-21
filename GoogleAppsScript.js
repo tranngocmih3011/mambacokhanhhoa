@@ -884,7 +884,7 @@ function doPost(e) {
       }
 
       var sheet = ss.getSheets()[0];
-      var cleanOrderCode = chuanHoa(data.orderCode);
+      var cleanOrderCode = chuanHoa(data.orderCode).toUpperCase();
       if (!cleanOrderCode || cleanOrderCode.indexOf("BC") !== 0) {
         cleanOrderCode = "BC" + Math.floor(Math.random() * 899999 + 100000);
       }

@@ -2397,16 +2397,34 @@
             const dateEl = document.getElementById('statTodayDate');
             if (dateEl) dateEl.textContent = dateStr;
 
-            // 🔒 Mỗi lần mở hoặc quay lại link quản trị đều bắt buộc đăng nhập lại (không lưu phiên qua localStorage)
-            lockAdminSession();
-        });
-
-        window.addEventListener('pagehide', () => {
+            // Khôi phục phiên đăng nhập đã lưu trong localStorage khi reload trang
+            try {
+                const savedRaw = localStorage.getItem('baco_sheet_session');
+                if (savedRaw) {
+                    const parsed = JSON.parse(savedRaw);
+                    if (parsed && parsed.token && (!parsed.expiresAt || parsed.expiresAt > Date.now())) {
+                        activeSheetSession = parsed;
+                        verifySheetSessionAndOpen();
+                        return;
+                    }
+                }
+            } catch (e) {}
             lockAdminSession();
         });
 
         window.addEventListener('pageshow', (event) => {
-            if (event.persisted || !activeSheetSession) {
+            if (event.persisted && !activeSheetSession) {
+                try {
+                    const savedRaw = localStorage.getItem('baco_sheet_session');
+                    if (savedRaw) {
+                        const parsed = JSON.parse(savedRaw);
+                        if (parsed && parsed.token && (!parsed.expiresAt || parsed.expiresAt > Date.now())) {
+                            activeSheetSession = parsed;
+                            verifySheetSessionAndOpen();
+                            return;
+                        }
+                    }
+                } catch (e) {}
                 lockAdminSession();
             }
         });
@@ -2515,6 +2533,9 @@
                         expiresAt: data.expiresAt || (Date.now() + 4 * 3600 * 1000)
                     };
                     try {
+                        localStorage.setItem('baco_sheet_session', JSON.stringify(activeSheetSession));
+                    } catch (storageErr) {}
+                    try {
                         showAdminDashboard();
                     } catch (uiErr) {
                         console.error('Lỗi hiển thị giao diện quản trị:', uiErr);
@@ -2569,6 +2590,9 @@
                 if (res && res.status === 'success' && res.valid === true && res.sessionToken) {
                     activeSheetSession.token = res.sessionToken;
                     activeSheetSession.expiresAt = res.expiresAt || (Date.now() + 2 * 3600 * 1000);
+                    try {
+                        localStorage.setItem('baco_sheet_session', JSON.stringify(activeSheetSession));
+                    } catch (storageErr) {}
                 } else {
                     lockAdminSession();
                     showAdminToast('Phiên quản trị đã hết hạn hoặc bị thu hồi. Vui lòng đăng nhập lại.', 'error');
@@ -2918,8 +2942,9 @@
                 }
                 if (!res || res.status !== 'success') return;
 
-                // 1. Đơn hàng bán lẻ (chuẩn hóa mã đơn để tuyệt đối không trùng giữa máy và Google Sheet)
+                // 1. Đơn hàng bán lẻ (chuẩn hóa mã đơn & đối chiếu SĐT + tổng tiền để tuyệt đối không trùng)
                 const normCode = c => String(c || '').replace(/#/g, '').trim().toUpperCase();
+                const normPhone = p => String(p || '').replace(/\D/g, '');
                 const sheetOrders = Array.isArray(res.orders) ? res.orders : [];
                 const sheetCodeSet = new Set(sheetOrders.map(so => normCode(so.orderCode)).filter(Boolean));
                 let localOrders = [];
@@ -2927,9 +2952,18 @@
                 const tenMinsAgo = Date.now() - 10 * 60 * 1000;
                 const pendingLocalOrders = localOrders.filter(lo => {
                     const isFresh = (lo.createdAt && lo.createdAt > tenMinsAgo);
+                    if (!isFresh) return false;
                     const codeKey = normCode(lo.orderCode);
-                    const notOnSheet = codeKey ? !sheetCodeSet.has(codeKey) : true;
-                    return isFresh && notOnSheet;
+                    if (codeKey && sheetCodeSet.has(codeKey)) return false;
+                    const loPhone = normPhone(lo.phone);
+                    const loAmt = Number(lo.totalAmount || 0);
+                    const loQty = Number(lo.quantity || 1);
+                    const sameOrderOnSheet = sheetOrders.some(so =>
+                        normPhone(so.phone) === loPhone &&
+                        Number(so.totalAmount || 0) === loAmt &&
+                        Number(so.quantity || 1) === loQty
+                    );
+                    return !sameOrderOnSheet;
                 });
                 const mergedOrders = [...pendingLocalOrders, ...sheetOrders];
                 const seenOrderCodes = new Set();
