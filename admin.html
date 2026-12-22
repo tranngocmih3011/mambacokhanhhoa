@@ -849,7 +849,7 @@
             </section>
 
             <!-- ================= TAB 4: QUẢN LÝ NỘI DUNG WEBSITE ================= -->
-            <section id="tab-content" class="hidden space-y-6 max-w-5xl mx-auto pb-6">
+            <section id="tab-content" class="hidden space-y-6 max-w-[1320px] mx-auto pb-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                         <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[#1c1c1e]">Nội Dung Website</h1>
@@ -1178,61 +1178,61 @@
                             </select>
                         </div>
 
-                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-                            <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-3.5">
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 xl:gap-6">
+                            <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-4">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="text-xs font-bold text-slate-800">01 · Cá Cơm Than</span>
                                     <button type="button" onclick="setPresetCmsImage('pillar1Img', './pictrure/1.jpg')" class="bg-white border border-slate-200 text-slate-600 hover:text-[#1c1c1e] text-xs font-medium px-2.5 py-1 rounded-lg ios-press shrink-0">Ảnh gốc</button>
                                 </div>
                                 <div>
                                     <label class="block text-[11px] font-semibold text-slate-500 mb-1">Tiêu đề</label>
-                                    <input type="text" id="cms_pillar1Title" placeholder="Tiêu đề" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                    <input type="text" id="cms_pillar1Title" placeholder="Tiêu đề" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
                                 </div>
                                 <div>
                                     <label class="block text-[11px] font-semibold text-slate-500 mb-1">Mô tả</label>
-                                    <textarea id="cms_pillar1Desc" rows="3" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm leading-relaxed focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
+                                    <textarea id="cms_pillar1Desc" rows="4" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm leading-relaxed focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
                                 </div>
                                 <div class="flex items-center space-x-3 pt-1">
-                                    <img id="preview_cms_pillar1Img" src="./pictrure/1.jpg" class="w-14 h-14 rounded-xl object-cover border border-black/[0.08] shrink-0 bg-white">
-                                    <input type="text" id="cms_pillar1Img" oninput="updateCmsPreviewFromInput('pillar1Img')" placeholder="Dán link ảnh gốc (Drive, URL)..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
+                                    <img id="preview_cms_pillar1Img" src="./pictrure/1.jpg" class="w-16 h-16 rounded-xl object-cover border border-black/[0.08] shrink-0 bg-white">
+                                    <input type="text" id="cms_pillar1Img" oninput="updateCmsPreviewFromInput('pillar1Img')" placeholder="Dán link ảnh gốc (Drive, URL)..." class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
                                 </div>
                             </div>
 
-                            <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-3.5">
+                            <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-4">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="text-xs font-bold text-slate-800">02 · Muối Biển</span>
                                     <button type="button" onclick="setPresetCmsImage('pillar2Img', './pictrure/pillar_salt.jpg')" class="bg-white border border-slate-200 text-slate-600 hover:text-[#1c1c1e] text-xs font-medium px-2.5 py-1 rounded-lg ios-press shrink-0">Ảnh gốc</button>
                                 </div>
                                 <div>
                                     <label class="block text-[11px] font-semibold text-slate-500 mb-1">Tiêu đề</label>
-                                    <input type="text" id="cms_pillar2Title" placeholder="Tiêu đề" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                    <input type="text" id="cms_pillar2Title" placeholder="Tiêu đề" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
                                 </div>
                                 <div>
                                     <label class="block text-[11px] font-semibold text-slate-500 mb-1">Mô tả</label>
-                                    <textarea id="cms_pillar2Desc" rows="3" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm leading-relaxed focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
+                                    <textarea id="cms_pillar2Desc" rows="4" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm leading-relaxed focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
                                 </div>
                                 <div class="flex items-center space-x-3 pt-1">
-                                    <img id="preview_cms_pillar2Img" src="./pictrure/pillar_salt.jpg" class="w-14 h-14 rounded-xl object-cover border border-black/[0.08] shrink-0 bg-white">
-                                    <input type="text" id="cms_pillar2Img" oninput="updateCmsPreviewFromInput('pillar2Img')" placeholder="Dán link ảnh gốc (Drive, URL)..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
+                                    <img id="preview_cms_pillar2Img" src="./pictrure/pillar_salt.jpg" class="w-16 h-16 rounded-xl object-cover border border-black/[0.08] shrink-0 bg-white">
+                                    <input type="text" id="cms_pillar2Img" oninput="updateCmsPreviewFromInput('pillar2Img')" placeholder="Dán link ảnh gốc (Drive, URL)..." class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
                                 </div>
                             </div>
 
-                            <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-3.5">
+                            <div class="bg-slate-50/75 border border-slate-200/70 p-4 sm:p-5 rounded-2xl space-y-4">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="text-xs font-bold text-slate-800">03 · Thùng Gỗ Bời Lời</span>
                                     <button type="button" onclick="setPresetCmsImage('pillar3Img', './pictrure/pillar_barrel.jpg')" class="bg-white border border-slate-200 text-slate-600 hover:text-[#1c1c1e] text-xs font-medium px-2.5 py-1 rounded-lg ios-press shrink-0">Ảnh gốc</button>
                                 </div>
                                 <div>
                                     <label class="block text-[11px] font-semibold text-slate-500 mb-1">Tiêu đề</label>
-                                    <input type="text" id="cms_pillar3Title" placeholder="Tiêu đề" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
+                                    <input type="text" id="cms_pillar3Title" placeholder="Tiêu đề" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-sm font-semibold focus:ring-2 focus:ring-[#007AFF] focus:outline-none">
                                 </div>
                                 <div>
                                     <label class="block text-[11px] font-semibold text-slate-500 mb-1">Mô tả</label>
-                                    <textarea id="cms_pillar3Desc" rows="3" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm leading-relaxed focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
+                                    <textarea id="cms_pillar3Desc" rows="4" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200/90 text-xs sm:text-sm leading-relaxed focus:ring-2 focus:ring-[#007AFF] focus:outline-none"></textarea>
                                 </div>
                                 <div class="flex items-center space-x-3 pt-1">
-                                    <img id="preview_cms_pillar3Img" src="./pictrure/pillar_barrel.jpg" class="w-14 h-14 rounded-xl object-cover border border-black/[0.08] shrink-0 bg-white">
-                                    <input type="text" id="cms_pillar3Img" oninput="updateCmsPreviewFromInput('pillar3Img')" placeholder="Dán link ảnh gốc (Drive, URL)..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
+                                    <img id="preview_cms_pillar3Img" src="./pictrure/pillar_barrel.jpg" class="w-16 h-16 rounded-xl object-cover border border-black/[0.08] shrink-0 bg-white">
+                                    <input type="text" id="cms_pillar3Img" oninput="updateCmsPreviewFromInput('pillar3Img')" placeholder="Dán link ảnh gốc (Drive, URL)..." class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-slate-200/90 text-xs text-[#1c1c1e] focus:outline-none focus:ring-2 focus:ring-[#007AFF]">
                                 </div>
                             </div>
                         </div>
