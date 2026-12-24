@@ -362,7 +362,7 @@
         }
     </style>
     <!-- Precompiled Tailwind CSS (đặt sau <style> để giữ đúng thứ tự ưu tiên như Tailwind CDN) -->
-    <link rel="stylesheet" href="./assets/index.css?v=20261221a">
+    <link rel="stylesheet" href="./assets/index.css?v=20261224a">
 </head>
 <body class="font-sans liquid-canvas text-slate-800 antialiased selection:bg-sky-500 selection:text-white pb-24 lg:pb-0 relative min-h-screen overflow-x-hidden">
 
@@ -2091,7 +2091,7 @@
     </div>
 
     <!-- Modal Hồ Sơ Kiểm Định VSATTP & Nguồn Gốc Lô Ủ -->
-    <div id="qualityCertModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 hidden font-sans">
+    <div id="qualityCertModal" style="z-index: 99990;" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 hidden font-sans">
         <div class="fixed inset-0" onclick="closeQualityModal()"></div>
         <div class="relative bg-white rounded-t-[28px] sm:rounded-3xl max-w-xl w-full p-5 sm:p-7 shadow-2xl border border-slate-200 z-10 max-h-[88vh] flex flex-col text-slate-800">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3.5 shrink-0">
@@ -2140,7 +2140,7 @@
     </div>
 
     <!-- Lightbox Phóng To Giấy Chứng Nhận -->
-    <div id="certLightboxModal" class="fixed inset-0 z-[120] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 hidden font-sans">
+    <div id="certLightboxModal" style="z-index: 100000;" class="fixed inset-0 z-[120] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 hidden font-sans">
         <div class="fixed inset-0" onclick="closeCertLightbox()"></div>
         <div class="relative z-10 max-w-3xl w-full bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
             <div class="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-slate-100 shrink-0">
