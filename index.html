@@ -771,35 +771,37 @@
                 </div>
             </div>
 
-            <!-- Hồ Sơ Giấy Phép & Chứng Nhận Quốc Tế (Nhỏ gọn, bấm để phóng to) -->
-            <div class="mt-5 sm:mt-7 max-w-3xl mx-auto bg-white/85 backdrop-blur-xl rounded-2xl p-3.5 sm:p-4 border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_8px_24px_-10px_rgba(15,23,42,0.08)] wow-reveal delay-200">
+            <!-- Hồ Sơ Giấy Phép & Chứng Nhận Quốc Tế (Kích thước cân đối, bấm để phóng to) -->
+            <div class="mt-6 sm:mt-8 max-w-4xl mx-auto bg-white/85 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-4 sm:p-5 border border-white/90 ring-1 ring-slate-900/[0.05] shadow-[0_10px_28px_-10px_rgba(15,23,42,0.08)] wow-reveal delay-200">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 pb-3 border-b border-slate-100 text-center sm:text-left">
                     <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-0.5">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Hồ sơ pháp lý • TQC CGLOBAL</span>
+                        <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-700">Hồ sơ pháp lý • TQC CGLOBAL</span>
                         <span class="hidden sm:inline text-slate-300">•</span>
-                        <span class="text-xs font-bold text-slate-800">ISO 22000:2018 &amp; HACCP Codex 2022</span>
+                        <span class="text-xs sm:text-sm font-bold text-slate-800">Giấy Chứng Nhận ISO 22000:2018 &amp; HACCP Codex 2022</span>
                     </div>
                     <span class="text-[11px] text-slate-500">Chạm vào thẻ để phóng to</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-3">
-                    <button type="button" onclick="openCertLightbox('./pictrure/cert_iso22000.webp', 'Giấy Chứng Nhận ISO 22000:2018 (Số: TQC.03.8349)')" class="group text-left bg-slate-50/80 hover:bg-sky-50/70 border border-slate-200/80 hover:border-sky-300 rounded-xl p-2.5 transition-all flex items-center gap-3">
-                        <img loading="lazy" decoding="async" src="./pictrure/cert_iso22000.webp" alt="Giấy Chứng Nhận ISO 22000:2018 - TQC.03.8349" class="w-14 sm:w-16 aspect-[3/4] rounded-lg object-cover object-top bg-white border border-slate-200/80 shadow-2xs shrink-0 group-hover:scale-105 transition-transform">
-                        <div class="min-w-0 flex-1">
-                            <div class="font-bold text-xs sm:text-[13px] text-slate-900 group-hover:text-sky-700 transition truncate">Chứng nhận ISO 22000:2018</div>
-                            <div class="text-[11px] text-slate-500 mt-0.5">Số: TQC.03.8349 • Sản xuất nước mắm</div>
-                            <span class="inline-block mt-1.5 text-[10px] font-semibold text-sky-700 bg-sky-100/80 px-2 py-0.5 rounded-md">🔍 Xem bản gốc</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-3.5">
+                    <button type="button" onclick="openCertLightbox('./pictrure/cert_iso22000.webp', 'Giấy Chứng Nhận ISO 22000:2018 (Số: TQC.03.8349)')" class="group text-left bg-slate-50/80 hover:bg-sky-50/70 border border-slate-200/80 hover:border-sky-300 rounded-2xl p-3 sm:p-3.5 transition-all flex items-center gap-3.5 sm:gap-4">
+                        <img loading="lazy" decoding="async" src="./pictrure/cert_iso22000.webp" alt="Giấy Chứng Nhận ISO 22000:2018 - TQC.03.8349" class="w-20 sm:w-28 aspect-[3/4] rounded-xl object-cover object-top bg-white border border-slate-200/80 shadow-xs shrink-0 group-hover:scale-105 transition-transform">
+                        <div class="min-w-0 flex-1 space-y-1">
+                            <div class="font-bold text-xs sm:text-sm text-slate-900 group-hover:text-sky-700 transition">Chứng nhận ISO 22000:2018</div>
+                            <div class="text-[11px] sm:text-xs text-slate-500">Số: TQC.03.8349 • Sản xuất nước mắm</div>
+                            <div class="text-[10px] sm:text-[11px] text-slate-400">Hiệu lực: 12/11/2026 – 11/11/2029</div>
+                            <span class="inline-block mt-1 text-[11px] font-semibold text-sky-700 bg-sky-100/80 px-2.5 py-0.5 rounded-md">🔍 Xem bản gốc</span>
                         </div>
                     </button>
-                    <button type="button" onclick="openCertLightbox('./pictrure/cert_haccp.webp', 'Giấy Chứng Nhận HACCP Codex 2022 (Số: TQC.05.8349)')" class="group text-left bg-slate-50/80 hover:bg-emerald-50/70 border border-slate-200/80 hover:border-emerald-300 rounded-xl p-2.5 transition-all flex items-center gap-3">
-                        <img loading="lazy" decoding="async" src="./pictrure/cert_haccp.webp" alt="Giấy Chứng Nhận HACCP Codex 2022 - TQC.05.8349" class="w-14 sm:w-16 aspect-[3/4] rounded-lg object-cover object-top bg-white border border-slate-200/80 shadow-2xs shrink-0 group-hover:scale-105 transition-transform">
-                        <div class="min-w-0 flex-1">
-                            <div class="font-bold text-xs sm:text-[13px] text-slate-900 group-hover:text-emerald-700 transition truncate">Chứng nhận HACCP Codex 2022</div>
-                            <div class="text-[11px] text-slate-500 mt-0.5">Số: TQC.05.8349 • An toàn thực phẩm</div>
-                            <span class="inline-block mt-1.5 text-[10px] font-semibold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-md">🔍 Xem bản gốc</span>
+                    <button type="button" onclick="openCertLightbox('./pictrure/cert_haccp.webp', 'Giấy Chứng Nhận HACCP Codex 2022 (Số: TQC.05.8349)')" class="group text-left bg-slate-50/80 hover:bg-emerald-50/70 border border-slate-200/80 hover:border-emerald-300 rounded-2xl p-3 sm:p-3.5 transition-all flex items-center gap-3.5 sm:gap-4">
+                        <img loading="lazy" decoding="async" src="./pictrure/cert_haccp.webp" alt="Giấy Chứng Nhận HACCP Codex 2022 - TQC.05.8349" class="w-20 sm:w-28 aspect-[3/4] rounded-xl object-cover object-top bg-white border border-slate-200/80 shadow-xs shrink-0 group-hover:scale-105 transition-transform">
+                        <div class="min-w-0 flex-1 space-y-1">
+                            <div class="font-bold text-xs sm:text-sm text-slate-900 group-hover:text-emerald-700 transition">Chứng nhận HACCP Codex 2022</div>
+                            <div class="text-[11px] sm:text-xs text-slate-500">Số: TQC.05.8349 • An toàn thực phẩm</div>
+                            <div class="text-[10px] sm:text-[11px] text-slate-400">Hiệu lực: 12/11/2026 – 11/11/2029</div>
+                            <span class="inline-block mt-1 text-[11px] font-semibold text-emerald-700 bg-emerald-100/80 px-2.5 py-0.5 rounded-md">🔍 Xem bản gốc</span>
                         </div>
                     </button>
                 </div>
-                <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2 pt-2.5 mt-2.5 border-t border-slate-100 text-[11px] text-slate-500">
+                <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2 pt-3 mt-3 border-t border-slate-100 text-[11px] text-slate-500">
                     <span>Đơn vị: <strong class="text-slate-700">Công ty TNHH TM &amp; SX Thủy Sản Nam Khánh Hoà</strong></span>
                     <div class="flex items-center gap-3">
                         <button type="button" onclick="openCertLightbox('./pictrure/cert_qd_iso22000.webp', 'Quyết Định Cấp Chứng Nhận ISO 22000:2018')" class="text-sky-700 hover:underline font-semibold">QĐ ISO →</button>
