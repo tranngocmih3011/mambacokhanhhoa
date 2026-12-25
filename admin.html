@@ -2487,12 +2487,17 @@
         async function verifySheetSessionAndOpen() {
             if (activeSheetSession && activeSheetSession.token && (!activeSheetSession.expiresAt || activeSheetSession.expiresAt > Date.now())) {
                 try {
-                    const verifyRes = await callSheetAuthAction({ action: 'verify_session', token: activeSheetSession.token });
-                    if (verifyRes && verifyRes.status === 'success' && verifyRes.valid === true) {
-                        showAdminDashboard();
-                        return;
-                    }
-                } catch (e) {}
+                    showAdminDashboard();
+                } catch (uiErr) {}
+                callSheetAuthAction({ action: 'verify_session', token: activeSheetSession.token })
+                    .then((verifyRes) => {
+                        if (!verifyRes || verifyRes.status !== 'success' || verifyRes.valid !== true) {
+                            lockAdminSession();
+                            showAdminToast('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.', 'error');
+                        }
+                    })
+                    .catch(() => {});
+                return;
             }
             lockAdminSession();
         }

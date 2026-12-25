@@ -1959,7 +1959,27 @@ function handleVerifyAdmin_(data, nowStr) {
       return jsonSuccess({ valid: false, reason: "no_password_set" });
     }
 
-    var matched = verifyPasswordHash_(password, storedSecret, sec.AUTH_PEPPER);
+    var matched = false;
+    var fastCache = null;
+    var fastCacheKey = "";
+    var fastDigest = "";
+    try {
+      fastCache = CacheService.getScriptCache();
+      fastCacheKey = "AUTH_FAST_" + username + "_" + sha256Hex_(storedSecret).slice(0, 12);
+      fastDigest = sha256Hex_(sec.AUTH_PEPPER + ":" + storedSecret + ":" + password);
+      var cachedDigest = fastCache ? fastCache.get(fastCacheKey) : null;
+      if (cachedDigest && constantTimeEqual_(cachedDigest, fastDigest)) {
+        matched = true;
+      }
+    } catch (fcErr) {}
+
+    if (!matched) {
+      matched = verifyPasswordHash_(password, storedSecret, sec.AUTH_PEPPER);
+      if (matched && fastCache && fastCacheKey && fastDigest) {
+        try { fastCache.put(fastCacheKey, fastDigest, 21600); } catch (fcPutErr) {}
+      }
+    }
+
     // Tự động nâng cấp hash cũ SHA-256 sang PBKDF2-HMAC-SHA256 khi đăng nhập thành công
     if (matched && storedSecret.indexOf("baco$sha256$") === 0) {
       var upSalt = sha256Hex_(Utilities.getUuid() + ":" + Date.now()).slice(0, 24);
@@ -1969,8 +1989,7 @@ function handleVerifyAdmin_(data, nowStr) {
 
     if (matched) {
       saveBruteForceState_(username, { fails: 0, lockUntil: 0 });
-      userSheet.getRange(3 + i, 5).setValue(nowStr);
-      userSheet.getRange(3 + i, 6).setValue(sanitizeSheetCell_(ip));
+      userSheet.getRange(3 + i, 5, 1, 2).setValues([[nowStr, sanitizeSheetCell_(ip)]]);
       appendLoginAudit_(logSheet, nowStr, username, "Thành công", "Đăng nhập hợp lệ (" + rowRole + ")", ip, ua);
       var sess = createSignedSession_(rowUser, rowRole, sec.SESSION_SIGN_KEY);
       return jsonSuccess({
